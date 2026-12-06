@@ -1,0 +1,15 @@
+{
+  "sourceId": "mandarin-oriental-kl-html",
+  "url": "https://www.mandarinoriental.com/en/kuala-lumpur/petronas-towers/celebrate",
+  "finalUrl": "https://www.mandarinoriental.com/en/kuala-lumpur/petronas-towers/celebrate",
+  "fetchedAt": "2026-12-06T14:42:57Z",
+  "status": 200,
+  "contentType": "text/html; charset=utf-8",
+  "sha256": "1c53fd92d59b0e724e60445899963ddc9c2948c449d7e922fb73a0e3c9fc1882",
+  "bytes": 1451101,
+  "robotsUrl": "https://www.mandarinoriental.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "allowed by allow:/",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 2
+}

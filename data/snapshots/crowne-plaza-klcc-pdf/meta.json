@@ -1,0 +1,14 @@
+{
+  "sourceId": "crowne-plaza-klcc-pdf",
+  "url": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+  "finalUrl": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+  "fetchedAt": "2026-12-06T14:42:05Z",
+  "status": 200,
+  "contentType": "application/pdf",
+  "sha256": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
+  "bytes": 296914,
+  "robotsUrl": "https://digital.ihg.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "robots.txt 404; treated as allow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)"
+}

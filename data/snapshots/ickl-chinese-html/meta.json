@@ -1,0 +1,15 @@
+{
+  "sourceId": "ickl-chinese-html",
+  "url": "https://kualalumpur.intercontinental.com/packages/chinese-wedding-package",
+  "finalUrl": "https://kualalumpur.intercontinental.com/packages/chinese-wedding-package",
+  "fetchedAt": "2026-12-06T14:41:51Z",
+  "status": 200,
+  "contentType": "text/html; charset=utf-8",
+  "sha256": "6dddb7d81456c3395ecc2da5c93322c30dfa37855472f254aebed4496f0205fa",
+  "bytes": 132216,
+  "robotsUrl": "https://kualalumpur.intercontinental.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 16
+}

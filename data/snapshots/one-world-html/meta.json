@@ -1,0 +1,15 @@
+{
+  "sourceId": "one-world-html",
+  "url": "https://www.oneworldhotel.com.my/weddings",
+  "finalUrl": "https://www.oneworldhotel.com.my/weddings",
+  "fetchedAt": "2026-12-06T14:42:49Z",
+  "status": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "sha256": "90e25498f37230e9cf8c695c240f7eca9003d110221dd6bbfa7439859b350e8a",
+  "bytes": 100241,
+  "robotsUrl": "https://www.oneworldhotel.com.my/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 4
+}

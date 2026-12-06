@@ -1,0 +1,15 @@
+{
+  "sourceId": "sorot-prewedding-html",
+  "url": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+  "finalUrl": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+  "fetchedAt": "2026-12-06T14:43:05Z",
+  "status": 200,
+  "contentType": "text/html; charset=utf-8",
+  "sha256": "d671f93d3f0515e081a1a4ab2cdf32845a5d51dc829c8ec39073d59e053b5194",
+  "bytes": 18189,
+  "robotsUrl": "https://sorot.studio/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "allowed by allow:/",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 5
+}

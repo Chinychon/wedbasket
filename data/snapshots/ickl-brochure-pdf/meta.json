@@ -1,0 +1,11 @@
+{
+  "sourceId": "ickl-brochure-pdf",
+  "url": "https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf",
+  "fetchedAt": "2026-12-06T14:45:27Z",
+  "status": 200,
+  "bytes": 801265,
+  "sha256": "a3a4f49faaeac4b70c59f59fa42b9751741f002483c6c9d9778e5067495eed57",
+  "robotsAllowed": true,
+  "robotsNotes": "same CDN as hotel site; href present on the Chinese wedding package page; crawl-delay 2 observed by waiting",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)"
+}

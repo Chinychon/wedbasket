@@ -1,0 +1,2638 @@
+<!doctype html>
+<html dir="ltr" lang="en" data-lang="" data-template="free-template-property" data-template-source="sunway">
+<head>
+
+<script>
+/**
+ * GALAXY ALTERNATIVE STYLE
+ * This script manages the page's theme by checking for a 'theme' query parameter in the URL
+ * or the browser's sessionStorage.
+ * If a theme is found, it updates the CSS to use the correspond one. (ex: Christmas theme)
+ */
+    const allAlternativeThemes = [];
+    let themeValue;
+    try {
+        const parsedUrl = new URL(window.location.href);
+        themeValue = parsedUrl.searchParams.get("theme");
+        console.debug(`Found param value: ${themeValue}`);
+        if (parsedUrl.searchParams.has("theme") && !themeValue) {
+            console.debug(`Empty theme param, reset to default`);
+            sessionStorage.removeItem("theme");
+        } else if (!themeValue) {
+            themeValue = sessionStorage.getItem("theme");
+            console.debug(`Found storage value: ${themeValue}`);
+            if (themeValue) {
+                console.debug(`Add "theme=${themeValue}" to current URL: ${parsedUrl.href}`);
+                const newUrl = new URL(window.location.href);
+                newUrl.searchParams.set("theme", themeValue);
+                history.replaceState({}, "", newUrl.href);
+                console.debug(`"theme=${themeValue}" pushed to history: ${newUrl.href}`);
+			}
+		}
+
+        if (themeValue && !allAlternativeThemes.includes(themeValue)) {
+            console.debug(`Stale or unknown theme, remove theme storage`);
+            sessionStorage.removeItem("theme");
+            themeValue = null;
+        } else if (allAlternativeThemes.includes(themeValue)) {
+            console.debug(`Store theme ${themeValue} in sessionStorage`);
+            sessionStorage.setItem("theme", themeValue);
+		}
+    } catch (error) {
+        console.error(error);
+	}
+
+    function glxWriteCssLinkTag(linkTag, currentUrl, cssMapping) {
+        let newLinkTag = linkTag;
+        if (themeValue) {
+            if (cssMapping[themeValue]) {
+                console.debug(`Found matching URL for theme ${themeValue}`, cssMapping[themeValue])
+                newLinkTag = linkTag.replaceAll(currentUrl, cssMapping[themeValue]);
+            } else {
+                console.debug(`Could not find ${themeValue} in list of CSS`, cssMapping);
+			}
+		} else {
+            console.debug(`No theme in context`)
+		}
+        console.debug(`Write CSS link tag`, newLinkTag);
+        document.write(newLinkTag); /* exceptionnal usage for alternative theme */
+	}
+</script>
+<script>
+	var galaxyInfo = {
+		website_id: 2675,
+        tvs: 1,
+	    cms_id: 103891,
+	    iso: "en_US",
+	    local: "en",
+	    traduction_id: 1,
+	    env: "prod",
+	    domain_unique_id: "8d98e70c7ab70c000911f0e037cb7dfa",
+	    proxy_url: "https://tc.galaxy.tf",
+	    proxy_key: "2238e3b96ee7a5b7d552d35b50828dfe",
+	    proxy_url_lead: "https://tc.galaxy.tf/leads?key=2238e3b96ee7a5b7d552d35b50828dfe&glx-website-id=2675&glx-trad-id=1",
+	    proxy_user_pool_id: "",
+	    item_previous:"",
+	    item_current:"",
+	    item_next_item:"",
+	    item_count:"0",
+	    auto_visibility_start: "",
+	    auto_visibility_end: "",
+	    visibility_redirect_url: "",
+	    locales_theme:"/sunway-resort/json/locale/2675/125/1",
+	    live_website: true,
+	    backstage: "https://www.travelclick-websolutions.com"
+	}
+	</script>
+<script type="text/javascript" src="https://app.secureprivacy.ai/script/686bcb71c56e023645635a89.js"></script>
+<script>
+    window.addEventListener("sp_init", function (evt) {
+        window.sp.switchLanguage('en');
+    }, false);
+</script>
+<script>var galaxyGMS=function(){var e;return{isUserLoggedIn:function(){try{var r=sessionStorage.getItem("gms_profil_data")||localStorage.getItem("gms_profil_data");return!!(r&&(e=JSON.parse(r))&&e.firstName&&e.timestamp&&45>(+new Date-e.timestamp)/1e3/60)}catch(e){return!1}},userTierKey:function(){if(this.isUserLoggedIn()){var r=e.levelName;if("string"==typeof r)return r.toLowerCase().replace(/ /g,"_")}return!1}}}();</script>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Avenir:400,400i,700,700i&display=swap&subset=latin,latin-ext"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Avenir:400,400i,700,700i&display=swap&subset=latin,latin-ext" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Avenir:400,400i,700,700i&display=swap&subset=latin,latin-ext"/></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap&subset=latin,latin-ext"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap&subset=latin,latin-ext" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap&subset=latin,latin-ext"/></noscript>
+<meta name="viewport" content="width=device-width, user-scalable=no" />
+<link rel="stylesheet" href="/css/custom/2675/125/main/de7e854aa4dc9f75701c922e2551aa76/main.css">
+
+
+
+<script>
+  const tcIntegratedDatalayerConfig = {
+    website: {
+  name: "Sunway Resort",
+  type: '3',
+  tvs: '1',
+  nbHotel: 
+
+  '12'
+
+
+ ,
+},
+    websiteItem: {
+  bid: '107011',
+  
+  hotelId: '2631',
+  
+  bookingEngineHotelId: '110603',
+  bookingEngineProvider: 
+
+"iHotelier (BE5)"
+
+
+,
+  branding: {
+    name: 
+
+"Sunway Resort Hotel"
+
+, // new
+    brand: 
+
+"Sunway B"
+
+
+,
+    masterBrand: 
+
+"Sunway Hotels & Resorts"  
+
+
+,
+    chainId: 'false',
+  },
+  location: {
+    city: "Petaling Jaya",
+    country: "Malaysia",
+    countryCode: "MY",
+    state: "Selangor",
+  },
+  rating: '0',
+  roomTypesCount: '17'
+},
+    hotelInDetail: 
+{
+  
+},
+    ibe: {
+  ibeGeneral: [{"id":2891,"hotel_id":2631,"months_id":2,"is_enable_rate_desktop":1,"rate_display_id":1,"rate_display":"Average per night","default_rate_display":"Average per night","default_rate_display_id":1}],
+  ibeProductDisplay: [{"id":2881,"hotel_id":2631,"is_service_enhancements":1,"is_mandatory":1,"default_product_tab_id":1,"desktop_layout_id":1,"desktop_layout_settings_id":4,"desktop_layout_default_id":1,"rooms_tab_id":3,"rates_tab_id":3,"packages_tab_id":2,"offers_tab_id":3,"filters_ids":"2,3,9,7,4,6,8"}]
+},
+  };
+  
+  if (!window.GLXExtensions){
+    window.GLXExtensions = { tcIntegratedDataLayer: { isEnabled: true, config: tcIntegratedDatalayerConfig } }
+  } else {
+    window.GLXExtensions.tcIntegratedDataLayer = { isEnabled: true, config: tcIntegratedDatalayerConfig }
+  } 
+</script>
+<script>
+    console.log('Inside Theme Extension - Global Head', 'prod');
+</script>
+<!--
+
+
+<link rel="stylesheet" href="/css/custom/2675/287/main/5e5652322a1fd992a0f62a7b7221aeb7/main.css" /> -->
+
+
+<link rel="preload" href="/css/custom/2675/307/main/b3f741089e9edad63132b11bfcbcd0c4/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/css/custom/2675/307/main/b3f741089e9edad63132b11bfcbcd0c4/main.css" /></noscript>
+<style>
+/* While loading */
+glx-tc-lead-rate:not([data-state="ready"]) {
+    opacity: 0.5;
+    cursor: wait;
+}
+/* avoid content jumping after loading in case there is no fallback */
+glx-tc-lead-rate-member-value,
+glx-tc-lead-rate-value {
+    &:empty::before {
+        content: '\00a0'; /* &nbsp; equivalent to force taking space */
+    }
+}
+/* If there is no rate or fallback, we hide the rate */
+glx-tc-lead-rate[data-empty="true"] {
+    display: none!important;
+}
+</style>
+
+
+<!-- webcomponents for rates from proxy -->
+<script type="module" src="/integration-tools/rate-components/public/rates-proxy.js?v1.4.0" ></script>
+
+
+<link type="image/x-icon" href="https://image-tc.galaxy.tf/wipng-cus0q0yclhqdu4405xpbp2pk4/favicon.png" rel="shortcut icon"/>
+<!-- Facebook Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1388303561585737');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1388303561585737&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1048600094265336');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1048600094265336&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  @media(min-width: 1025px){
+    
+    .navigation--property>ul>li > a[href="/sunway-resort/discovery"] {
+  display: none;
+}
+    
+  .navigation--property>ul>li > a[href="https://gifts.sunwayhotels.com/sunway-city-kuala-lumpur"] {
+    display: block;
+  }
+
+  }
+
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a[href="https://gifts.sunwayhotels.com/sunway-city-kuala-lumpur"]').forEach(function(link) {
+      if (link.parentElement) {
+        link.parentElement.style.display = 'list-item';
+      }
+    });
+  });
+</script>
+
+<!-- Dark overlay removal-->
+<style>
+  .hero__slider-image:after, .hero__slider-video:after {
+  background-image: unset !important;
+  }
+</style>
+<title>WEDDINGS | Sunway Resort</title>
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<meta property="og:site_name" content="Sunway Resort" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings" />
+<meta property="og:title" content="WEDDINGS | Sunway Resort" />
+<meta property="og:description" content="" />
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/www.sunwayhotels.com\/sunway-resort","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/www.sunwayhotels.com\/sunway-resort\/MeetingAndEvents","name":"Meetings &amp; events"}},{"@type":"ListItem","position":3,"item":{"@id":"https:\/\/www.sunwayhotels.com\/sunway-resort\/MeetingAndEvents\/weddings","name":"Weddings"}}]}</script>
+<script>var websiteID = 2675;</script>
+<script>var cms = 103891</script>
+<script>var ts_roll_up_tracking = 'enabled';</script>
+<script> var ts_analytics = {"booking_engine_hotel_id":"110603","hotel_bid":107011,"master_brand_bid":682143,"brand_bid":"","master_brand_chain_id":""}</script>
+<script>
+var dl = {"pageLanguage":"en","tvs":"tvs_yes","websiteLanguage":"en","pageSection":"not_applicable","pageSubSection":"not_applicable","contentGroup":"not_applicable","globalProduct":"web","event":"datalayer-first-render","productPurchased":"custom","propertyWebsiteLanguages":1,"webHostname":"sunwayhotels.com","parentHostname":"sunwayhotels.com","websiteProducts":"web,be5","websiteType":"bundle","webType":"normal"};
+				dl.loggedIn = galaxyGMS.isUserLoggedIn() ? "yes" : "no";
+				dl.memberTier = galaxyGMS.userTierKey() ? galaxyGMS.userTierKey() : "null";
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-TL2MM4B');
+		</script>
+
+<style>
+/* For WYSIWYG content, CSS class are added to figure/images instead of relying only on inline style attribute. These images have the class "glx-cke5-image" added so we can target them safely. */
+figure.image_resized.glx-cke5-image[style*="width"] img {
+    width: 100%;
+    height: auto;
+}
+</style>
+<script>
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+			new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-P5LMVLJ');
+			</script>
+<script>
+				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','dataLayer','GTM-WH98PSC');
+				</script>
+<script>_dynamic_base = "https://dynamic.travelclick-websolutions.com"</script>
+</head>
+<body class="g_free-template-property no-js " data-aria-default="Open in new tab">
+<script>document.body.classList.remove("no-js");document.body.classList.add('js-loading');</script>
+<div class="wrapper wrapper--property gutter">
+	<header id="main-header" class="header header--property " data-days="1">
+		<div class="header__inner">
+			<div class="container">
+				<div class="header__inner-holder">
+					<a href="/sunway-resort" class="logo js-galaxy-logo">
+						<img src="https://image-tc.galaxy.tf/wipng-2qqsdu2ksfqti73hk9dzgmxhi/website-logo-size-02.png" alt="Official logo of Sunway Resort Hotel">
+					</a>
+
+					<div class="header__content">
+						<div class="header__actions">
+							<div class="header__utilities"> 
+								<ul>
+									
+
+
+                   
+										<li class="d-none d-lg-block">
+											<a href="/sunway-resort/discovery" target="_blank"  aria-label="Go to Sunway Discovery  (opens in a new tab)">
+												<span>SUNWAY DISCOVERY</span>
+											</a>
+										</li>
+									
+
+									 
+										<li class="d-none d-lg-block">
+											<a href="/" target="_blank" >
+												<span>DESTINATIONS</span>
+											</a>
+										</li>
+									
+
+                  
+
+									
+										<li>
+											<a href="/sunway-resort/sustainability" >
+												<img class="d-none d-md-inline-block d-lg-none" src="/integration/sunway/public/images/svgs/ico-phone.svg" alt="">
+
+												<span>SUSTAINABILITY</span>
+											</a>
+										</li>
+									
+                  <div class="gp-nav-wrapper">
+                    <div class="js-insert-gms-header gp-login-wrp"></div> 
+                    <div class="js-insert-gms-header header-gms-container-mobile"></div>
+					 
+                  </div>
+								</ul>
+							</div><!-- /.header__utilities -->
+
+							<div class="header__book">
+								<button class="nav-btn" data-toggle="modal" aria-label="Toggle Navigation Menu" data-target="#modal-menu">
+									<span></span>
+									<span></span>
+									<span></span>
+								</button>
+
+								<button type="button" data-toggle="modal" data-target="#modal-bm" class="btn btn-secondary js-galaxy-open-bm d-none">
+									<span>Book Now</span>
+								</button>
+							</div><!-- /.header__book -->
+						</div><!-- /.header__actions -->
+
+						<div class="header__bar">
+							<nav class="navigation navigation--property navigation--dark">
+								<ul>
+									
+										<li class="has-dropdown d-none">
+											<a href="" >
+												<span>Stay</span>
+
+												<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+												<path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+												</svg>
+											</a>
+
+											<div class="navigation__dropdown js-custom-scroll">
+												<ul>
+													
+																													<li>
+																	<a href="/sunway-pyramid">Sunway Pyramid Hotel</a>
+															</li>
+																													<li>
+																	<a href="/sunway-lagoon">Sunway Lagoon Hotel </a>
+															</li>
+																											
+												</ul>
+											</div><!-- /.dropdown -->
+										</li>
+									
+
+									<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/accommodation" class=""
+	>
+		Accommodation
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/accommodation/rooms-and-suites" >Rooms & Suites</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/accommodation/the-villas" >The Villas</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/dining" class=""
+	>
+		Dining
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/dining/gordon-ramsay-bar-and-grill" >Gordon Ramsay Bar & Grill</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/black-tap-craft-burgers-shakes" >BLACK TAP CRAFT BURGERS & SHAKES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/sunset-terrace" >SUNSET TERRACE</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/dining/linkway-cafe" >Linkway Café</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/top-picks" >Top picks around Sunway City</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/MeetingAndEvents" class="current"
+	aria-current="page">
+		Meetings & Events
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/business-meetings" >Business Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/Green-Meetings" >Green Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/convention-centre" >Convention Centre</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/corporate-dinners" >Corporate Dinners</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/weddings" >WEDDINGS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/event-venues" >Event Venues</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/speciality-venues" >Speciality Venues</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/offers/meeting-events-packages" >PACKAGES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/stay-with-us" >Stay With Us</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/rfp" >Request For Proposal</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/facilitiesandservices" class=""
+	>
+		Facilities & Services
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/wonderland-kids-club" >WONDERLAND EXPLORERS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/waterventure" >WATERVENTURE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/swimming-pool" >SWIMMING POOL </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/health-club" >HEALTH CLUB </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/20th-club" >20TH CLUB</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/premium-leisure-lounge" >PREMIUM LEISURE LOUNGE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/spa-wellness-centre" >Sunway MEDISPA</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/transport-services" >TRANSPORT SERVICES</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/offers" class=""
+	>
+		Offers
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/offers/room-offers" >Room Offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/dining-offers" >Dining offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/meeting-events-packages" >Meetings & Events Packages</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/kids-experiences" >Kids' Experiences</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/sunway-moments" >Sunway Moments</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/festive-season" class=""
+	>
+		FESTIVE SEASON
+			</a>
+
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/explore" class=""
+	>
+		Explore
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/explore/theme-park" >Theme Park</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/shopping" >SHOPPING</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/dining-experiences" >DINING EXPERIENCES</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/entertainment" >ENTERTAINMENT</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/kuala-lumpur-attractions" >KUALA LUMPUR ATTRACTIONS</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/discovery" class=""
+	>
+		Sunway Discovery
+			</a>
+
+	</li>
+<li
+	>
+	<a href="https://gifts.sunwayhotels.com/sunway-city-kuala-lumpur" class=""
+	>
+		Gift Card
+			</a>
+
+	</li>
+	
+
+								</ul>
+							</nav>
+						</div><!-- /.header__bar header__navigation-/-dark -->
+					</div><!-- /.header__content -->
+				</div><!-- /.header__inner-holder -->
+			</div><!-- /.container -->
+			<div class="award-img-logo-wrapper">
+				
+			</div>	
+		</div><!-- /.header__inner -->
+
+		<div class="header__navigation">
+			<div class="container">
+				<nav class="navigation navigation--property">
+					<ul>
+						
+							<li class="has-dropdown d-none">
+								<a href="" >
+									<span>Stay</span>
+
+									<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+									<path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+									</svg>
+								</a>
+
+								<div class="navigation__dropdown js-custom-scroll">
+									<ul>
+										
+																				<li>
+											<a href="/sunway-pyramid">Sunway Pyramid Hotel</a>
+										</li>
+																				<li>
+											<a href="/sunway-lagoon">Sunway Lagoon Hotel </a>
+										</li>
+																				
+									</ul>
+								</div><!-- /.dropdown -->
+							</li>
+						
+
+						<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/accommodation" class=""
+	>
+		Accommodation
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/accommodation/rooms-and-suites" >Rooms & Suites</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/accommodation/the-villas" >The Villas</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/dining" class=""
+	>
+		Dining
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/dining/gordon-ramsay-bar-and-grill" >Gordon Ramsay Bar & Grill</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/black-tap-craft-burgers-shakes" >BLACK TAP CRAFT BURGERS & SHAKES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/sunset-terrace" >SUNSET TERRACE</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/dining/linkway-cafe" >Linkway Café</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/top-picks" >Top picks around Sunway City</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/MeetingAndEvents" class="current"
+	aria-current="page">
+		Meetings & Events
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/business-meetings" >Business Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/Green-Meetings" >Green Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/convention-centre" >Convention Centre</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/corporate-dinners" >Corporate Dinners</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/weddings" >WEDDINGS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/event-venues" >Event Venues</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/speciality-venues" >Speciality Venues</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/offers/meeting-events-packages" >PACKAGES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/stay-with-us" >Stay With Us</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/rfp" >Request For Proposal</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/facilitiesandservices" class=""
+	>
+		Facilities & Services
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/wonderland-kids-club" >WONDERLAND EXPLORERS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/waterventure" >WATERVENTURE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/swimming-pool" >SWIMMING POOL </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/health-club" >HEALTH CLUB </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/20th-club" >20TH CLUB</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/premium-leisure-lounge" >PREMIUM LEISURE LOUNGE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/spa-wellness-centre" >Sunway MEDISPA</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/transport-services" >TRANSPORT SERVICES</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/offers" class=""
+	>
+		Offers
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/offers/room-offers" >Room Offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/dining-offers" >Dining offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/meeting-events-packages" >Meetings & Events Packages</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/kids-experiences" >Kids' Experiences</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/sunway-moments" >Sunway Moments</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/festive-season" class=""
+	>
+		FESTIVE SEASON
+			</a>
+
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/explore" class=""
+	>
+		Explore
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown js-custom-scroll">
+		<ul>
+						<li>
+				<a href="/sunway-resort/explore/theme-park" >Theme Park</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/shopping" >SHOPPING</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/dining-experiences" >DINING EXPERIENCES</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/entertainment" >ENTERTAINMENT</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/kuala-lumpur-attractions" >KUALA LUMPUR ATTRACTIONS</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/discovery" class=""
+	>
+		Sunway Discovery
+			</a>
+
+	</li>
+<li
+	>
+	<a href="https://gifts.sunwayhotels.com/sunway-city-kuala-lumpur" class=""
+	>
+		Gift Card
+			</a>
+
+	</li>
+	
+
+					</ul>
+				</nav>
+			</div>
+		</div>
+
+		
+
+		
+	</header><!-- /.header -->
+
+	<div class="modal modal-base modal-scale" id="modal-menu" tabindex="-1" role="dialog" aria-label="More Menu" aria-hidden="true">
+	    <div class="modal-dialog" role="document">
+	    	<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+	    		<svg xmlns="http://www.w3.org/2000/svg" width="20.193" height="20.193" viewBox="0 0 20.193 20.193">
+	    		  <path d="M20.193 2.38L17.814 0 10.1 7.717 2.38 0 0 2.38l7.717 7.72L0 17.814l2.38 2.38 7.72-7.718 7.717 7.717 2.38-2.38-7.721-7.713z" fill="#fff"/>
+	    		</svg>
+	    	</button>
+
+	    	<div class="modal-base__wave" style="background-image: url(/integration/sunway/public/images/svgs/wave.svg);">
+	    	</div><!-- /.modal__wave -->
+
+			<div class="more-menu" id="more-menu">
+				<a href="#" class="more-menu__logo">
+					<img src="https://image-tc.galaxy.tf/wipng-2qqsdu2ksfqti73hk9dzgmxhi/website-logo-size-02.png" alt="Official logo of Sunway Resort Hotel">
+				</a>
+
+				<nav class="more-menu__navigation navigation navigation--dark">
+					<ul>
+						
+						<li class="has-dropdown d-none">
+							<a href="" >
+								<span>Stay</span>
+
+								<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+								  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+								</svg>
+							</a>
+
+							<div class="navigation__dropdown">
+								<ul>
+									
+																		<li>
+									    <a href="/sunway-pyramid">Sunway Pyramid Hotel</a>
+									</li>
+																		<li>
+									    <a href="/sunway-lagoon">Sunway Lagoon Hotel </a>
+									</li>
+																		
+								</ul>
+							</div><!-- /.dropdown -->
+						</li>
+						
+
+						<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/accommodation" class=""
+	>
+		Accommodation
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/accommodation/rooms-and-suites" >Rooms & Suites</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/accommodation/the-villas" >The Villas</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/dining" class=""
+	>
+		Dining
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/dining/gordon-ramsay-bar-and-grill" >Gordon Ramsay Bar & Grill</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/black-tap-craft-burgers-shakes" >BLACK TAP CRAFT BURGERS & SHAKES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/sunset-terrace" >SUNSET TERRACE</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/dining/linkway-cafe" >Linkway Café</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/dining/top-picks" >Top picks around Sunway City</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/MeetingAndEvents" class="current"
+	aria-current="page">
+		Meetings & Events
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/business-meetings" >Business Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/Green-Meetings" >Green Meetings</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/convention-centre" >Convention Centre</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/corporate-dinners" >Corporate Dinners</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/weddings" >WEDDINGS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/event-venues" >Event Venues</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/speciality-venues" >Speciality Venues</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/offers/meeting-events-packages" >PACKAGES</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/stay-with-us" >Stay With Us</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/MeetingAndEvents/rfp" >Request For Proposal</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/facilitiesandservices" class=""
+	>
+		Facilities & Services
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/wonderland-kids-club" >WONDERLAND EXPLORERS</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/waterventure" >WATERVENTURE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/swimming-pool" >SWIMMING POOL </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/health-club" >HEALTH CLUB </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/20th-club" >20TH CLUB</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/premium-leisure-lounge" >PREMIUM LEISURE LOUNGE </a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/spa-wellness-centre" >Sunway MEDISPA</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/facilitiesandservices/transport-services" >TRANSPORT SERVICES</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/offers" class=""
+	>
+		Offers
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/offers/room-offers" >Room Offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/dining-offers" >Dining offers</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/meeting-events-packages" >Meetings & Events Packages</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/kids-experiences" >Kids' Experiences</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/offers/sunway-moments" >Sunway Moments</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/festive-season" class=""
+	>
+		FESTIVE SEASON
+			</a>
+
+	</li>
+<li
+		class="has-dropdown"
+	>
+	<a href="/sunway-resort/explore" class=""
+	>
+		Explore
+				<svg xmlns="http://www.w3.org/2000/svg" width="11.898" height="7.337" viewBox="0 0 11.898 7.337">
+		  <path data-name="Path 942" d="M11.898 1.388L10.51 0 5.949 4.561 1.388 0l-1.39 1.388 5.949 5.949z" fill="currentColor"/>
+		</svg>
+			</a>
+
+		<div class="navigation__dropdown">
+		<ul>
+						<li>
+				<a href="/sunway-resort/explore/theme-park" >Theme Park</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/shopping" >SHOPPING</a>
+			</li>
+						<li>
+				<a href="/sunway-resort/explore/dining-experiences" >DINING EXPERIENCES</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/entertainment" >ENTERTAINMENT</a>
+			</li>
+						<li>
+				<a href="https://www.sunwayhotels.com/sunway-resort/explore/kuala-lumpur-attractions" >KUALA LUMPUR ATTRACTIONS</a>
+			</li>
+					</ul>
+	</div>
+	</li>
+<li
+	>
+	<a href="/sunway-resort/discovery" class=""
+	>
+		Sunway Discovery
+			</a>
+
+	</li>
+<li
+	>
+	<a href="https://gifts.sunwayhotels.com/sunway-city-kuala-lumpur" class=""
+	>
+		Gift Card
+			</a>
+
+	</li>
+	
+
+					</ul>
+				</nav>
+			</div><!-- /.more-menu -->
+		</div><!-- /.modal-dialog -->
+	</div><!-- /.modal modal-images -->
+
+	
+	
+	<div class="modal modal-base modal-scale" id="modal-bm" tabindex="-1" role="dialog" aria-label="Booking Mask" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<svg xmlns="http://www.w3.org/2000/svg" width="20.193" height="20.193" viewBox="0 0 20.193 20.193">
+			  <path d="M20.193 2.38L17.814 0 10.1 7.717 2.38 0 0 2.38l7.717 7.72L0 17.814l2.38 2.38 7.72-7.718 7.717 7.717 2.38-2.38-7.721-7.713z" fill="#fff"/>
+			</svg>
+		</button>
+
+		<div class="modal-content" style="background-image: url('/integration/sunway/public/images/svgs/wave.svg')">
+			<div class="bm-full bm-full--property">
+				<div class="container">
+					<a href="#" class="logo">
+						<img src="https://image-tc.galaxy.tf/wipng-c4r1j01eec6hpx1ofzryehqqb/sr-sckl-3d-v-logo-18082021-130x78.png" alt="Official logo of Sunway Resort Sunway City Kuala Lumpur">
+					</a>
+
+					
+					<span class="border-default"></span>
+
+					<h2 class="h2 bm-full__title">MAKE A RESERVATION</h2><!-- /.h2 bm-full__title -->
+					
+
+					<div class="bm-full__inner js-bm-tab  active">
+						<div class="bm-full__form js-bm-full">
+							<form action="https://reservations.travelclick.com/110603?" method="get" target="_blank" class="js-booking-form">
+								<div class="bm-full__datepicker-container js-datepicker-container">
+
+								</div><!-- /.bm-full__datepicker-container js-datepicker-container -->
+
+								<div class="bm-full__box">
+									<div class="bm-full__row">
+										<div class="bm-full__control">
+											<div class="js-select select-filter-inline bm-full__select clickable-options">
+												<select class="js-bm__hotel" name="location" id="bm-location" data-placeholder="BEGIN YOUR JOURNEY">
+													<option selected value="https://reservations.travelclick.com/110603?">Sunway Resort Hotel</option>
+
+													
+																										<option value="https://reservations.travelclick.com/110613?">Sunway Pyramid Hotel													</option>
+																										<option value="https://reservations.travelclick.com/110621?">Sunway Lagoon Hotel 													</option>
+																										
+												</select>
+											</div><!-- /.select -->
+										</div><!-- /.bm-full__control -->
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row">
+										<div class="bm-full__col">
+											<div class="bm-full__control">
+												<input type="text" name="datein" class="bm-full__datepicker js-datepicker-start bm-full__field" readonly placeholder="CHECK IN">
+
+												<svg class="bm-full__icon" xmlns="http://www.w3.org/2000/svg" width="16.837" height="17.219" viewBox="0 0 16.837 17.219">
+													<g transform="translate(-5.411)">
+														<g transform="translate(5.411)">
+															<path d="M119.18,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.364Z" transform="translate(-113.098 -249.133)" fill="#f3f3f3"/>
+															<path d="M215.815,258.632a.391.391,0,0,0-.39-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -249.133)" fill="#f3f3f3"/>
+															<path d="M312.443,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391Z" transform="translate(-299.544 -249.133)" fill="#f3f3f3"/>
+															<path d="M119.18,355.266a.391.391,0,0,0-.391-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.363Z" transform="translate(-113.098 -342.357)" fill="#f3f3f3"/>
+															<path d="M215.815,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -342.357)" fill="#f3f3f3"/>
+															<path d="M312.443,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391v-1.363Z" transform="translate(-299.544 -342.357)" fill="#f3f3f3"/>
+															<path d="M20.749,54.149v2.083a1.7,1.7,0,0,1-1.705,1.7H17.969a1.71,1.71,0,0,1-1.715-1.7v-2.09H11.406v2.09a1.71,1.71,0,0,1-1.715,1.7H8.615a1.7,1.7,0,0,1-1.7-1.7V54.149a1.55,1.55,0,0,0-1.5,1.542V67.9a1.551,1.551,0,0,0,1.543,1.553H20.7A1.553,1.553,0,0,0,22.248,67.9V55.692A1.55,1.55,0,0,0,20.749,54.149Zm-.5,12.989a.667.667,0,0,1-.667.667H8.047a.667.667,0,0,1-.667-.667V60.833a.667.667,0,0,1,.667-.667H19.582a.667.667,0,0,1,.667.667v6.305Z" transform="translate(-5.411 -52.232)" fill="#f3f3f3"/>
+															<path d="M80.135,4.584H81.2A.584.584,0,0,0,81.783,4V.585A.585.585,0,0,0,81.2,0H80.135a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,80.135,4.584Z" transform="translate(-76.935)" fill="#f3f3f3"/>
+															<path d="M345.043,4.584h1.064A.584.584,0,0,0,346.691,4V.585A.585.585,0,0,0,346.107,0h-1.064a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,345.043,4.584Z" transform="translate(-332.499)" fill="#f3f3f3"/>
+														</g>
+													</g>
+												</svg>
+											</div><!-- /.bm-full__control -->
+										</div><!-- /.bm-full__col -->
+
+										<div class="bm-full__col">
+											<div class="bm-full__control">
+												<input type="text" name="dateout" class="bm-full__datepicker js-datepicker-end bm-full__field" readonly placeholder="CHECK OUT">
+
+												<svg class="bm-full__icon" xmlns="http://www.w3.org/2000/svg" width="16.837" height="17.219" viewBox="0 0 16.837 17.219">
+													<g transform="translate(-5.411)">
+														<g transform="translate(5.411)">
+															<path d="M119.18,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.364Z" transform="translate(-113.098 -249.133)" fill="#f3f3f3"/>
+															<path d="M215.815,258.632a.391.391,0,0,0-.39-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -249.133)" fill="#f3f3f3"/>
+															<path d="M312.443,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391Z" transform="translate(-299.544 -249.133)" fill="#f3f3f3"/>
+															<path d="M119.18,355.266a.391.391,0,0,0-.391-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.363Z" transform="translate(-113.098 -342.357)" fill="#f3f3f3"/>
+															<path d="M215.815,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -342.357)" fill="#f3f3f3"/>
+															<path d="M312.443,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391v-1.363Z" transform="translate(-299.544 -342.357)" fill="#f3f3f3"/>
+															<path d="M20.749,54.149v2.083a1.7,1.7,0,0,1-1.705,1.7H17.969a1.71,1.71,0,0,1-1.715-1.7v-2.09H11.406v2.09a1.71,1.71,0,0,1-1.715,1.7H8.615a1.7,1.7,0,0,1-1.7-1.7V54.149a1.55,1.55,0,0,0-1.5,1.542V67.9a1.551,1.551,0,0,0,1.543,1.553H20.7A1.553,1.553,0,0,0,22.248,67.9V55.692A1.55,1.55,0,0,0,20.749,54.149Zm-.5,12.989a.667.667,0,0,1-.667.667H8.047a.667.667,0,0,1-.667-.667V60.833a.667.667,0,0,1,.667-.667H19.582a.667.667,0,0,1,.667.667v6.305Z" transform="translate(-5.411 -52.232)" fill="#f3f3f3"/>
+															<path d="M80.135,4.584H81.2A.584.584,0,0,0,81.783,4V.585A.585.585,0,0,0,81.2,0H80.135a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,80.135,4.584Z" transform="translate(-76.935)" fill="#f3f3f3"/>
+															<path d="M345.043,4.584h1.064A.584.584,0,0,0,346.691,4V.585A.585.585,0,0,0,346.107,0h-1.064a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,345.043,4.584Z" transform="translate(-332.499)" fill="#f3f3f3"/>
+														</g>
+													</g>
+												</svg>
+											</div><!-- /.bm-full__control -->
+										</div><!-- /.bm-full__col -->
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row">
+										<div class="qty js-qty">
+											<label for="bm-adults" class="bm-full__label d-none">Rooms</label>
+
+											<div class="bm-full__control">
+												<input readonly type="text" class="bm-full__field bm-full__field--placeholder js-qty-field" name="rooms" id="bm-rooms" data-min="1" placeholder="Rooms">
+
+												<svg class="bm-full__icon" xmlns="http://www.w3.org/2000/svg" width="22" height="18.072" viewBox="0 0 22 18.072">
+													<g fill="#f3f3f3">
+														<path d="M1.286 18.071l.525-1.571H.786v1.571zM21.214 18.071V16.5h-1.025l.523 1.571zM1.179 2.357H2.75V.786a.786.786 0 1 0-1.571 0zM0 13.357h22v2.357H0zM.786 12.572h20.429v-1.179a1.964 1.964 0 0 0-1.964-1.964H2.75a1.964 1.964 0 0 0-1.964 1.964zM2.75 6.679A1.182 1.182 0 0 1 3.929 5.5h5.5a1.182 1.182 0 0 1 1.179 1.179v1.964h.786V6.679A1.182 1.182 0 0 1 12.573 5.5h5.5a1.182 1.182 0 0 1 1.179 1.179v1.964a2.745 2.745 0 0 1 1.571.5v-6H1.179v6a2.745 2.745 0 0 1 1.571-.5z"/>
+														<path d="M3.929 6.286a.393.393 0 0 0-.393.393v1.964h6.286V6.679a.393.393 0 0 0-.393-.393zM12.572 6.286a.393.393 0 0 0-.393.393v1.964h6.286V6.679a.393.393 0 0 0-.393-.393zM20.821.786a.786.786 0 1 0-1.571 0v1.571h1.571z"/>
+													</g>
+												</svg>
+
+												<button type="button" class="qty__arrow qty__arrow--decrease js-qty-decrease">
+													<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+														<path d="M0 1.184L1.185 0l3.893 3.892L8.971 0l1.184 1.184-5.077 5.078z" fill="#f3f3f3"/>
+													</svg>
+												</button>
+
+												<button type="button" class="qty__arrow qty__arrow--increase js-qty-increase">
+													<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+														<path d="M0 5.078l1.184 1.184L5.077 2.37 8.97 6.262l1.185-1.184L5.077 0z" fill="#f3f3f3"/>
+													</svg>
+												</button>
+											</div><!-- /.bm-full__control -->
+										</div><!-- /.qty -->
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row">
+										<div class="bm-full__col">
+											<div class="qty js-qty">
+												<label for="bm-adults" class="bm-full__label">ADULTS</label>
+
+												<div class="bm-full__control">
+													<input readonly type="text" class="bm-full__field js-qty-field" name="adults" id="bm-adults" data-min="1" value="2">
+
+													<button type="button" class="qty__arrow qty__arrow--decrease js-qty-decrease">
+														<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+															<g transform="translate(7660.715 5864.198)">
+																<g transform="translate(-7660.715 -5857.936) rotate(-90)">
+																	<g transform="translate(0)">
+																	<path d="M5.078,0,6.262,1.185,2.37,5.078,6.262,8.971,5.078,10.155,0,5.078Z" fill="#f3f3f3"/>
+																	</g>
+																</g>
+															</g>
+														</svg>
+													</button>
+
+													<button type="button" class="qty__arrow qty__arrow--increase js-qty-increase">
+														<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+															<g transform="translate(7660.714 5884.063)">
+																<g transform="translate(-7650.559 -5884.063) rotate(90)">
+																	<g transform="translate(0)">
+																	<path d="M5.078,10.155,6.262,8.971,2.37,5.078,6.262,1.185,5.078,0,0,5.078Z" fill="#f3f3f3"/>
+																	</g>
+																</g>
+															</g>
+														</svg>
+													</button>
+												</div><!-- /.bm-full__control -->
+											</div><!-- /.qty -->
+										</div><!-- /.bm-full__col -->
+
+										
+										<div class="bm-full__col">
+											<div class="qty js-qty">
+												<label for="bm-children" class="bm-full__label">Children</label>
+
+												<div class="bm-full__control">
+													<input readonly type="text" class="bm-full__field js-qty-field" name="children" id="bm-children" data-min="0" value="0">
+
+													<button type="button" class="qty__arrow qty__arrow--decrease js-qty-decrease">
+														<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+															<g transform="translate(7660.715 5864.198)">
+																<g transform="translate(-7660.715 -5857.936) rotate(-90)">
+																	<g transform="translate(0)">
+																	<path d="M5.078,0,6.262,1.185,2.37,5.078,6.262,8.971,5.078,10.155,0,5.078Z" fill="#f3f3f3"/>
+																	</g>
+																</g>
+															</g>
+														</svg>
+													</button>
+
+													<button type="button" class="qty__arrow qty__arrow--increase js-qty-increase">
+														<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+															<g transform="translate(7660.714 5884.063)">
+																<g transform="translate(-7650.559 -5884.063) rotate(90)">
+																	<g transform="translate(0)">
+																	<path d="M5.078,10.155,6.262,8.971,2.37,5.078,6.262,1.185,5.078,0,0,5.078Z" fill="#f3f3f3"/>
+																	</g>
+																</g>
+															</g>
+														</svg>
+													</button>
+												</div><!-- /.bm-full__control -->
+											</div><!-- /.qty -->
+										</div><!-- /.bm-full__col -->
+										
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row">
+										<div class="bm-full__control">
+											<div class="js-select select-filter-inline bm-full__select clickable-options" >
+												<select class="promo-select" name="codetype" id="promo-select" data-placeholder="Select promo code type">
+													<option value=""></option>
+													
+														<option value="groupid">Group Attendee</option>
+													
+													
+														<option value="discount">Discount Code</option>
+													
+													
+														<option value="identifier">Rate Access/Corporate Code</option>
+													
+													
+														<option value="iata">Travel Agency Code</option>
+													
+												</select>
+											</div><!-- /.select -->
+										</div><!-- /.bm-full__control -->
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row">
+										<div class="bm-full__control">
+											<input type="text" name="promoCode" class="bm-full__field bm-full__field--bordered" id="bm-promo" placeholder="ENTER A PROMO CODE" />
+
+											<svg class="bm-full__icon" xmlns="http://www.w3.org/2000/svg" width="18.213" height="18.587" viewBox="0 0 18.213 18.587">
+												<g transform="translate(-4.92 0)">
+													<g transform="translate(4.919 0)">
+														<circle cx="0.777" cy="0.777" r="0.777" transform="translate(5.859 6.938)" fill="#1D1D1D"/>
+														<circle cx="0.777" cy="0.777" r="0.777" transform="translate(10.795 10.092)" fill="#1D1D1D"/>
+														<path d="M22.9,10.32l-.282-.385A1.213,1.213,0,0,1,22.6,8.522l.274-.388a1.212,1.212,0,0,0-.419-1.767l-.419-.225a1.207,1.207,0,0,1-.621-1.268L21.5,4.4A1.21,1.21,0,0,0,20.358,3l-.476-.019A1.214,1.214,0,0,1,18.769,2.1l-.133-.457A1.207,1.207,0,0,0,16.995.874l-.438.187a1.207,1.207,0,0,1-1.379-.3L14.862.4a1.207,1.207,0,0,0-1.813.015l-.312.358a1.211,1.211,0,0,1-1.375.324L10.92.916a1.213,1.213,0,0,0-1.63.8l-.126.461a1.2,1.2,0,0,1-1.1.887l-.476.027a1.209,1.209,0,0,0-1.12,1.428l.088.468a1.207,1.207,0,0,1-.6,1.276L5.542,6.5a1.209,1.209,0,0,0-.388,1.771l.282.385a1.213,1.213,0,0,1,.011,1.413l-.274.388a1.212,1.212,0,0,0,.419,1.767l.419.225a1.207,1.207,0,0,1,.621,1.268l-.08.468a1.21,1.21,0,0,0,1.143,1.409l.476.019a1.214,1.214,0,0,1,1.112.872l.133.457a1.207,1.207,0,0,0,1.642.773l.438-.187a1.207,1.207,0,0,1,1.379.3l.316.354A1.207,1.207,0,0,0,15,18.169l.312-.358a1.211,1.211,0,0,1,1.375-.324l.442.183a1.213,1.213,0,0,0,1.63-.8l.126-.461a1.2,1.2,0,0,1,1.1-.887l.476-.027a1.209,1.209,0,0,0,1.12-1.428l-.088-.468a1.207,1.207,0,0,1,.6-1.276l.415-.232A1.207,1.207,0,0,0,22.9,10.32ZM9.678,7.715a1.874,1.874,0,1,1,1.874,1.874A1.873,1.873,0,0,1,9.678,7.715Zm2.236,4.833a.458.458,0,0,1-.644.061h0a.458.458,0,0,1-.061-.644l4.917-5.922a.457.457,0,0,1,.7.583Zm4.578.194a1.874,1.874,0,1,1,1.874-1.874A1.873,1.873,0,0,1,16.492,12.742Z" transform="translate(-4.919 0)" fill="#fff"/>
+													</g>
+												</g>
+											</svg>
+										</div><!-- /.bm-full__control -->
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__row pull-up">
+										<button type="submit" class="btn btn-secondary btn-block"><span>Check Availability</span></button>
+									</div><!-- /.bm-full__row -->
+
+									<div class="bm-full__actions">
+										<a href="https://reservations.travelclick.com/110603?" target="_blank">Modify Booking</a>
+									</div><!-- /.bm-full__actions -->
+								</div><!-- /.bm-full__box -->
+							</form>
+						</div><!-- /.bm-full__form -->
+					</div><!-- /.bm-full__inner -->
+				</div><!-- /.container -->
+			</div><!-- /.bm-full -->
+		</div><!-- /.modal-content -->
+	</div><!-- /.modal-dialog -->
+</div><!-- /.modal modal-images -->
+  
+  
+
+<div class="hero    no-overlay" data-cms="list/hero">
+	<div class="hero__slider js-hero-slider">
+		<div class="hero__slider-clip swiper-container">
+			<div class="hero__slider-slides swiper-wrapper">
+
+	<div class="hero__slider-slide swiper-slide">
+		
+			<picture class="hero__slider-image fullsize-image ratio-container">
+				<img src="https://image-tc.galaxy.tf/wijpeg-250g1z6f0rvp7twbl1nrpyj1i/website-banner-02.jpg?width=2000" class=" ratio-media " alt="Bride in a white gown on marble stairs at Sunway Resort" fetchpriority="high">
+
+
+
+			</picture><!-- /.hero__slider-image -->
+		
+
+		<div class="hero__content">
+			<div class="container">
+				<div class="hero__content-inner">
+					
+
+					
+
+					<div class="hero__actions">
+						
+					</div><!-- /.hero__actions -->
+				</div><!-- /.hero__content-inner -->
+			</div><!-- /.container -->
+		</div><!-- /.hero__content -->
+	</div><!-- /.hero__slider-slide -->
+
+			</div><!-- /.hero__slider-slides -->
+		</div><!-- /.hero__slider-clip -->
+	</div><!-- /.hero__slider -->
+</div><!-- /.hero -->
+
+<div class="bm-bar__outer js-bm-container no-visible">
+	<div class="bm-bar bm-bar--prop js-bm-bar">
+		<div class="container">
+			<div class="bm-bar__inner">
+				<form action="https://reservations.travelclick.com/110603?" method="get" target="_blank" class="js-booking-form">
+					<div class="bm-bar__cols">
+						<div class="bm-bar__col">
+							<div class="qty js-qty">
+								<label for="bm-adults" class="bm-bar__label d-none">NO. OF ROOMS</label>
+
+								<div class="bm-bar__control">
+									<input readonly type="text" class="bm-bar__field js-qty-field" name="rooms" id="bm-rooms-bar" data-min="1" placeholder="NO. OF ROOMS">
+
+									<svg class="bm-bar__icon" xmlns="http://www.w3.org/2000/svg" width="22" height="18.072" viewBox="0 0 22 18.072">
+										<g fill="#e30512">
+											<path d="M1.286 18.071l.525-1.571H.786v1.571zM21.214 18.071V16.5h-1.025l.523 1.571zM1.179 2.357H2.75V.786a.786.786 0 1 0-1.571 0zM0 13.357h22v2.357H0zM.786 12.572h20.429v-1.179a1.964 1.964 0 0 0-1.964-1.964H2.75a1.964 1.964 0 0 0-1.964 1.964zM2.75 6.679A1.182 1.182 0 0 1 3.929 5.5h5.5a1.182 1.182 0 0 1 1.179 1.179v1.964h.786V6.679A1.182 1.182 0 0 1 12.573 5.5h5.5a1.182 1.182 0 0 1 1.179 1.179v1.964a2.745 2.745 0 0 1 1.571.5v-6H1.179v6a2.745 2.745 0 0 1 1.571-.5z"/>
+											<path d="M3.929 6.286a.393.393 0 0 0-.393.393v1.964h6.286V6.679a.393.393 0 0 0-.393-.393zM12.572 6.286a.393.393 0 0 0-.393.393v1.964h6.286V6.679a.393.393 0 0 0-.393-.393zM20.821.786a.786.786 0 1 0-1.571 0v1.571h1.571z"/>
+										</g>
+									</svg>
+
+									<button type="button" class="qty__arrow qty__arrow--decrease js-qty-decrease">
+										<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+											<path d="M0 1.184L1.185 0l3.893 3.892L8.971 0l1.184 1.184-5.077 5.078z" fill="#e30512"/>
+										</svg>
+									</button>
+
+									<button type="button" class="qty__arrow qty__arrow--increase js-qty-increase">
+										<svg xmlns="http://www.w3.org/2000/svg" width="10.155" height="6.263" viewBox="0 0 10.155 6.263">
+											<path d="M0 5.078l1.184 1.184L5.077 2.37 8.97 6.262l1.185-1.184L5.077 0z" fill="#e30512"/>
+										</svg>
+									</button>
+								</div><!-- /.bm-bar__control -->
+							</div><!-- /.qty -->
+						</div><!-- /.bm-bar__col -->
+
+						<div class="bm-bar__col">
+							<button type="button" class="bm-bar__field js-toggle" id="rooms-dropdown-toggle" data-escape data-target="#rooms-dropdown, #rooms-dropdown .bm-bar__dropdown-close.js-toggle">
+								<span class="bm-bar__field-value js-rooms-preview">
+									2 adults, 0 children
+								</span>
+
+								<svg class="bm-bar__icon" xmlns="http://www.w3.org/2000/svg" width="18.834" height="17.264" viewBox="0 0 18.834 17.264">
+									<g transform="translate(0 -2.5)">
+										<path d="M26.875,15.963l-3-1.5a.826.826,0,0,1-.459-.742V12.66c.072-.088.148-.188.226-.3a7.184,7.184,0,0,0,.927-1.82,1.245,1.245,0,0,0,.73-1.135V8.15a1.252,1.252,0,0,0-.314-.824V5.657a2.814,2.814,0,0,0-.657-2.048A3.951,3.951,0,0,0,21.22,2.5a3.952,3.952,0,0,0-3.11,1.108,2.814,2.814,0,0,0-.657,2.048v1.67a1.252,1.252,0,0,0-.314.824V9.405a1.248,1.248,0,0,0,.47.976,6.588,6.588,0,0,0,1.1,2.272v1.039a.829.829,0,0,1-.432.728l-2.8,1.527A2.83,2.83,0,0,0,14,18.433v1.331H28.44V18.5A2.817,2.817,0,0,0,26.875,15.963Z" transform="translate(-9.606)" fill="#e30512"/>
+										<path d="M5.645,20.337l2.8-1.527a.36.36,0,0,0,.187-.315v-.883a7.088,7.088,0,0,1-1.047-2.169,1.713,1.713,0,0,1-.522-1.234V12.953a1.715,1.715,0,0,1,.314-.986V10.481a3.274,3.274,0,0,1,.03-.752A4.36,4.36,0,0,0,5.964,9.5a3.141,3.141,0,0,0-3.453,2.825v1.437a1.093,1.093,0,0,0-.314.731v1.084a1.12,1.12,0,0,0,.412.868,4.811,4.811,0,0,0,1.144,1.973v.861a.682.682,0,0,1-.368.6L1.3,21.191A2.487,2.487,0,0,0,0,23.375v1.192H3.924v-1.33A3.3,3.3,0,0,1,5.645,20.337Z" transform="translate(0 -4.803)" fill="#e30512"/>
+									</g>
+								</svg>
+							</button><!-- /.bm-bar__field -->
+
+							<div class="bm-bar__dropdown" id="rooms-dropdown" data-escape>
+								<button type="button" class="bm-bar__dropdown-close js-toggle" data-escape data-target="#rooms-dropdown-toggle, #rooms-dropdown">
+									<svg xmlns="http://www.w3.org/2000/svg" width="11.205" height="11.205" viewBox="0 0 11.205 11.205">
+										<path d="M11.2,1.32,9.884,0,5.6,4.282,1.32,0,0,1.32,4.282,5.6,0,9.884,1.32,11.2,5.6,6.923,9.884,11.2l1.32-1.32L6.923,5.6Z" fill="#fff"/>
+									</svg>
+								</button>
+
+								<div class="qty js-qty">
+									<label for="adults" class="qty__label">ADULTS</label>
+
+									<div class="qty__group">
+										<button type="button" class="qty__btn qty__btn--decrease js-qty-decrease"></button>
+
+										<input readonly type="text" class="qty__field js-qty-field js-rooms-field" name="adults" id="adults" data-min="1" value="2" data-check-label="true" data-label="adult" data-label-plural="adults">
+
+										<button type="button" class="qty__btn qty__btn--increase js-qty-increase"></button>
+									</div><!-- /.qty__group -->
+								</div><!-- /.qty -->
+
+								
+								<div class="qty js-qty">
+									<label for="children" class="qty__label">Children</label>
+
+									<div class="qty__group">
+										<button type="button" class="qty__btn qty__btn--decrease js-qty-decrease"></button>
+
+										<input readonly type="text" class="qty__field js-qty-field js-rooms-field" name="children" id="children" data-min="0" value="0" data-label="children" data-label-plural="children">
+
+										<button type="button" class="qty__btn qty__btn--increase js-qty-increase"></button>
+									</div><!-- /.qty__group -->
+								</div><!-- /.qty -->
+								
+							</div><!-- /.bm-bar__dropdown -->
+						</div><!-- /.bm-bar__col -->
+
+						<div class="bm-bar__col">
+							<div class="bm-bar__datepickers js-datepicker">
+								<div class="bm-bar__datepickers-preview">
+									<span class="date-preview js-date-start-preview disabled">CHECK IN / CHECK OUT</span>
+
+									<span>/</span>
+
+									<span class="date-preview js-date-end-preview"></span>
+								</div>
+
+								<input type="text" name="datein" class="bm-bar__datepicker bm-bar__datepicker--start js-datepicker-start" readonly>
+								<input type="text" name="dateout" class="bm-bar__datepicker js-datepicker-end" readonly>
+
+								<svg class="bm-bar__icon" xmlns="http://www.w3.org/2000/svg" width="16.838" height="17.219" viewBox="0 0 16.838 17.219">
+									<g transform="translate(-5.41)">
+										<g transform="translate(5.411)">
+											<path d="M119.18,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.364Z" transform="translate(-113.098 -249.133)" fill="#e30512"/>
+											<path d="M215.815,258.632a.391.391,0,0,0-.39-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -249.133)" fill="#e30512"/>
+											<path d="M312.443,258.632a.391.391,0,0,0-.391-.39h-1.364a.391.391,0,0,0-.391.39V260a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391Z" transform="translate(-299.544 -249.133)" fill="#e30512"/>
+											<path d="M119.18,355.266a.391.391,0,0,0-.391-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.391-.391v-1.363Z" transform="translate(-113.098 -342.357)" fill="#e30512"/>
+											<path d="M215.815,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391Z" transform="translate(-206.324 -342.357)" fill="#e30512"/>
+											<path d="M312.443,355.266a.39.39,0,0,0-.39-.391h-1.364a.391.391,0,0,0-.391.391v1.363a.391.391,0,0,0,.391.391h1.364a.391.391,0,0,0,.39-.391v-1.363Z" transform="translate(-299.544 -342.357)" fill="#e30512"/>
+											<path d="M20.749,54.149v2.083a1.7,1.7,0,0,1-1.705,1.7H17.969a1.71,1.71,0,0,1-1.715-1.7v-2.09H11.406v2.09a1.71,1.71,0,0,1-1.715,1.7H8.615a1.7,1.7,0,0,1-1.7-1.7V54.149a1.55,1.55,0,0,0-1.5,1.542V67.9a1.551,1.551,0,0,0,1.543,1.553H20.7A1.553,1.553,0,0,0,22.248,67.9V55.692A1.55,1.55,0,0,0,20.749,54.149Zm-.5,12.989a.667.667,0,0,1-.667.667H8.047a.667.667,0,0,1-.667-.667V60.833a.667.667,0,0,1,.667-.667H19.582a.667.667,0,0,1,.667.667v6.305Z" transform="translate(-5.411 -52.232)" fill="#e30512"/>
+											<path d="M80.135,4.584H81.2A.584.584,0,0,0,81.783,4V.585A.585.585,0,0,0,81.2,0H80.135a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,80.135,4.584Z" transform="translate(-76.935)" fill="#e30512"/>
+											<path d="M345.043,4.584h1.064A.584.584,0,0,0,346.691,4V.585A.585.585,0,0,0,346.107,0h-1.064a.585.585,0,0,0-.585.585V4A.584.584,0,0,0,345.043,4.584Z" transform="translate(-332.499)" fill="#e30512"/>
+										</g>
+									</g>
+								</svg>
+
+								<div class="bm-bar__datepicker-container js-datepicker-container">
+									<button type="button" class="bm-bar__dropdown-close">
+										<svg xmlns="http://www.w3.org/2000/svg" width="11.205" height="11.205" viewBox="0 0 11.205 11.205">
+											<path d="M11.2,1.32,9.884,0,5.6,4.282,1.32,0,0,1.32,4.282,5.6,0,9.884,1.32,11.2,5.6,6.923,9.884,11.2l1.32-1.32L6.923,5.6Z" fill="#fff"/>
+										</svg>
+									</button>
+								</div><!-- /.js-datepicker-container -->
+
+								<svg class="bm-bar__arrow" xmlns="http://www.w3.org/2000/svg" width="10.156" height="6.262" viewBox="0 0 10.156 6.262">
+									<g transform="translate(0 6.262) rotate(-90)">
+										<g transform="translate(0)">
+											<path d="M5.078,0,6.262,1.185,2.37,5.078,6.262,8.971,5.078,10.155,0,5.078Z" fill="#e30512"/>
+										</g>
+									</g>
+								</svg>
+							</div><!-- /.form-group -->
+						</div><!-- /.bm-bar__col -->
+
+						<div class="bm-bar__col">
+							<input type="text" name="promoCode" class="bm-bar__field js-toggle" id="promo-dropdown-toggle" data-escape data-target="#promo-dropdown, #promo-dropdown .bm-bar__dropdown-close.js-toggle" placeholder="PROMO CODE" />
+
+							<svg class="bm-bar__icon" xmlns="http://www.w3.org/2000/svg" width="18.213" height="18.587" viewBox="0 0 18.213 18.587">
+								<g transform="translate(-4.92 0)">
+									<g transform="translate(4.919 0)">
+										<circle cx="0.777" cy="0.777" r="0.777" transform="translate(5.859 6.938)" fill="#e30512"/>
+										<circle cx="0.777" cy="0.777" r="0.777" transform="translate(10.795 10.092)" fill="#e30512"/>
+										<path d="M22.9,10.32l-.282-.385A1.213,1.213,0,0,1,22.6,8.522l.274-.388a1.212,1.212,0,0,0-.419-1.767l-.419-.225a1.207,1.207,0,0,1-.621-1.268L21.5,4.4A1.21,1.21,0,0,0,20.358,3l-.476-.019A1.214,1.214,0,0,1,18.769,2.1l-.133-.457A1.207,1.207,0,0,0,16.995.874l-.438.187a1.207,1.207,0,0,1-1.379-.3L14.862.4a1.207,1.207,0,0,0-1.813.015l-.312.358a1.211,1.211,0,0,1-1.375.324L10.92.916a1.213,1.213,0,0,0-1.63.8l-.126.461a1.2,1.2,0,0,1-1.1.887l-.476.027a1.209,1.209,0,0,0-1.12,1.428l.088.468a1.207,1.207,0,0,1-.6,1.276L5.542,6.5a1.209,1.209,0,0,0-.388,1.771l.282.385a1.213,1.213,0,0,1,.011,1.413l-.274.388a1.212,1.212,0,0,0,.419,1.767l.419.225a1.207,1.207,0,0,1,.621,1.268l-.08.468a1.21,1.21,0,0,0,1.143,1.409l.476.019a1.214,1.214,0,0,1,1.112.872l.133.457a1.207,1.207,0,0,0,1.642.773l.438-.187a1.207,1.207,0,0,1,1.379.3l.316.354A1.207,1.207,0,0,0,15,18.169l.312-.358a1.211,1.211,0,0,1,1.375-.324l.442.183a1.213,1.213,0,0,0,1.63-.8l.126-.461a1.2,1.2,0,0,1,1.1-.887l.476-.027a1.209,1.209,0,0,0,1.12-1.428l-.088-.468a1.207,1.207,0,0,1,.6-1.276l.415-.232A1.207,1.207,0,0,0,22.9,10.32ZM9.678,7.715a1.874,1.874,0,1,1,1.874,1.874A1.873,1.873,0,0,1,9.678,7.715Zm2.236,4.833a.458.458,0,0,1-.644.061h0a.458.458,0,0,1-.061-.644l4.917-5.922a.457.457,0,0,1,.7.583Zm4.578.194a1.874,1.874,0,1,1,1.874-1.874A1.873,1.873,0,0,1,16.492,12.742Z" transform="translate(-4.919 0)" fill="#e30512"/>
+									</g>
+								</g>
+							</svg>
+
+							<div class="bm-bar__dropdown" id="promo-dropdown" data-escape>
+								<button type="button" class="bm-bar__dropdown-close js-toggle" data-escape data-target="#promo-dropdown-toggle, #promo-dropdown">
+									<svg xmlns="http://www.w3.org/2000/svg" width="11.205" height="11.205" viewBox="0 0 11.205 11.205">
+										<path d="M11.2,1.32,9.884,0,5.6,4.282,1.32,0,0,1.32,4.282,5.6,0,9.884,1.32,11.2,5.6,6.923,9.884,11.2l1.32-1.32L6.923,5.6Z" fill="#fff"/>
+									</svg>
+								</button>
+
+								<div class="js-select select-filter-inline bm-full__select clickable-options">
+									<select class="promo-select" name="codetype" id="promo-select-bar" data-placeholder="Select promo code type">
+										<option value=""></option>
+										
+											<option value="groupid">Group Attendee</option>
+										
+										
+											<option value="discount">Discount Code</option>
+										
+										
+											<option value="identifier">Rate Access/Corporate Code</option>
+										
+										
+											<option value="iata">Travel Agency Code</option>
+										
+									</select>
+								</div><!-- /.select -->
+
+								<input name="promoCode" type="text" class="bm-bar__dropdown-field" placeholder="GROUP / PROMO CODE">
+
+								<button type="button" class="btn btn-secondary btn-block" id="submit-promoCode">
+									<span>SEND PROMO CODE</span>
+								</button>
+							</div><!-- /.bm-bar__dropdown -->
+						</div><!-- /.bm-bar__col -->
+
+						<div class="bm-bar__col">
+							<div class="bm-bar__actions">
+								<button type="submit" class="btn btn-secondary bm-bar__btn"><span>CHECK AVAILABILITY</span></button>
+
+								<button type="button" id="modify-dropdown-toggle" class="btn-link btn-link--dark bm-bar__modify js-toggle" data-escape data-target="#modify-dropdown, #modify-dropdown .bm-bar__dropdown-close.js-toggle">Modify Booking</button>
+							</div><!-- /.bm-bar__actions -->
+						</div><!-- /.bm-bar__col -->
+					</div><!-- /.bm-bar__cols -->
+
+					<div class="bm-bar__dropdown bm-bar__dropdown--static" id="modify-dropdown" data-escape>
+						<button type="button" class="bm-bar__dropdown-close js-toggle" data-escape data-target="#modify-dropdown-toggle, #modify-dropdown">
+							<svg xmlns="http://www.w3.org/2000/svg" width="11.205" height="11.205" viewBox="0 0 11.205 11.205">
+								<path d="M11.2,1.32,9.884,0,5.6,4.282,1.32,0,0,1.32,4.282,5.6,0,9.884,1.32,11.2,5.6,6.923,9.884,11.2l1.32-1.32L6.923,5.6Z" fill="#fff"/>
+							</svg>
+						</button>
+
+						<div class="js-select select-filter-inline bm-bar__select bm-bar__select--small">
+							<select name="hotel" class="js-bm__hotel-modify">
+								<option selected value="https://reservations.travelclick.com/110603?">Sunway Resort Hotel</option>
+
+								
+																<option value="https://reservations.travelclick.com/110613?">Sunway Pyramid Hotel								</option>
+																<option value="https://reservations.travelclick.com/110621?">Sunway Lagoon Hotel 								</option>
+																
+							</select>
+						</div><!-- /.select -->
+
+						<input name="confirmid" type="text" class="bm-bar__dropdown-field" placeholder="CONFIRMATION NUMBER">
+
+						<button type="button" class="btn btn-secondary btn-block" data-type="modify" id="modify-booking">
+							<span>SEND BOOKING CODE</span>
+						</button>
+					</div><!-- /.bm-bar__dropdown -->
+				</form>
+			</div><!-- /.bm-bar__inner -->
+		</div><!-- /.container -->
+	</div><!-- /.bm-bar -->
+</div><!-- /.bm-bar__outer -->
+<div class="breadcrumbs-holder " data-cms="breadcrumbs">
+	<div class="container">
+		<nav class="breadcrumbs-holder__nav" aria-label="breadcrumb" role="navigation">
+	<ul>
+				<li>
+			<a href="/sunway-resort">Home</a>
+		</li>
+				<li>
+			<a href="/sunway-resort/MeetingAndEvents">Meetings & Events</a>
+		</li>
+				<li>
+			<a href="/sunway-resort/MeetingAndEvents/weddings">WEDDINGS</a>
+		</li>
+			</ul>
+</nav><!-- /.breadcrumbs -->
+
+	</div><!-- /.container -->
+</div><!-- /.breadcrumbs -->
+
+<main id="main" class="main decoration-main" style="background-image: url();">
+	<section class="intro " style="padding-top:px;padding-bottom:55px;
+" data-cms="intro">
+	<div class="container">
+		<div class="intro__container">
+			<div class="intro__inner">
+				
+				<span class="border-default"></span>
+
+				
+				<h1 class="intro__title h1">Weddings</h1><!-- /.h1 intro__title -->
+				
+				
+
+				
+				<h2 class="h5 intro__subtitle">WHERE HAPPILY EVER AFTER BEGINS</h2><!-- /.h5 intro__subtitle -->
+				
+
+				
+				<div class="intro__entry">
+					<p>Celebrate your big day in style at Sunway Resort Hotel&nbsp;where every detail is crafted to create memories that will last a lifetime. Transform your dream wedding into reality with&nbsp;thematic decor, striking venues, experienced chefs and curated menus, as well as wedding specialists ready to personalise your unique love story.</p>
+
+				</div><!-- /.intro__entry -->
+				
+			</div><!-- /.intro__inner -->
+
+			
+			<div class="intro__actions">
+				<a href="/sunway-resort/MeetingAndEvents/rfp" target="_blank"  class="btn btn-secondary btn-xxs">
+					<span>TALK TO US</span>
+				</a>
+			</div><!-- /.intro__actions -->
+			
+		</div><!-- /.intro__container -->
+	</div><!-- /.container -->
+</section><!-- /.intro -->
+<div class="section-default decoration-holder  
+" data-cms="list/slider-with-thumbs">
+	
+
+
+	<div class="container">
+		<div class="slider-images-thumbs">
+			<div class="slider-images-thumbs__main swiper-container">
+				<div class="slider-images-thumbs__slides swiper-wrapper">
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-b037m7p0bfe18m03i9od57r66/offers-meeting-event-overview-8.jpg?width=1200" class="lazyload ratio-media " alt="A bride on a decorated stair case at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-374afmddlja61eisgobnfemk0/meetings-events-overview-3.jpg?width=1200" class="lazyload ratio-media " alt="Wedding dining set-up in the Grand Ballroom at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-6r8k73x9ww91yc0y7332jribt/wedding.jpg?width=1200" class="lazyload ratio-media " alt="Flower decorations on a wedding table at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-4caz1gf6dqo5dv0jjj4m5jxq1/wedding-event-grand-lagoon-ballroom-1.jpg?width=1200" class="lazyload ratio-media " alt="Banquet set-up in Grand Lagoon Ballroom at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-dvs7r27rsl9nmkaaj117t8ixv/gordon-website-imagess-02.jpg?width=1200" class="lazyload ratio-media " alt="Wide-angle view of a meeting room at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-59fbso9pyel2vja3zcjcjqlcc/gordon-website-imagess-03.jpg?width=1200" class="lazyload ratio-media " alt="Nicely folded napkin on a wine glass at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-a7b2y7g519v3g0aeatjkc6k39/gordon-website-imagess-05.jpg?width=1200" class="lazyload ratio-media " alt="Wedding brochure on a dining table at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-6j44wq59g4632nr809eeb0zv8/gordon-website-imagess-04.jpg?width=1200" class="lazyload ratio-media " alt="Sunway hotel wedding cake box on a table at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+<div class="slider-images-thumbs__slide swiper-slide">
+	
+	<picture class="slider-images-thumbs__image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-4hgddojpzhjn6wz99rsv57t47/wedding-stairway.jpg?width=1200" class="lazyload ratio-media " alt="Staircase decorated with flowers at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.slider-images-thumbs__slide-image -->
+
+	
+</div><!-- /.slider-images-thumbs__slide -->
+						</div><!-- /.slider-images-thumbs__slides -->
+
+						<div class="paging-dots"></div><!-- /.paging-dots -->
+					</div><!-- /.slider-images-thumbs__main -->
+						
+					<div class="slider-images-thumbs__inner">
+						<div class="slider-images-thumbs__thumbs swiper-container">
+							<div class="slider-images-thumbs__slides swiper-wrapper">
+
+								<!-- 
+======================================= DELETE THIS COMMENT =======================
+								Slides are cloned with JS here. 
+								Just loop the slides in main slider.
+===================================================================================
+								-->
+
+							</div><!-- /.slider-images-thumbs__slides -->
+						</div><!-- /.slider-images-thumbs__thumbs -->
+
+						<div class="paging js-paging">
+							<div class="paging__arrows">
+								<button type="button" class="paging__prev js-paging-prev">
+									<svg xmlns="http://www.w3.org/2000/svg" width="18.551" height="30.082" viewBox="0 0 18.551 30.082">
+									  <path d="M15.041 30.082l3.51-3.51L7.02 15.041 18.551 3.51 15.041 0 .001 15.041z" fill="#e30512"/>
+									</svg>
+								</button>
+
+								<button type="button" class="paging__next js-paging-next">
+									<svg xmlns="http://www.w3.org/2000/svg" width="18.551" height="30.082" viewBox="0 0 18.551 30.082">
+									  <path d="M3.51 0L0 3.51l11.531 11.531L0 26.572l3.51 3.51 15.04-15.041z" fill="#e30512"/>
+									</svg>
+								</button>
+							</div><!-- /.paging__arrows -->
+						</div><!-- /.paging -->
+					</div><!-- /.slider-images-thumbs__inner -->
+				</div><!-- /.slider-images-thumbs -->
+			</div><!-- /.container -->
+		</div><!-- /.section-default -->
+<section class="intro " style="padding-top:px;padding-bottom:55px;
+" data-cms="intro">
+	<div class="container">
+		<div class="intro__container">
+			<div class="intro__inner">
+				
+				<span class="border-default"></span>
+
+				
+				<h1 class="intro__title h1">SPLENDID WEDDING VENUES</h1><!-- /.h1 intro__title -->
+				
+				
+
+				
+
+				
+			</div><!-- /.intro__inner -->
+
+			
+		</div><!-- /.intro__container -->
+	</div><!-- /.container -->
+</section><!-- /.intro -->
+<section class="section-default decoration-holder " data-cms="module-rooms-slider">
+	
+
+
+	<div class="container">
+		<div class="section-default__head">
+			<div class="section-default__text">
+				
+
+				
+
+
+				
+			</div><!-- /.section-default__text -->
+
+
+			
+		</div><!-- /.section-default__head -->
+
+		<div class="section-default__body">
+			<div class="slider-default">
+				<div class="slider-default__clip swiper-container">
+					<div class="slider-default__slides swiper-wrapper">
+<div class="slider-default__slide swiper-slide">
+    <div class="item">
+        <picture class="item__image ratio-container">
+            <img data-src="https://image-tc.galaxy.tf/wijpeg-9ch2n8xu58r0jwn80xfvlalkq/wedding-grand-lagoon-ballroom.jpg?width=800" alt="Grand Lagoon Ballroom in wedding set-up at Sunway Resort" class="lazyload ratio-media">
+        </picture><!-- /.item__image -->
+
+        <div class="item__content">
+            
+                <h3 class="h4 item__title">Grand Lagoon Ballroom</h3><!-- /.h4 item__title -->
+            
+
+            <div class="item__entry js-equalize-entry" data-shave="6">
+                <p>Our ballroom boasts a magnificent setting for the most elegant wedding. Breathtaking lagoon views from the reception foyer, an elevated stage, five (5) large LED screens and room for up to 2,000 guests, ensures that every moment is memorable.</p>
+
+            </div><!-- /.item__entry js-equalize-entry -->
+
+            
+                <div class="item__link">
+                    <a href="/sunway-resort/MeetingAndEvents/business-meetings/grand-lagoon-ballroom"  class="btn-link">Read More</a>
+                </div><!-- /.item__link -->
+            
+
+            <div class="item__rate js-equalize-rate">
+                
+            </div><!-- /.item__rate -->
+
+            
+        </div><!-- /.item__content -->
+    </div><!-- /.item -->
+</div><!-- /.slider-default__slide -->
+<div class="slider-default__slide swiper-slide">
+    <div class="item">
+        <picture class="item__image ratio-container">
+            <img data-src="https://image-tc.galaxy.tf/wijpeg-31s2ec61ju1odylez5ez4o8id/meetings-events-business-overview-3.jpg?width=800" alt="Theater ser-up for a conference at Sunway Resort" class="lazyload ratio-media">
+        </picture><!-- /.item__image -->
+
+        <div class="item__content">
+            
+                <h3 class="h4 item__title">Event and Functions Rooms</h3><!-- /.h4 item__title -->
+            
+
+            <div class="item__entry js-equalize-entry" data-shave="6">
+                <p>For an intimate gathering with loved ones on this milestone occasion, our column-free function rooms present a cosy atmosphere complete with panoramic views of Sunway City and built-in LED projection screens.</p>
+
+            </div><!-- /.item__entry js-equalize-entry -->
+
+            
+                <div class="item__link">
+                    <a href="/sunway-resort/MeetingAndEvents/business-meetings/function-rooms"  class="btn-link">Read More</a>
+                </div><!-- /.item__link -->
+            
+
+            <div class="item__rate js-equalize-rate">
+                
+            </div><!-- /.item__rate -->
+
+            
+        </div><!-- /.item__content -->
+    </div><!-- /.item -->
+</div><!-- /.slider-default__slide -->
+<div class="slider-default__slide swiper-slide">
+    <div class="item">
+        <picture class="item__image ratio-container">
+            <img data-src="https://image-tc.galaxy.tf/wijpeg-b2a9dyb23mwuq1uixbokwc34z/grapproved-2-edit.jpg?width=800" alt="Gordon Ramsay Bar & Grill poster used at Sunway Resort" class="lazyload ratio-media">
+        </picture><!-- /.item__image -->
+
+        <div class="item__content">
+            
+                <h3 class="h4 item__title">Gordon Ramsay Bar & Grill</h3><!-- /.h4 item__title -->
+            
+
+            <div class="item__entry js-equalize-entry" data-shave="6">
+                <p>The country's first Gordon Ramsay Bar &amp; Grill is ideal for intimate ceremonies, setting the stage for an unforgettably immersive experience. Book it for the big moment or take over the entire restaurant for an after-party.</p>
+
+            </div><!-- /.item__entry js-equalize-entry -->
+
+            
+                <div class="item__link">
+                    <a href="/sunway-resort/dining/gordon-ramsay-bar-and-grill"  class="btn-link">Read More</a>
+                </div><!-- /.item__link -->
+            
+
+            <div class="item__rate js-equalize-rate">
+                
+            </div><!-- /.item__rate -->
+
+            
+        </div><!-- /.item__content -->
+    </div><!-- /.item -->
+</div><!-- /.slider-default__slide -->
+<div class="slider-default__slide swiper-slide">
+    <div class="item">
+        <picture class="item__image ratio-container">
+            <img data-src="https://image-tc.galaxy.tf/wijpeg-aj7n6q3ww0qp42qufnof8gk7s/pool-04.jpg?width=800" alt="Aerial view of the water-venture at Sunway Resort" class="lazyload ratio-media">
+        </picture><!-- /.item__image -->
+
+        <div class="item__content">
+            
+                <h3 class="h4 item__title">Poolside</h3><!-- /.h4 item__title -->
+            
+
+            <div class="item__entry js-equalize-entry" data-shave="6">
+                <p>Exchange your vows poolside with an array of elegant gazebos in an alfresco environment. Sharing those special words with starry skies for a backdrop and alongside your loved ones is an unforgettable way to enter the most significant adventure of your life.</p>
+
+            </div><!-- /.item__entry js-equalize-entry -->
+
+            
+                <div class="item__link">
+                    <a href="/sunway-resort/MeetingAndEvents/business-meetings/poolside"  class="btn-link">Read More</a>
+                </div><!-- /.item__link -->
+            
+
+            <div class="item__rate js-equalize-rate">
+                
+            </div><!-- /.item__rate -->
+
+            
+        </div><!-- /.item__content -->
+    </div><!-- /.item -->
+</div><!-- /.slider-default__slide -->
+					</div><!-- /.slider-default__slides -->
+				</div><!-- /.slider-default__clip -->
+
+				<div class="paging js-paging">
+    <div class="paging__arrows">
+        <button type="button" class="paging__prev js-paging-prev">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18.551" height="30.082" viewBox="0 0 18.551 30.082">
+            <path data-name="Path 942" d="M15.041 30.082l3.51-3.51L7.02 15.041 18.551 3.51 15.041 0 .001 15.041z" fill="#e30512"/>
+            </svg>
+        </button>
+
+        <button type="button" class="paging__next js-paging-next">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18.551" height="30.082" viewBox="0 0 18.551 30.082">
+            <path data-name="Path 942" d="M3.51 0L0 3.51l11.531 11.531L0 26.572l3.51 3.51 15.04-15.041z" fill="#e30512"/>
+            </svg>
+        </button>
+    </div><!-- /.paging__arrows -->
+</div><!-- /.js-paging -->
+
+			</div><!-- /.slider -->
+		</div><!-- /.section-default__body -->
+	</div><!-- /.container -->
+</section><!-- /.section-default -->
+<section class="intro " style="padding-top:px;padding-bottom:55px;
+" data-cms="intro">
+	<div class="container">
+		<div class="intro__container">
+			<div class="intro__inner">
+				
+				<span class="border-default"></span>
+
+				
+				<h1 class="intro__title h1">WEDDING PACKAGES</h1><!-- /.h1 intro__title -->
+				
+				
+
+				
+
+				
+				<div class="intro__entry">
+					<p>Our weddings are designed to eliminate stress and leave all the intricate wedding details for us to handle. If you wish to craft a personalised enchanting package that will truly capture your ideal dream wedding, speak to our wedding specialist. Either way, our team of professionals will look into every detail, allowing you to relax and enjoy your once-in-a-lifetime celebration.</p>
+
+				</div><!-- /.intro__entry -->
+				
+			</div><!-- /.intro__inner -->
+
+			
+		</div><!-- /.intro__container -->
+	</div><!-- /.container -->
+</section><!-- /.intro -->
+<section class="intro " style="padding-top:px;padding-bottom:55px;
+" data-cms="intro">
+	<div class="container">
+		<div class="intro__container">
+			<div class="intro__inner">
+				
+				<span class="border-default"></span>
+
+				
+				<h1 class="intro__title h1">HONEYMOON AT SUNWAY RESORT HOTEL</h1><!-- /.h1 intro__title -->
+				
+				
+
+				
+
+				
+				<div class="intro__entry">
+					<p>The big day is just the beginning of your romantic adventure. Choose any one of our accommodation options to indulge in the honeymoon of your dreams. Sunway Resort Hotel&nbsp;array of guestrooms, innovative itineraries and romantic inclusions promises to make every honeymoon magical.</p>
+
+				</div><!-- /.intro__entry -->
+				
+			</div><!-- /.intro__inner -->
+
+			
+		</div><!-- /.intro__container -->
+	</div><!-- /.container -->
+</section><!-- /.intro -->
+<div class="section-default decoration-holder  
+" data-cms="list/list-boxes">
+	
+
+
+	<div class="container">
+		<div class="boxes">
+<div class="box box--property">
+	<picture class="box__image fullsize-image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-6xjkezdqq6c4nekax7egmzwd8/executive-suite-100.jpg?width=700" class="lazyload ratio-media " alt="Tv lounge area in Executive Suite at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.box__image -->
+
+	<div class="box__content">
+		
+			<h4 class="h4 box__title js-equalize-title">EXECUTIVE SUITE</h4><!-- /.h4 box__title -->
+		
+
+		
+			<div class="box__entry js-equalize-entry" data-shave="6">
+				<p>Elevate every stay in an Executive Suite, each of which offers extra space, state-of-the-art amenities, a spa-inspired bathroom and 20th Club Executive benefits.</p>
+
+			</div><!-- /.box__entry -->
+		
+	</div><!-- /.box__content -->
+
+	
+		<div class="box__actions">
+			
+				<div class="box__link">
+					<a href="/sunway-resort/accommodation/executive-suite"  class="btn-link">READ MORE</a>
+				</div><!-- /.box__link -->
+			
+
+			
+		</div><!-- /.box__actions -->
+	
+</div><!-- /.box -->
+<div class="box box--property">
+	<picture class="box__image fullsize-image ratio-container">
+		<img data-src="https://image-tc.galaxy.tf/wijpeg-3baphuuaf8kr6aitqifl41h04/2-100.jpg?width=700" class="lazyload ratio-media " alt="King bed, chairs & a mirror in Premier Suite at Sunway Resort">
+
+
+
+
+
+	</picture><!-- /.box__image -->
+
+	<div class="box__content">
+		
+			<h4 class="h4 box__title js-equalize-title">PREMIER SUITE</h4><!-- /.h4 box__title -->
+		
+
+		
+			<div class="box__entry js-equalize-entry" data-shave="6">
+				<p>Experience a premier space with a bar and living area, a luxurious bathroom with whirlpool tub, on-demand services from our Tech Butler, and elevated benefits at the 20th Club Executive.</p>
+
+			</div><!-- /.box__entry -->
+		
+	</div><!-- /.box__content -->
+
+	
+		<div class="box__actions">
+			
+				<div class="box__link">
+					<a href="/sunway-resort/accommodation/premier-suite"  class="btn-link">READ MORE</a>
+				</div><!-- /.box__link -->
+			
+
+			
+		</div><!-- /.box__actions -->
+	
+</div><!-- /.box -->
+		</div><!-- /.boxes -->
+	</div><!-- /.container -->
+</div><!-- /.section-default -->
+	
+</main>
+
+<div class="footer-wrap js-galaxy-footer">
+	<div class="go-top">
+		<div class="container">
+			<a href="#top" class="go-top__button js-go-top">
+				<svg xmlns="http://www.w3.org/2000/svg" width="14.328" height="8.835" viewBox="0 0 14.328 8.835">
+					<path data-name="Path 942" d="M0 7.163l1.672 1.672 5.492-5.492 5.492 5.492 1.672-1.672L7.164-.001z"
+						fill="currentColor" />
+				</svg>
+
+				<span>Back to top</span>
+			</a>
+		</div><!-- /.container -->
+	</div><!-- /.go-top -->
+
+	<div class="footer">
+		<div class="footer__bar">
+			<div class="container">
+				<div class="footer__bar-inner">
+					<nav class="footer__nav" data-cms="list/footer-links">
+	<ul>
+<li>
+	<a href="/sunway-resort/about-us" >ABOUT US</a>
+</li>
+<li>
+	<a href="/sunway-resort/local-guide" >LOCAL GUIDE</a>
+</li>
+<li>
+	<a href="/sunway-resort/terms-of-service" >Terms of service</a>
+</li>
+<li>
+	<a href="/sunway-resort/privacy-policy" >Privacy Policy</a>
+</li>
+<li>
+	<a href="/sunway-resort/contact-us" >Contact us</a>
+</li>
+<li>
+	<a href="/sunway-resort/sitemap" >SITEMAP</a>
+</li>
+<li>
+	<a href="" ><a href="javascript:void(0);"  onclick="window.parent.sp.openPreferenceCenter();">Manage Cookies</a></a>
+</li>
+<li>
+	<a href="/sunway-resort/gallery" >Gallery</a>
+</li>
+	</ul>
+</nav><!-- /.footer__nav -->
+
+
+					<div class="footer__logo">
+						<img src="https://image-tc.galaxy.tf/wipng-74v35if5hg0c4nj9vjqi71tyv/sunway-logo.png" alt="Official logo of Sunway used at Sunway Resort" width="103" height="36">
+					</div><!-- /.footer__logo -->
+				</div><!-- /.footer__bar-inner -->
+			</div><!-- /.container -->
+		</div><!-- /.footer__bar -->
+
+		<div class="footer__inner">
+			<div class="container">
+				<div class="footer__container">
+					<div class="footer__content">
+						<div class="footer__hotels">
+														
+							<div class="footer__hotel">
+								
+								<h6 class="h6 footer__hotel-location">Cambodia</h6><!-- /.footer__hotel-location -->
+								
+
+																								
+								<div class="footer__hotel-city">
+									<p>Phnom Penh</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/sunway-phnompenh">Sunway Hotel Phnom Penh</a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																							</div><!-- /.footer__hotel -->
+							
+														
+							<div class="footer__hotel">
+								
+								<h6 class="h6 footer__hotel-location">Malaysia</h6><!-- /.footer__hotel-location -->
+								
+
+																								
+								<div class="footer__hotel-city">
+									<p>Ipoh</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/the-banjaran">The Banjaran Hotsprings Retreat</a>
+										</li>
+																				<li>
+											<a target="_blank" href="https://sunwaylostworldoftambun.com/lost-world-hotel/">Sunway Lost World Hotel</a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																
+								<div class="footer__hotel-city">
+									<p>Johor Bahru</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/sunway-bigbox">Sunway Hotel Big Box </a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																
+								<div class="footer__hotel-city">
+									<p>Kuala Lumpur</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/sunway-putra">Sunway Putra Hotel</a>
+										</li>
+																				<li>
+											<a target="_blank" href="/sunway-velocity">Sunway Velocity Hotel</a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																
+								<div class="footer__hotel-city">
+									<p>Kuala Lumpur Sunway City</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="https://www.sunwayhotels.com/sunway-resort">Sunway Resort Hotel</a>
+										</li>
+																				<li>
+											<a target="_blank" href="/sunway-pyramid">Sunway Pyramid Hotel</a>
+										</li>
+																				<li>
+											<a target="_blank" href="/sunway-lagoon">Sunway Lagoon Hotel </a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																
+								<div class="footer__hotel-city">
+									<p>Penang</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/sunway-georgetown">Sunway Hotel Georgetown</a>
+										</li>
+																				<li>
+											<a target="_blank" href="/sunway-seberang-jaya">Sunway Hotel Seberang Jaya</a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																							</div><!-- /.footer__hotel -->
+							
+														
+							<div class="footer__hotel">
+								
+								<h6 class="h6 footer__hotel-location">Vietnam</h6><!-- /.footer__hotel-location -->
+								
+
+																								
+								<div class="footer__hotel-city">
+									<p>Hanoi</p>
+								</div><!-- /.footer__hotel-city -->
+
+								<div class="footer__hotel-list">
+									<ul>
+																				<li>
+											<a target="_blank" href="/sunway-hanoi">Sunway Hotel Hanoi</a>
+										</li>
+																			</ul>
+								</div><!-- /.footer__hotel-list -->
+								
+																							</div><!-- /.footer__hotel -->
+							
+													</div><!-- /.footer__hotels -->
+					</div><!-- /.footer__content -->
+
+					<div class="footer__aside">
+						
+
+						<div class="footer__holder">
+							<div class="subscribe">	
+								
+	<h6 class="h6 subscribe__title">
+		GET IN TOUCH
+	</h6><!-- /.h6 subscribe__title -->
+							
+
+	
+	<div class="subscribe__entry">
+		<p>Uncover more savings and special promotions when you sign up for our newsletter today.</p>
+
+	</div><!-- /.subscribe__entry -->
+	
+	
+	
+	<div class="subscribe__actions">
+		<a href="/sunway-resort/newsletter-sign-up"  class="btn btn-light btn-block">
+			<span>Sign Up Now</span>
+		</a><!-- /.btn btn-light btn-block -->
+	</div><!-- /.subscribe__actions -->							
+		
+</div><!-- /.subscribe -->
+
+							<div class="socials">
+								
+								<h6 class="h6 socials__label">FOLLOW US</h6><!-- /.h6 socials__label -->
+								
+
+								<ul>
+									
+									<li>
+										<a href="https://www.facebook.com/SunwayResortKualaLumpur" target="_blank" aria-label="Check on Facebook (Opens in a new tab)">
+											<svg xmlns="http://www.w3.org/2000/svg" width="19.797" height="19.797" viewBox="0 0 19.797 19.797" aria-labelledby="facebookIconTitle">
+    <title id="facebookIconTitle">Facebook</title>
+    <path id="facebook_1_" data-name="facebook(1)"
+        d="M16.9,0H2.9A2.9,2.9,0,0,0,0,2.9v14a2.9,2.9,0,0,0,2.9,2.9H8.738v-7H6.418V9.318h2.32V6.96a3.484,3.484,0,0,1,3.48-3.48h3.519V6.96H12.218V9.318h3.519l-.58,3.48H12.218v7H16.9a2.9,2.9,0,0,0,2.9-2.9V2.9A2.9,2.9,0,0,0,16.9,0Zm0,0"
+        fill="currentColor" />
+</svg>
+										</a>
+									</li>
+									
+
+									
+									<li>
+										<a href="https://www.instagram.com/sunwayresortkualalumpur/" target="_blank" aria-label="Check on Instagram (Opens in a new tab)">
+											<svg xmlns="http://www.w3.org/2000/svg" width="19.797" height="19.797" viewBox="0 0 19.797 19.797" aria-labelledby="instagramIconTitle">
+    <title id="instagramIconTitle">Instagram</title>
+    <path data-name="Path 743"
+        d="M16.9 0h-14A2.9 2.9 0 0 0 0 2.9v14a2.9 2.9 0 0 0 2.9 2.9h14a2.9 2.9 0 0 0 2.9-2.9v-14A2.9 2.9 0 0 0 16.9 0zM9.937 15.079a5.22 5.22 0 1 1 5.22-5.22 5.226 5.226 0 0 1-5.22 5.22zm5.8-9.28a1.74 1.74 0 1 1 1.74-1.74 1.742 1.742 0 0 1-1.74 1.741zm0 0"
+        fill="currentColor" />
+</svg>
+										</a>
+									</li>
+									
+
+									
+
+									
+
+									
+
+									
+
+									
+									<li>
+										<a href="https://www.tiktok.com/@sunwayresortkualalumpur" target="_blank" aria-label="Check on TikTok (Opens in a new tab)">
+											<svg xmlns="http://www.w3.org/2000/svg" width="20" height="22.609" viewBox="0 0 20 22.609"
+    aria-labelledby="tiktokIconTitle">
+    <title id="tiktokIconTitle">TikTok</title>
+    <g transform="translate(23 26)">
+        <g transform="translate(-23 -26)">
+            <path
+                d="M20.807,22.737a3.311,3.311,0,0,1-5.966,1.613,3.393,3.393,0,0,0,1.527.377,3.3,3.3,0,0,0,3.3-2.991l.01-.159V6H23.62a5.276,5.276,0,0,0,.084.987l0-.008A5.4,5.4,0,0,0,25.922,10.4l.186.124a5.437,5.437,0,0,0,2.74.884l.245.005v.843l.008,0V15.27A9.453,9.453,0,0,1,23.862,13.7l-.242-.166v7.92a7.214,7.214,0,0,1-7.259,7.151,7.25,7.25,0,0,1-4.16-1.213q-.121-.126-.234-.256a7.1,7.1,0,0,1-2.531-7.845,7.235,7.235,0,0,1,6.925-5q.327,0,.653.04l.324.043v.919a7.277,7.277,0,0,0-5.2,2.337,7.274,7.274,0,0,1,4.939-2.283l.25-.008v3.014a3.437,3.437,0,0,0-.977-.151,3.3,3.3,0,0,0-3.2,2.494,3.256,3.256,0,0,0,1.674,3.671,3.336,3.336,0,0,0,3.64,1.211,3.283,3.283,0,0,0,2.324-2.68Z"
+                transform="translate(-9.1 -6.001)" fill="currentColor" fill-rule="evenodd" />
+        </g>
+    </g>
+</svg>
+										</a>
+									</li>
+									
+
+									<!-- reused Flickr column for RedNote(Xiaohongshu) -->
+									
+
+								</ul>
+							</div><!-- /.socials -->
+						</div><!-- /.footer__holder -->
+					</div><!-- /.footer__aside -->
+				</div><!-- /.footer__container -->
+			</div><!-- /.container -->
+		</div><!-- /.footer__inner -->
+
+		<div class="footer__info">
+			<div class="container">
+				<div class="footer__info-inner">
+					<div class="footer__credits">
+						<p>© 2024 Sunway Hotels & Resorts. </p>
+					</div><!-- /.footer__credits -->
+
+					<div class="footer__copyright">
+						<p>All Rights Reserved. Managed by Sunway Resort Hotel Sdn Bhd (198901004890 (182198-M))</p>
+					</div><!-- /.footer__copyright -->
+				</div><!-- /.footer__info-inner -->
+			</div><!-- /.container -->
+		</div><!-- /.footer__info -->
+	</div><!-- /.footer -->
+</div><!-- /.footer-wrap -->
+</div><!-- /.wrapper -->
+<script type="text/javascript" id="lightbox_json_store">
+	var GalaxyPersonalization = { pageCampaigns : [],
+	allActiveCampaigns : [{"id":"449705424aa006df55d33b7765874c8f89eee89b","visits_type":""}]}
+</script>
+
+<script src="/frontend/galaxy-helpers/public/galaxy-helpers.js?v=l-693577b2-0d62-4201-a693-61cb3242614d"></script><!-- Generated by Galaxy-->
+<script src="https://maps.googleapis.com/maps/api/js?v=3"></script>
+<script src="https://unpkg.com/@google/markerclustererplus@4.0.1/dist/markerclustererplus.min.js"></script>
+
+<script type="text/template" id="newTabIndicator">
+    <span class="sr-only">Opens in a new tab.</span>
+</script>
+
+<script type="text/template" id="templateReadMore">
+	<div class="read-more__actions">
+		<button type="button" class="btn-link">Read more</button>
+	</div><!-- /.read-more__actions -->
+</script>
+
+<script type="text/template" id="templateReadLess">
+	<div class="read-more__actions">
+		<button type="button" class="btn-link">Read less</button>
+	</div><!-- /.read-more__actions -->
+</script>
+
+<script src="/integration/sunway/public/vendor/jquery-3.1.1.min.js"></script>
+<script src="/integration/sunway/public/vendor/jquery.validate.min.js"></script>
+<script src="/integration/sunway/public/vendor/malihu/jquery.mCustomScrollbar.js"></script>
+<script src="/integration/sunway/public/vendor/malihu/jquery.mousewheel.min.js"></script>
+<script src="/integration/sunway/public/vendor/select2/select2.min.js"></script>
+<script src="/integration/sunway/public/vendor/bootstrap.bundle.min.js"></script>
+<script src="/integration/sunway/public/vendor/isotope.pkgd.min.js"></script>
+<script src="/integration/sunway/public/vendor/packery-mode.pkgd.min.js"></script>
+<script src="https://www.travelclick-websolutions.com/asset-galaxy/js/event-tracking.min.js?v030bcf2e82aa139bad31aa97b956d4cf"></script>
+<script src="/integration/sunway/public/js/bundle.js?v030bcf2e82aa139bad31aa97b956d4cf"></script>
+
+
+
+<script defer src="/integration/tc-ext-integrated-datalayer/public/js/bundle.js?v030bcf2e82aa139bad31aa97b956d4cf" crossorigin="anonymous"></script>
+
+
+<!-- Extension Consent Popup -->
+
+
+
+<script class="js-module-currency-switcher">
+  let currencySwitcherConfig = {
+
+    hotelId: '110603',
+    isChain: false,
+
+
+    geolocation: false,
+    defaultCurrency: 'MYR',
+    topCurrencies: ''.split(','),
+    currenciesAsCode: ''.split(','),
+
+    locales: {
+      search: 'Search',
+      topCurrencies: 'Top currencies',
+      allCurrencies: 'All currencies',
+      results: 'Results',
+      noResults: 'No results found',
+      removeButton: 'cleans the search input',
+      optionButton: 'will be set as the default currency',
+      selectYourCurrency: 'Select your currency',
+      opensThePopup: 'Opens the currency switcher dialog',
+      selectedCurrency: 'Selected currency:',
+      backToMenu: 'Back to the menu',
+      popupClose: 'Back to the menu'
+    }
+  };
+  
+  if (!window.GLXExtensions) {
+    window.GLXExtensions = { 
+      currencySwitcher: currencySwitcherConfig 
+    };
+  } else {
+    window.GLXExtensions.currencySwitcher = currencySwitcherConfig;
+  }
+</script>
+<script defer src="/integration/tc-ext-currency-switcher/public/js/bundle-ext-currency-switcher.js?v030bcf2e82aa139bad31aa97b956d4cf" crossorigin="anonymous"></script>
+<!-- Hey Sunway Code -->
+
+<div class='chat-widget' style="position: fixed;     margin-bottom: 1vh;     bottom: 40px;     right: 10px;     width: 120px;     height: auto;     overflow: visible;     visibility: visible;     z-index: 3147483639;     background: transparent;     border: 0px;     transition: transform 0.2s ease-in-out;     backface-visibility: hidden; opacity: 1; transform: translateY(0%); font-size: 16px; text-align: center;"><a id="whatsapp-message" style="color: #8d7249;" href="https://guests.glowing.io/#/149c1821-d66c-4449-92d7-078c7c123ece" target="_blank"><img src="https://image-tc.galaxy.tf/wipng-6hx2ncmfcwxulbmikjck40og5/file.png?source=true" width="120">Chat with us</a></div>
+
+
+<script type="text/javascript"  src="/wi__vg/ouw/XFG/JNx_eQ/DpVG4rkmcNpGhSz7O3/dW1ccAkbBg/Ah4K/Ej1Jagg"></script></body></html>

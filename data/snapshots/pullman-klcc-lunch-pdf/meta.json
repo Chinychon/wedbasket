@@ -1,0 +1,14 @@
+{
+  "sourceId": "pullman-klcc-lunch-pdf",
+  "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/08.-2026-Chinese-Set-Wedding-Lunch.pdf",
+  "finalUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/08.-2026-Chinese-Set-Wedding-Lunch.pdf",
+  "fetchedAt": "2026-12-06T14:42:16Z",
+  "status": 200,
+  "contentType": "application/pdf",
+  "sha256": "6f95a5eb7264f91e715fa1675af2eff91a2e1b2930bb9405b6c646ad198dccfd",
+  "bytes": 568542,
+  "robotsUrl": "https://www.pullmanklcc.com.my/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)"
+}

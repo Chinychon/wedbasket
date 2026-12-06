@@ -1,0 +1,162 @@
+{
+  "reviewer": "initial-extraction",
+  "note": "Signed after the extractor matched each amount to a literal in the saved source. This is an extraction check, not the hotel confirming a quote. A changed file hash drops the approval.",
+  "items": {
+    "cee2bbeb3b6e5f26990385993163525ac0414f46c32ab89d8af715a5ae27263d": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "4579c576573bc8505471536b64a008db0ad2522cc1615a9067c616e58c720663": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "98fa926b881318aa999a7aab2102a20e11772bd8f8b74f45847840f3fe5ca66c": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "cf15e78e31f80566e0a213bc3d051ad0738d60250cf8efae9abc7f7d88881d3b": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "94deaa2d75b1500f88befacfd4a079467ebf670b166aa591b72a82146407aff5": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "9f33692ff7dcfae558fe241f682e9766c039e42903e0e504660c3d18957be36d": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "8bad606d4ae427478f85c5010415a0dd6f34f0f14ec78e83674fb17c8d7b965f": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "a614a5f3f09b6d30c1aef1eeadfd13f5b36cd8bba8c891a32c7538672b352180": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "db26a660c30fbe6589ad5d2fcd273e7b1c1d947bdd305bcdead35ae2f6b840c0": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "708afab4afb59efcb37977e55f1e7b74ccaf2fe4483e3b090ac9651bb1a29704": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "7164ffcefb4f84da2469ff62d57066704e170a8eec31e3888ef73c5b33dc69d0": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "2dd1959ce3537f50af7892a9194eeced5c179a390cf49a275c1ecec845fc8e5e": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "21582d8c57dbb6f19420e4586818dd473efc8b0fedf616787c8bd7d20c191970": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "d9a6b96b490d1f0af0e5211fd18e5f07fe2e4a3508bab1b88695fae3cbd0b8b4": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "4e3b2626b4d894755d2c1f5780ff031a7a752b230d3180645cfd0a622290b76f": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "761f528ba4d404f785ad68849a282a3a9bdfc720d182fa642b05e40c851cfaff": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "5c81b606bbb09d9d764c68e23ac83023eb559f1cb247a005771aeefbc905e647": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "4b6118dcc18015444f11ab0f0a1f2518b3e294cad2ce03791b83c42b2b79fbe5": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "b5d521aba0824b29276ee3e24a9b45f7421a7083e5838c9af5c996b5239a3d63": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "3ff86bf0455a677f2fb5e9d05d57a48bf1387f9259ab44e6650faef5826e07f5": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "2c2fef36e848922c04ca7ee06660138dab20ce8986c8f82840ff2f8f2311f653": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "6ba9e87a88626aa8584290755a15d7a0c1523586a911a75288f76b9afdc65d28": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "8093c1aa1b90be2df6d72c37a2157e338fecdfea4fb6e8cb216dd094aa85ce89": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "2f99668c80a7dde5e819b4e62be0d238029caf86c15ef587cb60e5f017a90b76": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "eefd1842141f6de452a58e1c57871affaf39a4eb3b753de7c70f938c15edb829": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "2b0d711d52218b867cd9b0354bd8a3ca06059658297b6285554c1dc9d9cde183": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "b32d6ccbd91f556a62fdb5059dd6a955466678494880c9f76d2a352e9a23e8d7": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "e25ce60c69f91108f797ef3b131d690cacfc248d5331df4517294e5efb0ac76a": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "27ee676bcb42016cbc1b1ba7aaa6fdedddbd63aadab3bdb9dddfc955d884c68f": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "1f1691e419f6e0bdd53aec252b3ac2eb469a23b61e41e408bf5a23d181f1c3a0": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "00b7c4703d060821340c0844a7095a9a7ebbe7e7392821ceac48560efd6874e8": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "8ed50daee0d388d456d303f8761b9397fc000f0a6167c8552ab249588c10db1c": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "95a458d1adc2838d618c6ee336f7008b9c98da3f87156389b95dd01bf0258fbe": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "dfa467e10ae68e5698d4f55a710e5ac8075aa4c02d14084fb9b0ff71328381ec": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "cc0eae373c0a76fe82e21b8361e1d8025c0cd5561c957e4cbd369047cf535708": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "f49550fc3d8f8e54d8cf15fd4c1beb5c036756f8ec5857022cf7c439e56a7bdd": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "ee0ff3b6e2bc7de93887c403c8990963b1da0d9e9ab80506be08c20051693ada": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "b6489378a1da7bc1449f3dbb965ae9d01115c6f2a17fd0952e7a7f09b0d11349": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "19bc32fe15dc6c1ace5de7211d7644fc2b8adbabd5748f6c74cfb86a64a10d1e": {
+      "approvedAt": "2026-12-06",
+      "note": "Matches the literal amount in the saved source file."
+    }
+  }
+}

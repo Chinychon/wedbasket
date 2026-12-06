@@ -1,0 +1,15 @@
+{
+  "sourceId": "sunway-resort-html",
+  "url": "https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings",
+  "finalUrl": "https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings",
+  "fetchedAt": "2026-12-06T14:42:53Z",
+  "status": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "sha256": "c0d20c46cc0070523aa342fd6ce1c1e6aa7c1d573cb331836747206bca73b8f6",
+  "bytes": 106682,
+  "robotsUrl": "https://www.sunwayhotels.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 13
+}

@@ -1,0 +1,15 @@
+{
+  "sourceId": "sofitel-damansara-html",
+  "url": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
+  "finalUrl": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
+  "fetchedAt": "2026-12-06T14:42:45Z",
+  "status": 200,
+  "contentType": "text/html;charset=utf-8",
+  "sha256": "20783748a396505020ccdfde2eaf085e8f621b3909111bbbb29b1eed37ace5cf",
+  "bytes": 97111,
+  "robotsUrl": "https://www.sofitel-kualalumpur-damansara.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 7
+}

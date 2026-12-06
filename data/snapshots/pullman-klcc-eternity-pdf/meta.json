@@ -1,0 +1,14 @@
+{
+  "sourceId": "pullman-klcc-eternity-pdf",
+  "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/02.-2026-Eternity_Chinese-Set-Wedding-Dinner.pdf",
+  "finalUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/02.-2026-Eternity_Chinese-Set-Wedding-Dinner.pdf",
+  "fetchedAt": "2026-12-06T14:42:20Z",
+  "status": 200,
+  "contentType": "application/pdf",
+  "sha256": "810f4570da5d43cbfbd56534979c43c07e0c552b034df79473c894a9c93b9d4e",
+  "bytes": 582321,
+  "robotsUrl": "https://www.pullmanklcc.com.my/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)"
+}

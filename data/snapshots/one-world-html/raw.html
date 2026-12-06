@@ -1,0 +1,2947 @@
+<!doctype html>
+<html dir="ltr" lang="en" data-lang="" data-template="free-content" data-template-source="tc-theme">
+<head>
+
+<script>
+/**
+ * GALAXY ALTERNATIVE STYLE
+ * This script manages the page's theme by checking for a 'theme' query parameter in the URL
+ * or the browser's sessionStorage.
+ * If a theme is found, it updates the CSS to use the correspond one. (ex: Christmas theme)
+ */
+    const allAlternativeThemes = [];
+    let themeValue;
+    try {
+        const parsedUrl = new URL(window.location.href);
+        themeValue = parsedUrl.searchParams.get("theme");
+        console.debug(`Found param value: ${themeValue}`);
+        if (parsedUrl.searchParams.has("theme") && !themeValue) {
+            console.debug(`Empty theme param, reset to default`);
+            sessionStorage.removeItem("theme");
+        } else if (!themeValue) {
+            themeValue = sessionStorage.getItem("theme");
+            console.debug(`Found storage value: ${themeValue}`);
+            if (themeValue) {
+                console.debug(`Add "theme=${themeValue}" to current URL: ${parsedUrl.href}`);
+                const newUrl = new URL(window.location.href);
+                newUrl.searchParams.set("theme", themeValue);
+                history.replaceState({}, "", newUrl.href);
+                console.debug(`"theme=${themeValue}" pushed to history: ${newUrl.href}`);
+			}
+		}
+
+        if (themeValue && !allAlternativeThemes.includes(themeValue)) {
+            console.debug(`Stale or unknown theme, remove theme storage`);
+            sessionStorage.removeItem("theme");
+            themeValue = null;
+        } else if (allAlternativeThemes.includes(themeValue)) {
+            console.debug(`Store theme ${themeValue} in sessionStorage`);
+            sessionStorage.setItem("theme", themeValue);
+		}
+    } catch (error) {
+        console.error(error);
+	}
+
+    function glxWriteCssLinkTag(linkTag, currentUrl, cssMapping) {
+        let newLinkTag = linkTag;
+        if (themeValue) {
+            if (cssMapping[themeValue]) {
+                console.debug(`Found matching URL for theme ${themeValue}`, cssMapping[themeValue])
+                newLinkTag = linkTag.replaceAll(currentUrl, cssMapping[themeValue]);
+            } else {
+                console.debug(`Could not find ${themeValue} in list of CSS`, cssMapping);
+			}
+		} else {
+            console.debug(`No theme in context`)
+		}
+        console.debug(`Write CSS link tag`, newLinkTag);
+        document.write(newLinkTag); /* exceptionnal usage for alternative theme */
+	}
+</script>
+<script>
+	var galaxyInfo = {
+		website_id: 10197,
+        tvs: 1,
+	    cms_id: 312727,
+	    iso: "en_US",
+	    local: "en",
+	    traduction_id: 1,
+	    env: "prod",
+	    domain_unique_id: "6798cc0975734c789c2d8cfeb6b4353e",
+	    proxy_url: "https://tc.galaxy.tf",
+	    proxy_key: "510b0dbeacc4bee6f6d92d4c0642c605",
+	    proxy_url_lead: "https://tc.galaxy.tf/leads?key=510b0dbeacc4bee6f6d92d4c0642c605&glx-website-id=10197&glx-trad-id=1",
+	    proxy_user_pool_id: "",
+	    item_previous:"",
+	    item_current:"",
+	    item_next_item:"",
+	    item_count:"0",
+	    auto_visibility_start: "",
+	    auto_visibility_end: "",
+	    visibility_redirect_url: "",
+	    locales_theme:"/json/locale/10197/1/1",
+	    live_website: true,
+	    backstage: "https://www.travelclick-websolutions.com"
+	}
+	</script>
+<script type="text/javascript" src="https://app.secureprivacy.ai/script/65a8b5738d4c4da67bed296d.js"></script>
+<script>
+    window.addEventListener("sp_init", function (evt) {
+        window.sp.switchLanguage('en');
+    }, false);
+</script>
+<script>var galaxyGMS=function(){var e;return{isUserLoggedIn:function(){try{var r=sessionStorage.getItem("gms_profil_data")||localStorage.getItem("gms_profil_data");return!!(r&&(e=JSON.parse(r))&&e.firstName&&e.timestamp&&45>(+new Date-e.timestamp)/1e3/60)}catch(e){return!1}},userTierKey:function(){if(this.isUserLoggedIn()){var r=e.levelName;if("string"==typeof r)return r.toLowerCase().replace(/ /g,"_")}return!1}}}();</script>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i&display=swap&subset=latin,latin-ext"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i&display=swap&subset=latin,latin-ext" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i&display=swap&subset=latin,latin-ext"/></noscript>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=1">
+<link rel="stylesheet" href="/css/custom/10197/1/main/44ac6431178e24351e158a232558b133/main.css" data-theme-name="th1">
+<script>
+// Picture element HTML5 shiv
+document.createElement( "picture" );
+</script>
+<script>var BIDnumber = '324330';</script>
+
+
+
+
+<style>
+  :root {
+    --btn-animation-type: Instant;
+
+    --hero-animation-type: ;
+    --hero-animation-start: No animation;
+    --hero-animation-text: No Animation;
+    --hero-animation-slider: Fade out image;
+    --hero-animation-slider-delay: 6000ms;
+    --hero-animation-pages: Homepage;
+
+    --on-scroll-animation: ;
+    --on-scroll-animation-pages: Homepage;
+
+    --member-rate-enabled: ;
+    --member-rate-custom-logo: ;
+  }
+</style>
+<style>
+/* While loading */
+glx-tc-lead-rate:not([data-state="ready"]) {
+    opacity: 0.5;
+    cursor: wait;
+}
+/* avoid content jumping after loading in case there is no fallback */
+glx-tc-lead-rate-member-value,
+glx-tc-lead-rate-value {
+    &:empty::before {
+        content: '\00a0'; /* &nbsp; equivalent to force taking space */
+    }
+}
+/* If there is no rate or fallback, we hide the rate */
+glx-tc-lead-rate[data-empty="true"] {
+    display: none!important;
+}
+</style>
+
+
+<!-- webcomponents for rates from proxy -->
+<script type="module" src="/integration-tools/rate-components/public/rates-proxy.js?v1.4.0" ></script>
+
+
+<link type="image/x-icon" href="https://image-tc.galaxy.tf/wipng-1yishnsczdplpny15unkcuz7m/favicon.png" rel="shortcut icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap')
+
+.m-footer-base_1--top{display:none;}.m-color-box--illustration {width: 35px;height: 35px;} .gallery-filters .btn-link{font-weight:700; text-transform:lowercase;} .m-content-object {margin-top: 0;}
+.eb-garamond {
+font-family: "EB Garamond", serif;
+text-transform: none;
+font-weight: 400;
+font-size: 30px;
+color: #1c1c1c;
+letter-spacing: 1px;
+}
+@media (min-width: 768px) {
+.header__logo-wrapper img {
+
+max-width: 150px;
+
+
+}}
+
+.m-popup-wrap .content {
+max-height: 48vh;
+}
+
+.m-popup-wrap{
+min-height: 430px !important;
+}
+
+@media (max-width: 600px) {
+    .m-personalization-popup.image-fit-height .m-popup-wrap--img {
+        height: 88vw; !important
+    }
+}
+
+  @media (max-width: 600px) {
+.m-popup-wrap {
+        min-height: 375px  !important;
+    }
+}
+@media (max-width: 600px) {
+    .ratio-content img {
+        object-fit: cover;
+        object-position: top;
+    }
+}
+@media (max-width: 600px) {
+  .ratio-4-3:not(.placeholder__image) {
+    position: relative;
+    overflow: hidden;
+    height: 430px;
+}
+</style><style>
+form.box--form .select2.select2-container {
+    border: 0px solid #5d5d5d;
+    border-radius: 50px;
+}
+
+.form-input {
+    height: 4rem;
+    display: block;
+    width: 100%;
+    line-height: 2.3rem;
+    padding-left: 1.5rem;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #8d8d8d;
+    border-color: transparent;
+    border-radius: 50px;
+}
+
+.m-plain-text {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+  .m-content-object--title {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+</style>
+<title>Wedding Venue in Petaling Jaya  | One World Hotel </title>
+<meta name="description" content="Celebrate your dream wedding at One World Hotel's award-winning, elegant venues. Flexible spaces, tailored packages & expert planning. Enquire today!" />
+<meta name="keywords" content="" />
+<meta property="og:site_name" content="One World Hotel" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="MWh7TgsvD5pT5yGMGGFD3H4gAYnM_VfsphPq05feTpk" />
+<link rel="canonical" href="https://www.oneworldhotel.com.my/weddings" />
+<link rel="alternate" href="https://www.oneworldhotel.com.my/weddings" hreflang="en" />
+<link rel="alternate" href="https://www.oneworldhotel.com.my/zh/weddings" hreflang="zh-Hans" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CH" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.oneworldhotel.com.my/weddings" />
+<meta property="og:title" content="Wedding Venue in Petaling Jaya  | One World Hotel " />
+<meta property="og:description" content="Celebrate your dream wedding at One World Hotel's award-winning, elegant venues. Flexible spaces, tailored packages & expert planning. Enquire today!" />
+<meta name="msvalidate.01" content="FC8DDDBA14DDD21A3DE6171B9064C163" />
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https:\/\/www.oneworldhotel.com.my\/","name":"Home"}},{"@type":"ListItem","position":2,"item":{"@id":"https:\/\/www.oneworldhotel.com.my\/weddings","name":"Weddings"}}]}</script>
+<script>var websiteID = 10197;</script>
+<script>var cms = 312727</script>
+<script>var ts_roll_up_tracking = 'enabled';</script>
+<script> var ts_analytics = {"booking_engine_hotel_id":"79659","hotel_bid":324330,"master_brand_bid":"","brand_bid":"","master_brand_chain_id":""}</script>
+<script>
+window.dataLayer = window.dataLayer || [];
+var dl = {"pageLanguage":"en","tvs":"tvs_yes","websiteLanguage":"en","pageSection":"not_applicable","pageSubSection":"not_applicable","contentGroup":"not_applicable","globalProduct":"web","event":"datalayer-first-render","productPurchased":"essentials","propertyWebsiteLanguages":2,"webHostname":"oneworldhotel.com.my","parentHostname":"not_applicable","websiteProducts":"web","websiteType":"standalone_web","webType":"normal"};
+				dl.loggedIn = galaxyGMS.isUserLoggedIn() ? "yes" : "no";
+				dl.memberTier = galaxyGMS.userTierKey() ? galaxyGMS.userTierKey() : "null";
+window.dataLayer.push(dl);
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-TL2MM4B');
+		</script>
+
+<style>
+/* For WYSIWYG content, CSS class are added to figure/images instead of relying only on inline style attribute. These images have the class "glx-cke5-image" added so we can target them safely. */
+figure.image_resized.glx-cke5-image[style*="width"] img {
+    width: 100%;
+    height: auto;
+}
+</style>
+<script>
+				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','dataLayer','GTM-PXN483R');
+				</script>
+<script>_dynamic_base = "https://dynamic.travelclick-websolutions.com"</script>
+
+  
+    <link rel="preload" as="image" href="https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?width=1920" fetchpriority="high"/>
+    
+      <link rel="preload" as="image" href="https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?width=800" fetchpriority="high"/>
+    
+    
+      <link rel="preload" as="image" href="https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?height=700" fetchpriority="high"/>
+    
+  
+
+  
+
+  
+
+  
+
+  
+</head>
+<body class="g_free-content no-js sticky-footer header1
+   has-secondary-navigation   remove-level-three-navigation" 
+   
+   
+>
+<script>document.body.classList.remove("no-js");document.body.classList.add('js-loading');</script>
+<div id="m-header1-skeleton" class="header1-skeleton" aria-hidden="true"></div>
+<script>
+  var websiteGlobalVariables = {
+    'rates': {
+      'hideOldPrices': false
+    }
+  };
+
+  // Set the CSS custom property dynamically
+  document.documentElement.setAttribute(
+    'data-hide-old-prices',
+    websiteGlobalVariables.rates.hideOldPrices
+);
+</script>
+<a href="#header-content" class="skip-main">Skip to navigation</a>
+
+<a href="#site-content" class="skip-main">Skip to main content</a>
+
+<a href="#footer-content" class="skip-main">Skip to footer</a>
+
+<img id="tc-theme-svg-list" src="/integration/tc-theme/public/svg/svg-icons.svg" alt="Website's SVG icons" width="0" height="0"/>
+
+    <style>
+        .id-4af2cf0558d21792d264d44c9abde7f1 .dialog-close, .id-4af2cf0558d21792d264d44c9abde7f1.m-popup {
+            color: #000000;
+        }
+    </style>
+
+
+
+
+
+
+
+
+  <script type="text/template" id="extension-zone-cs-container"></script>
+<script>
+  if(!window.hotelModule) {
+    window.hotelModule = [];
+  }
+  window.hotelModule['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {
+    url: '/json/search/1/1/hotels-dropdown-data.json'
+  }
+  window.headerMenu = {navItems: [{"url":"\/","name":"Home","current":"","target":""},{"url":"\/about-us","current":"","name":"About Us","target":""},{"url":"\/offers","current":"","name":"Offers","target":""},{"url":"\/rooms-suites","current":"","name":"Rooms & Suites","target":""},{"url":"\/dining","current":"","name":"Dining","target":""},{"url":"\/meetings-events","current":"","name":"Meetings & Events","target":""},{"url":"\/weddings","current":"current","name":"Weddings","target":""},{"url":"\/facilities-services","current":"","name":"Facilities & Services","target":"","subpages":[{"url":"\/facilities-services\/peridot-club","current":"","name":"Peridot Club","target":""},{"url":"\/facilities-services\/pickleball-court","current":"","name":"Pickleball Court","target":""},{"url":"\/facilities-services\/fitness-centre","current":"","name":"Fitness Centre","target":""},{"url":"\/facilities-services\/swimming-pool","current":"","name":"Swimming Pool","target":""},{"url":"\/facilities-services\/business-center","current":"","name":"Business Center","target":""},{"url":"\/facilities-services\/complimentary-shuttle-services","current":"","name":"Complimentary Shuttle Services","target":""},{"url":"\/facilities-services\/ev-charging-station","current":"","name":"EV Charging Station","target":""}]},{"url":"\/one-world-mobile-app","current":"","name":"One World Mobile App","target":""},{"url":"\/i-prefer","current":"","name":"I Prefer","target":""},{"url":"\/gallery","current":"","name":"Gallery","target":""},{"url":"\/press-and-media","current":"","name":"Press & Media","target":""},{"url":"\/tourist-attractions","current":"","name":"Tourist Attractions","target":""},{"url":"\/contact-location","current":"","name":"Contact & Location","target":""}]}
+  window.headerConfigs = {
+      headerId: 'id-2c8a8fe2fdb986f36522e2f0ad6a3aa6',
+      hrefLanguage: 'en',
+      showSecondaryNavigation: true,
+      showLevelThreeNavigation: false,
+      secondaryNav: [],
+      logo: {
+        link: '/',
+        linkType: 'page',
+        linkTarget: false,
+        title: 'Back to the homepage',
+        hasBackground: false,
+        background: '#FFFFFF',
+        hasScrollLogo: true,
+        scrollLogo: 'https://image-tc.galaxy.tf/wipng-zws6c3bp4lvdi7luwpdokbxb/one-world-hotel-logo.png?width=500',
+        scrollLogoAlt: 'Official logo of One World Hotel',
+        hasMobileLogo: false,
+        mobileLogo: '',
+        mobileLogoAlt: '',
+        logo:'https://image-tc.galaxy.tf/wipng-zws6c3bp4lvdi7luwpdokbxb/one-world-hotel-logo.png?width=500',
+        logoAlt: 'Official logo of One World Hotel',
+        additionalLanguagesLogosSettings: {
+          isEnabled: false,
+          hasLogo: false,
+          logo: '',
+          linkType: 'page',
+          logoAlt: '',
+          hasScrollLogo: true,
+          scrollLogo: '',
+          scrollLogoAlt: '',
+          hasMobileLogo: false,
+          mobileLogo: '',
+          mobileLogoAlt: '',
+          hasBackground: false,
+          background: '',
+        },
+      },
+      showLanguageSwitcher: true,
+      languageSwitcher: {
+  
+    languageCount: '2',
+    currentLanguage: 'English',
+    currentLanguageShort: 'en',
+    currentLanguageIcon: 'https://image-tc.galaxy.tf/wisvg-38ik1cqndysd7mdveqwcraqid/english.svg',
+    languages: [
+              {
+          url: '/zh/weddings',
+          local: 'zh',
+          full: '中文 （简体）',
+          short: 'zh',
+          icon: 'https://image-tc.galaxy.tf/wisvg-7jrwnmhl9e8f21v26uqev6jfg/file.svg',
+        },
+          ]
+  
+},
+      showCurrencySwitcher: true,
+      hasPhoneNumber: true,
+      phoneNumber: '+60 16-339 1027',
+      phoneNumberSanitized: '+60163391027',
+      phoneNumberLabel: '',
+      hasSubpages: true,
+      maxNavItems:'8',
+      hamburgerIconColor: '',
+      bookNowLabel: "Book now",
+      dropShadowOnScroll: false,
+      headerMenu:{ navItems:'' },
+      gmsHeaderDropdown: {},
+      hotelDropdownConfig:{
+        crossWebsiteLinking: false,
+        homeLink: '',
+        homeLinkTarget: false,
+        homeLinkLabel: 'Group Site',
+        homeIcon: false,
+        customHomeIcon: '',
+        groupHotelsDropdowns: '',
+        defaultHotel: 'Select Hotels',
+        uncategorisedHotel: 'More Hotels',
+      },
+      locales: {
+        navigationLink: 'Link',
+        showSubMenuFor:'show submenu for ',
+        hamburgerMenu:'Hamburger Menu',
+        mainNavigation:'main navigation',
+        opensBookingMask:'opens booking mask',
+        closeBookingMask:'close booking mask',
+        closeMoreMenu:'close more menu',
+        backToTheMenu:'back to the menus',
+        gms_helloUser:'Hello,',
+        gms_signOut:'Sign Out',
+        gms_point: 'Point',
+        gms_points: 'Points',
+        gms_night:'Night',
+        gms_nights:'Nights',
+        gms_stay:'Stay',
+        gms_stays:'Stays',
+        call_us:'call us at',
+        menu:'Menu'
+      }  
+    }
+</script>
+<div id="header-one" class="header-one header-logo-alts" data-scroll-logo-alt="Official logo of One World Hotel" data-logo-alt="Official logo of One World Hotel" >
+  <header-one></header-one>
+</div>
+ 
+   
+
+<!-- BM CORE SETTING EXAMPLE -->
+<script>
+  const calendarSettings = {
+  
+    displayDateFormat:"MM/DD/YYYY",
+    isLargeLayout: true,
+  
+  siteLanguage: 'en',
+  firstDayOfTheWeek: 0,
+  monthsToShow: 1,
+  showDaysInNextAndPreviousMonths: false,
+  
+    minimumDaysOfStay: 1,
+    minimumDaysOfStayDefault: 1,
+    minimumDaysOfStaySecondary: 1,
+    minimumDaysOfStayDefaultSecondary: 1,
+    useMinimumDaysOfStaySecondary: false,
+  
+  useDefaultArrows: false,
+  arrowsCustomClass: {
+    prev: 'icon icon-arrow-left',
+    next: 'icon icon-arrow-right',
+  },
+  checkIn: {
+    field: 'bm-checkin-input',
+    trigger: 'bm-checkin-trigger',
+    container: 'bm-calendars',
+  },
+  checkOut:{
+    field: 'bm-checkout-input',
+    trigger: 'bm-checkout-trigger',
+    container: 'bm-calendars',
+  },
+  flexibleDates: {
+    enabled: false,
+    field: 'flexible-dates-input',
+    content: 'My dates are flexible',
+    checkedMark: '<svg class="icon icon-arrow-bottom"><use href="#icon-check"></use></svg>'
+  },
+  ratesInCalendar: {
+    enabled: false,
+    device: 'desktop',
+    dailyRatesData: [],
+    indicatorColor: '#0AE000',
+    customCalendar: {
+      calendarContainer: 'bm-rates-calendar',
+      monthsContainer: 'bm-rates-calendar-months',
+      monthsTrigger: 'bm-rates-month-trigger',
+      daysContainer: 'bm-rates-calendar-days',
+      daysTigger: 'bm-rates-calendar-days',
+      applyTigger: 'bm-rate-calendar-apply',
+      closeTigger: 'bm-rate-calendar-close',
+    },
+    indicatorLabel: "Lowest available rate",
+    rateLabel: "Rates from ",
+    backBtnLabel: "Go back",
+    monthSelectorLabel: "Select your dates",
+    applyBtnLabel: "Apply dates",
+  },
+  wcag: {
+    selectedCheckInDate: "Selected check in date is",
+    selectedCheckOutDate: "Selected check out date is",
+    selectedCheckInDateText: "This button opens the calendar to select check in date.",
+    selectedCheckOutDateText: "This button opens the calendar to select check out date.",
+    selected: "Selected",
+    checkInLiveRegionId: 'checkin-region',
+    checkOutLiveRegionId: 'checkout-region',
+    incorrectDateFormatEntered: "Incorrect date format used, please use date format",
+    minimumDaysOfStay: "Minimum Night Stay",
+    calendarExpanded: "Calendar Expanded",
+  },
+  labels: {
+    previousMonth: "Previous Month",
+    nextMonth: "Next Month",
+  }
+};
+  const bm_core_settings = {
+  dataContainer: 'bm-app',
+  container: 'bm-box-wrapper',
+
+  startingDate: '',
+
+  calendars: calendarSettings,
+  leadRates: {
+    showRates:  1 ,
+    showStrikeThroughRate: false,
+    displayPrice: 'lead-rates-price',
+    bestRateLogo: {
+      enabled: false,
+      logo: "",
+      fallbackText: "Best Rate Guarantee"
+    } 
+  },
+  wcag: {
+    bookNow:{
+      id: 'booking-mask-submit',
+      opensInANewTab: "opens in a new tab"
+    }
+  },
+
+  saveBookingSession:  false ,
+  website: {
+  hotelTypeId: '3',
+  booking_engine_hotel_id: '79659',
+  booking_mask_url: 'https://gc.synxis.com/rez.aspx?Hotel=79659',
+  booking_engine_provider_id:  '2' ,
+  second_booking_engine_provider_id: '0',
+  second_booking_engine_hotel_id: '0',
+  second_booking_engine_url: '',
+  second_booking_mask_url: '',
+  hasFamilyPricing: false,
+  be_open_in_new_tab: true ,
+  
+    hotels:[]
+  
+},
+
+
+module: 'hotel',
+id: '10105',
+
+};
+  const bm_ui_settings = {
+  dataContainer: 'bm-app',
+container: 'bm-box-wrapper',
+containers: {
+  'header1': {
+    vertical: { 
+      base: '#bm-hero-container',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    }, 
+    horizontal: {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'area-search': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'horizontal-hotel-plus-air': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    }
+  },
+  'header2': {
+    vertical: { 
+      base: '#bm-vertical-base',
+      noHero: '#no-hero',
+      collapsed: '#bm-vertical-base',
+      triggers: '.bm-collapsed-wrapper'
+    }, 
+    horizontal: {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'area-search': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'horizontal-hotel-plus-air': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    }
+  },
+  'headerAdvanced': {
+    vertical: { 
+      base: '#bm-hero-container',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    }, 
+    horizontal: {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'area-search': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    },
+    'horizontal-hotel-plus-air': {
+      base: '#bm-horizontal-hero',
+      belowHero: '#bm-horizontal-below-hero',
+      noHero: '#no-hero',
+      collapsed: '#bm-collapsed-horizontal-wrapper',
+      triggers: '.bm-collapsed-wrapper'
+    }
+  },
+},
+hero: {
+  container: 'm-hero',
+  typeShort: 'm-hero_short'
+},
+//area-search
+areaSearch: {
+  enabled: false,
+  URL: '',
+  URLTarget: '',
+  sortResultsBy: 'Destination',
+  helperText: true,
+  locationFieldSearch: false,
+  disableCountrySearch: false,
+  disableRegionSearch: false,
+  disableCitySearch: false,
+  disablePoiSearch: false,
+  disableSearchIcons: false,
+  enableAllDestinationSearch: false,
+  hideCounterPerLevel: false,
+  hideSecondaryInfomation: false,
+  promocodePopUp: {
+    container: 'bm-as-promocode-popup',
+    trigger: 'bm-as-promocode-trigger',
+    mobileClose: 'bm-as-promocode-close',
+    mobileSaveChanges: 'bm-as-promocode-save-changes',
+  }
+},
+roomPopUp: {
+  enabled: 
+    
+      true
+    ,
+  cmsShowChildrenAges:  true ,
+  container: 'bm-pu-room-options',
+  roomContainer: 'bm-pu__rooms-container',
+  roomsSelector: 'js-as-room',
+  roomNumber: 'js-room-number',
+  childAgesContainer: 'js-room-child-ages',
+  infantAgesContainer: 'js-room-infant-ages',
+  trigger: 'bm-pu-room-trigger',
+  triggerGuestCount: 'guest_count',
+  triggerGuestLabel: 'guest_label',
+  triggerAdultCount: 'adult_count',
+  triggerAdultLabel: 'adult_label',
+  triggerChildrenCount: 'children_count',
+  triggerChildrenLabel: 'children_label',
+  triggerRoomCount: 'room_count',
+  triggerRoomLabel: 'room_label',
+  mobileClose: 'bm-pu-room-close',
+  mobileSaveChanges: 'bm-pu-room-save-changes',
+  selectRoomLabel: "This button opens the room selector.",
+  addRoom: 'add-room',
+  removeRoom: 'subtract-room',
+  trashRoom: 'bm-pu__room-remove',
+  roomCounter: 'bm-pu-room-counter',
+  adultSelector: 'bmadults',
+  childSelector: 'bm-children',
+  infantSelector: 'bm-infants',
+  labels: {
+    roomOptionsSaveChanges: "Save Changes",
+    roomSingular: "Room",
+    roomPlural: "Rooms",
+    guestSingular: "Guest",
+    guestPlural: "Guests",
+    labelAdults: "Adults",
+    labelChildren: "Children",
+    childAgeInformation: "< 11 years old",
+    infantAgeInformation: "< 2 years old",
+    selectYourOccupancy: "Select your occupancy",
+    addRoom: "Add Room",
+    removeRoom: "Subtract Room",
+    occupancy: "Occupancy",
+  }
+},
+// button only
+buttonOnly: {
+  enabled: true,
+  URL: 'https://be.synxis.com/?Hotel=79659',
+  URLTarget: 'target="_blank" ',
+  buttonClass: ''
+},
+//book  now buttons
+bookNow: {
+  mobile: {
+    open: 'js-trigger-open-collapse',
+    openLabel: "Book now",
+    close: 'js-trigger-close-collapse',
+    closeLabel: "close"
+  },
+  desktop: {
+    id: 'booking-mask-submit',
+    label: "Book now",
+    open: 'js-trigger-open-collapse',
+    openLabel: "Book now",
+    close: 'js-trigger-close-collapse',
+    closeLabel: "close"
+  }
+},
+// layout
+layout: 'vertical',
+fullyExpanded: true,
+horizontalIsFullWidth: false,
+isSticky: false,
+position: 'right',
+collapsed: 'collapsed',
+collapsePosition: 'in-line',
+//check in/out labels
+checkInLabel: "Check In",
+checkOutLabel: "Check Out",
+requiredFieldsLocal: "* Fields Required",
+headerType: null,
+  //calendars information shared with core
+  calendars: calendarSettings,
+  //hotel select
+hotelSelect: 'booking-mask-hotel',
+hotelSelectWrapper: 'booking-mask-hotel-wrapper',
+selectHotelLabel: "Select hotel",
+selectHotelPlaceHolder: "Select Hotel",
+showNumberOfHotels: false,
+hotelSelectRequired: false,
+showHotelCountry: false,
+//rooms
+showRooms: true,
+rooms: {
+  id:'bm-rooms',
+  min: '1',
+  max: '10',
+  defaultValue: "1",
+  label: "Rooms",
+  required: false
+},
+
+//adults 
+showAdults: true,
+adults: {
+  id:'bmadults',
+  min: '1',
+  max: '10',
+  defaultValue: "1",
+  label: "Adults",
+  required: false
+},
+
+//children
+showChildren: true,
+children: {
+  id:'bm-children',
+  min: '0',
+  max: '6',
+  defaultValue: '' || 0 ,
+  label: "Children",
+  required: false,
+  disabled: false
+},
+childAges: {
+  id:'bm-childAges',
+  min: 0,
+  max: 12,
+  defaultValue:  0 ,
+  label: "Child age by Check-in",
+  required: false,
+  infantEnabled: true
+},
+
+//infants
+showInfants:  true ,
+infants: {
+  id: 'bm-infants',
+  min: '0',
+  max: '2',
+  defaultValue: '' || 0,
+  label: "Infants",
+  required: false,
+  disabled: false
+},
+infantAges: {
+  id: 'bm-infantAges',
+  min: 0,
+  max: 1,
+  defaultValue:  0 ,
+  label: "Infants age by Check-in",
+  required: false
+},
+//hotel + air
+showHotelAir: false,
+hotelAir: {
+  preselectHotelAir: false,
+  hotelId:'hotel-only-btn',
+  airId:'hotel-air-btn',
+  srLabel: "Select booking type",
+  hotelLabel: "Hotel",
+  airLabel: "Hotel + Air",
+  departureCityLabel: "Departure City",
+  departureLoadingText: "Searching",
+  departureCityWrapperId: 'departure-city-wrapper',
+  departureCityId: 'departure-city',
+  trigger: 'hotel-air___btn',
+  triggerHotelAir: '#hotel-air-btn',
+  required: true
+},
+
+showRates: true,
+showRetailRates: !websiteGlobalVariables.rates.hideOldPrices,
+leadRates: {
+  defaultRate: "Make a reservation",
+  rate: '',
+  label: "Best rates from",
+  opensInANewTab: "opens in a new tab",
+  
+    customRatesURL: false,
+    URL: 'https://gc.synxis.com/rez.aspx?Hotel=79659',
+  
+  bestRateLogo: {
+    enabled: false,
+    logo: "",
+    fallbackText: "Best Rate Guarantee"
+  } ,
+  iHotelierConfig: '',
+  locales: {
+    loadingText: "Loading",
+    ratesFrom: "Rates from "
+  }
+},
+  showModifyLink:  0 ,
+modify: {
+  id:'modifyBooking',
+  bookingMaskURL: 'https://gc.synxis.com/rez.aspx?Hotel=79659',
+  bookingEngineURL: 'https://gc.synxis.com/rez.aspx?Hotel=79659',
+  text: {
+    modifyBooking: "Modify Booking",
+    openPopup: "Opens modify booking window",
+    closePopup: "Close modify booking window",
+    enterReservationNumber: "Please, enter your reservation number.",
+    reservationNumber: "Reservation number",
+    submitReservationNumber: "Submit reservation number",
+    required: "required",
+    allFieldsAreRequired: "(All fields are required)",
+    opensInANewTab: "opens in a new tab",
+    submit:  "Submit",
+    selecHotel: "Select hotel"
+  }
+},
+  //promocode
+
+    hasPromocode: true,
+    promocodeId: 'booking-mask-promocode',
+    multiPromocodeValueInput: 'js-bm-source-promocode-value',
+    multiPromocodeTypeInput: 'js-bm-source-promocode-name',
+    multiPromocodeRealInput: 'js-bm-fill-promocode',
+    
+    
+    
+    
+    
+    numberOfPromoCodes: 1,
+    promocodeWCAG: {
+        gotACode: "Got a promocode?",
+        openPromocode: "Opens promocode window",
+        enterYourPromo: "Enter your promocode",
+        clearPromocode: "Clear promocode",
+        closePromocodeWindow: "Close promocode window",
+        addYourCode: "Add your code",
+        selectCodeType: "Select code type",
+        enterYourPromo: "Enter your promocode",
+        applyPromocode: "Apply promocode",
+        addPromo: "Add",
+        promocodeWindowDescription: "This window allows you to enter one of the available types of promocodes",
+    },
+
+
+
+showPromo:  1 ,
+
+  promoCode: {
+    label: "Promocode",
+    labelPlaceholder: "Promocode",
+    promocodeType: 'discount',
+    hasDefaultValue:  false ,
+    defaultValue: "",
+  },
+
+
+showTravelAgencyPromo:  0 ,
+
+
+showGroupPromo:  0 ,
+
+
+showRateAccessCorporatePromo:  0 ,
+
+  website: {
+  hotelTypeId: '3',
+  booking_engine_hotel_id: '79659',
+  booking_mask_url: 'https://gc.synxis.com/rez.aspx?Hotel=79659',
+  booking_engine_provider_id:  '2' ,
+  second_booking_engine_provider_id: '0',
+  second_booking_engine_hotel_id: '0',
+  second_booking_engine_url: '',
+  second_booking_mask_url: '',
+  hasFamilyPricing: false,
+  be_open_in_new_tab: true ,
+  
+    hotels:[]
+  
+},
+
+
+module: 'hotel',
+id: '10105',
+
+}
+  bm_ui_settings.areaSearch.labels = {
+    searchHint: 'Please enter 3 or more characters',
+    noResultsFound: 'No results found',
+    locationSearchLabel: 'Where do you want to go?',
+    locationSearchPlaceholder: 'Country, city, region or hotel',
+    asCalendarMonthPlaceholder: 'month label',
+    bestRateGuaranteeLabel: 'Best Rate Guarantee',
+    specialCode: 'Special Code',
+    codeType: 'Code Type',
+    code: 'Code',
+    applyCode: 'Apply Code',
+    searchDropDownDescription: 'Search location or property',
+    searchBMInAreaSearchPage: 'ASM Search',
+    updateBMInAreaSearchPage: 'Update',
+};
+
+
+  <!-- class name will be added to check if the page has a bm and it will be used to load the correct height of skeleton loader for header -->
+  document.querySelector("body").classList.add("has-bm");
+</script>
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+<!-- BM DATA ATTR EXAMPLE -->
+<div id="bm-app"
+  data-booking-mask-type="nobm" 
+  data-mobile-booking-mask-type="nobm" 
+></div>
+
+
+
+<div id="main-content" role="main">
+    
+
+
+
+
+<div id="no-hero" class="no-hero"></div>
+
+
+
+  
+    
+  
+  
+
+  
+  
+
+
+
+<script>
+  if(!window.heroConfigs) {
+    window.heroConfigs = {};
+  }
+  window.heroConfigs.isHeroAvailable = false;
+</script>
+  
+
+  <div class="js-hero-list" id="hero-list-app-id-9ec7ddc9b33b49644394523565afcc42">
+    <div id="m-hero-skeleton" 
+      class="m-hero-skeleton skeleton-loader 
+      short-size
+       
+      nobm header1"
+    >
+      <div class="skeleton-hero-image"></div>
+    </div>
+    <hero-list-app
+      :configs="{
+        blockId: 'id-9ec7ddc9b33b49644394523565afcc42',
+        heroType: 'Short hero',
+        unitMediaValue: '0',
+        noCroppingBg: '',
+        noCroppingBgImg: '',
+        noCroppingBgColor: '#fff',
+        showBreadcrumb: '0',
+        videoControl: '0',
+        heroVideoControl:{ 
+          autoStop: '0',
+          autoStopTime: '5',
+          hideIcon: '0',
+          hideLocale: '0',
+          locale: {
+            play: 'Play video',
+            pause: 'Pause video',
+          }
+        },
+        scrollConfig:{
+          showScrollFunction: '0',
+          scrollAnimation: '',
+          scrollClickFunction: '0',
+          scrollText: '',
+          scrollTextColor: '',
+          scrollColor: ''
+        },
+        styles:{
+          scrollLogo: '',
+          verticalAlignment: 'center',
+          verticalAlignmentMobile: 'center',
+          headerOverlay: '',
+          headerOverlayColor: 'rgba(0, 0, 0, 0.5)',
+          gradientHeight: '200',
+          marginBottom: '0',
+          textAlignment: 'center',
+          sliderAutoplay: '1',
+          textVerticalAlignment: '',
+        },
+        locales:{
+          playVideo: 'Play video',
+          pauseVideo: 'Pause video',
+          scrollDown: 'Scroll down to next section',
+        }
+      }">
+    </hero-list-app>
+  </div>
+          
+      
+        <script>
+          if(!window.heroSliderItemList) {
+            window.heroSliderItemList = [];
+          }
+
+</script>    
+
+
+
+<style>
+    .id-7686a19b5830fbfa43befa975e3fe1c4 .m-hero--slide__overlay {
+        
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        
+        
+        height: 200px;
+        
+        
+    }
+  </style>
+
+ 
+
+
+
+<script>
+window.heroSliderItemList.push({
+  blockId: 'id-7686a19b5830fbfa43befa975e3fe1c4',
+  showOverlay: 'show overlay',
+  overlayColor: 'rgba(0, 0, 0, 0.6)',
+  overlayHeight: '200',
+  bannerEnabled: '',
+  bannerBackgroundColor: '',
+  textAlignment: 'left',
+  textColor: '#fff',
+  borderOrShadow: '',
+  bannerBorderColor: '#fff',
+  video: ``,
+  tabletVideo: ``,
+  mobileVideo: ``,
+  mediaType: 'image',
+  title: ``,
+  subtitle: ``,
+  bannerImgPosition: 'left',
+  bannerImgEnabled: '',
+  buttonEnabled: 'Disable',
+  url: '',
+  urlTarget: '',
+  linkTitle: `Button`,
+  buttonStyle: 'Action',
+  desktopVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  tabletVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  mobileVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  imgResponsive:{
+    img: {
+      url:'https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?width=1920',
+      alt:`Imperial Ballroom, wedding arrangements in banquet hall in pj at One World Hotel`
+    },
+    imgMobile:{
+      url:'https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?height=700',	
+      alt:`Imperial Ballroom, wedding arrangements in banquet hall in pj at One World Hotel`,	
+    },
+    imgTablet: {
+      url:'https://image-tc.galaxy.tf/wijpeg-3z2pwtfhhxu9k1ctxv7lw38zs/imperial-ballroom.jpg?width=800',
+      alt:`Imperial Ballroom, wedding arrangements in banquet hall in pj at One World Hotel`
+    },   
+  },
+  bannerImg:{
+    url:'',
+    alt:``
+  }, 
+  locales:{
+    openInANewTab: 'opens in a new tab'
+  }
+})
+
+</script>    
+
+
+
+<style>
+    .id-a91079e73e55444edec2faf79221c1b0 .m-hero--slide__overlay {
+        
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        
+        
+        height: 200px;
+        
+        
+    }
+  </style>
+
+ 
+
+
+
+<script>
+window.heroSliderItemList.push({
+  blockId: 'id-a91079e73e55444edec2faf79221c1b0',
+  showOverlay: 'show overlay',
+  overlayColor: 'rgba(0, 0, 0, 0.6)',
+  overlayHeight: '200',
+  bannerEnabled: '',
+  bannerBackgroundColor: '',
+  textAlignment: 'left',
+  textColor: '#fff',
+  borderOrShadow: '',
+  bannerBorderColor: '#fff',
+  video: ``,
+  tabletVideo: ``,
+  mobileVideo: ``,
+  mediaType: 'image',
+  title: ``,
+  subtitle: ``,
+  bannerImgPosition: 'left',
+  bannerImgEnabled: '',
+  buttonEnabled: 'Disable',
+  url: '',
+  urlTarget: '',
+  linkTitle: `Button`,
+  buttonStyle: 'Action',
+  desktopVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  tabletVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  mobileVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  imgResponsive:{
+    img: {
+      url:'https://image-tc.galaxy.tf/wijpeg-5vo3g604g4hzqs60fn876ysjn/imperial-ballroom-main-table.jpg?width=1920',
+      alt:`Dining table set up in front of a projector screen in Imperial Ballroom at One World Hotel`
+    },
+    imgMobile:{
+      url:'https://image-tc.galaxy.tf/wijpeg-5vo3g604g4hzqs60fn876ysjn/imperial-ballroom-main-table.jpg?height=700',	
+      alt:`Dining table set up in front of a projector screen in Imperial Ballroom at One World Hotel`,	
+    },
+    imgTablet: {
+      url:'https://image-tc.galaxy.tf/wijpeg-5vo3g604g4hzqs60fn876ysjn/imperial-ballroom-main-table.jpg?width=800',
+      alt:`Dining table set up in front of a projector screen in Imperial Ballroom at One World Hotel`
+    },   
+  },
+  bannerImg:{
+    url:'/integration/tc-theme/public/img/placeholder_1_1.png',
+    alt:``
+  }, 
+  locales:{
+    openInANewTab: 'opens in a new tab'
+  }
+})
+
+</script>    
+
+
+
+<style>
+    .id-83207ca6429a71ce927836e05929a4ac .m-hero--slide__overlay {
+        
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        
+        
+        height: 200px;
+        
+        
+    }
+  </style>
+
+ 
+
+
+
+<script>
+window.heroSliderItemList.push({
+  blockId: 'id-83207ca6429a71ce927836e05929a4ac',
+  showOverlay: 'show overlay',
+  overlayColor: 'rgba(0, 0, 0, 0.6)',
+  overlayHeight: '200',
+  bannerEnabled: '',
+  bannerBackgroundColor: '',
+  textAlignment: 'left',
+  textColor: '#fff',
+  borderOrShadow: '',
+  bannerBorderColor: '#fff',
+  video: ``,
+  tabletVideo: ``,
+  mobileVideo: ``,
+  mediaType: 'image',
+  title: ``,
+  subtitle: ``,
+  bannerImgPosition: 'left',
+  bannerImgEnabled: '',
+  buttonEnabled: 'Disable',
+  url: '',
+  urlTarget: '',
+  linkTitle: `Button`,
+  buttonStyle: 'Action',
+  desktopVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  tabletVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  mobileVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  imgResponsive:{
+    img: {
+      url:'https://image-tc.galaxy.tf/wijpeg-8urhnxkmj04alk0dua81qy4yd/picture-020-edited.jpg?width=1920',
+      alt:`Grand wedding ballroom at One World Hotel, featuring an elaborate stage, a red carpet, and numerous beautifully set tables`
+    },
+    imgMobile:{
+      url:'https://image-tc.galaxy.tf/wijpeg-8urhnxkmj04alk0dua81qy4yd/picture-020-edited.jpg?height=700',	
+      alt:`Grand wedding ballroom at One World Hotel, featuring an elaborate stage, a red carpet, and numerous beautifully set tables`,	
+    },
+    imgTablet: {
+      url:'https://image-tc.galaxy.tf/wijpeg-8urhnxkmj04alk0dua81qy4yd/picture-020-edited.jpg?width=800',
+      alt:`Grand wedding ballroom at One World Hotel, featuring an elaborate stage, a red carpet, and numerous beautifully set tables`
+    },   
+  },
+  bannerImg:{
+    url:'/integration/tc-theme/public/img/placeholder_1_1.png',
+    alt:``
+  }, 
+  locales:{
+    openInANewTab: 'opens in a new tab'
+  }
+})
+
+</script>    
+
+
+
+<style>
+    .id-f94abfe4586e986d880552fed51d67c3 .m-hero--slide__overlay {
+        
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        
+        
+        height: 200px;
+        
+        
+    }
+  </style>
+
+ 
+
+
+
+<script>
+window.heroSliderItemList.push({
+  blockId: 'id-f94abfe4586e986d880552fed51d67c3',
+  showOverlay: 'show overlay',
+  overlayColor: 'rgba(0, 0, 0, 0.6)',
+  overlayHeight: '200',
+  bannerEnabled: '',
+  bannerBackgroundColor: '',
+  textAlignment: 'left',
+  textColor: '#fff',
+  borderOrShadow: '',
+  bannerBorderColor: '#fff',
+  video: ``,
+  tabletVideo: ``,
+  mobileVideo: ``,
+  mediaType: 'image',
+  title: ``,
+  subtitle: ``,
+  bannerImgPosition: 'left',
+  bannerImgEnabled: '',
+  buttonEnabled: 'Disable',
+  url: '',
+  urlTarget: '',
+  linkTitle: `Button`,
+  buttonStyle: 'Action',
+  desktopVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  tabletVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  mobileVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  imgResponsive:{
+    img: {
+      url:'https://image-tc.galaxy.tf/wijpeg-6h57qh0lb1aig14ru4ar98lol/427993662-3671367476524402-3970660953320607628-n.jpg?width=1920',
+      alt:`Luxurious banquet hall at One World Hotel, featuring a round table set with red and pink floral decor, and a large screen`
+    },
+    imgMobile:{
+      url:'',	
+      alt:``,	
+    },
+    imgTablet: {
+      url:'',
+      alt:`Luxurious banquet hall at One World Hotel, featuring a round table set with red and pink floral decor, and a large screen`
+    },   
+  },
+  bannerImg:{
+    url:'/integration/tc-theme/public/img/placeholder_1_1.png',
+    alt:``
+  }, 
+  locales:{
+    openInANewTab: 'opens in a new tab'
+  }
+})
+
+</script>    
+
+
+
+<style>
+    .id-daa87c2923f0087c56650fd888e5742e .m-hero--slide__overlay {
+        
+        background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        
+        
+        height: 200px;
+        
+        
+    }
+  </style>
+
+ 
+
+
+
+<script>
+window.heroSliderItemList.push({
+  blockId: 'id-daa87c2923f0087c56650fd888e5742e',
+  showOverlay: 'show overlay',
+  overlayColor: 'rgba(0, 0, 0, 0.6)',
+  overlayHeight: '200',
+  bannerEnabled: '',
+  bannerBackgroundColor: '',
+  textAlignment: 'left',
+  textColor: '#fff',
+  borderOrShadow: '',
+  bannerBorderColor: '#fff',
+  video: ``,
+  tabletVideo: ``,
+  mobileVideo: ``,
+  mediaType: 'image',
+  title: ``,
+  subtitle: ``,
+  bannerImgPosition: 'left',
+  bannerImgEnabled: '',
+  buttonEnabled: 'Disable',
+  url: '',
+  urlTarget: '',
+  linkTitle: `Button`,
+  buttonStyle: 'Action',
+  desktopVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  tabletVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  mobileVideoObj:{
+    isTVS: '',
+    lazy: ``,
+  },
+  imgResponsive:{
+    img: {
+      url:'https://image-tc.galaxy.tf/wijpeg-bi58cm1xxdwa5e3c133e8xx7f/img-1796-edited.jpg?width=1920',
+      alt:`Outdoor wedding or event setup on a green lawn at One World Hotel, featuring white chairs and floral decor`
+    },
+    imgMobile:{
+      url:'',	
+      alt:``,	
+    },
+    imgTablet: {
+      url:'',
+      alt:`Outdoor wedding or event setup on a green lawn at One World Hotel, featuring white chairs and floral decor`
+    },   
+  },
+  bannerImg:{
+    url:'/integration/tc-theme/public/img/placeholder_1_1.png',
+    alt:``
+  }, 
+  locales:{
+    openInANewTab: 'opens in a new tab'
+  }
+})
+  
+      </script>    
+          
+
+
+
+    <div id="site-content">
+        
+		
+    <style>
+        
+
+        
+        .id-666c6025667d14786a061be12b998f2c.custom-block-padding {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            }
+        
+        
+        
+
+        
+        
+        
+        
+
+        
+
+        
+
+
+
+        
+
+        
+
+        
+          .id-666c6025667d14786a061be12b998f2c.stripe-default-padding.cms-background.lazy{
+                background-image: none;
+                background-color: #F1F1FA;
+          }
+
+          .id-666c6025667d14786a061be12b998f2c.stripe-default-padding.cms-background{
+              background-image: url('');
+          }
+
+            
+                .id-666c6025667d14786a061be12b998f2c.background-color {
+                    background-color: #F1F0EC;
+                }
+            
+        
+        
+        
+
+        
+    </style>
+
+
+
+<div class="id-666c6025667d14786a061be12b998f2c  stripe-default-padding  
+custom-block-padding 
+background-color">
+    <div class="container">
+        <div 
+        class="id-666c6025667d14786a061be12b998f2c m-plain-text 
+         
+         
+         
+        "
+        data-text-alignment="left">
+            <div class="m-plain-text--stripe cms-content">
+                
+                <h2 class="h2 m-plain-text--title cms-item"><h1> Wedding Venues in One World Hotel  </h1> </h2>
+                
+                
+                <h3 class="h3 m-plain-text--subtitle cms-item"><h2> Discover Flexible Event Spaces and Personalised Wedding Packages in Petaling Jaya   </h2> </h3>
+                
+                <div class="m-plain-text--content cms-item cms-html-var"><p style="text-align: justify;">Experience the magic of your special day with our exclusive 2025/2026 Wedding Package. Let us make your dream wedding a reality at our elegant wedding hall in Petaling Jaya, where tailored services, exquisite venues, gourmet cuisine, and personalized touches ensure every moment is unforgettable. From the ceremony to the wedding reception, we offer the perfect setting for your celebration, surrounded by elegance and romance. Our wedding packages in KL are designed to cater to your every need, offering you a seamless and unforgettable experience on your big day.</p>
+
+<p style="text-align: justify;"><strong>[UPCOMING EVENT]</strong></p>
+
+<p style="text-align: justify;">Visit One World Hotel&rsquo;s booth at the KLPJ Wedding Fair from <strong>25&ndash;27 Sept 2026 (Fri-Sun), 11am to 9pm at Mid Valley Exhibition Centre, Hall 3, Booth 43&nbsp;</strong>to explore the full range of 2025/2026 wedding packages, speak with our dedicated team, and enjoy exclusive fair-only promotions. No matter what stage of planning you&rsquo;re in, this is an opportunity not to be missed. Couples who confirm their booking during the fair will enjoy:</p>
+
+<ul>
+	<li style="text-align: justify;"><strong>An additional 10% discount per table</strong></li>
+	<li style="text-align: justify;"><strong>One complimentary table for every 15 tables booked, up to a maximum of two</strong></li>
+</ul>
+
+<p style="text-align: justify;">This is the perfect chance to secure a sophisticated celebration with meaningful perks and exceptional value.</p>
+
+<p style="text-align: left;">&nbsp;</p>
+</div>
+                
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="tabs-block stripe id-ead94524b49d1c8360623e0ebd3683b0 ">
+    
+
+    <div class="container">
+        
+        <div class="tabs js-module-tabs">
+            <div class="tabs__head"></div>
+            <div class="tabs__body">
+<div class="tab__panel panel__body" role="tabpanel" aria-hidden="true">
+    <div class="tab__title hidden" aria-hidden="true">Chinese Wedding</div>
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-lg-6  col-media">
+                <div class="ratio-16-9">
+                    <div class="ratio-content cms-radius">
+                        <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wijpeg-ey4fufc4u681biooap1ug9w19/chinese-wedding1-1.jpg?width=340">
+    
+    
+        <source media="(max-width: 1199px)" srcset="https://image-tc.galaxy.tf/wijpeg-ey4fufc4u681biooap1ug9w19/chinese-wedding1-1.jpg?width=860">
+    
+    
+    <img src="https://image-tc.galaxy.tf/wijpeg-ey4fufc4u681biooap1ug9w19/chinese-wedding1-1.jpg?width=850" alt="Bride in a red and gold traditional dress is having a ring placed on her finger during a ceremony at One World Hotel">
+    
+</picture>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6  col-content" data-text-alignment="left">
+                
+                <h3 class="h2 stripe__title">A Celebration of Love</h3>
+                
+                
+                
+                <div class="stripe__text cms-html-var"><p class="MsoNormal" style="text-align:justify;text-justify:inter-ideograph;">Host your dream Chinese wedding at One World Hotel, where tradition meets modern sophistication. From the tea ceremony to the grand banquet, we offer a seamless and elegant space to honour Chinese wedding traditions.<o:p></o:p></p></div>
+                
+                <div class="stripe__actions">
+                    
+                    
+                        <div class="stripe__btn__wrap js-dynamic-book-url">
+                            <a href="https://wa.link/mpj4rj" target="_blank"  class="btn btn-action
+">
+                                Get Quote
+                                <span class="sr-only"> opens in a new tab</span>
+
+                            </a>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tab__panel panel__body" role="tabpanel" aria-hidden="true">
+    <div class="tab__title hidden" aria-hidden="true">Western Wedding </div>
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-lg-6  col-media">
+                <div class="ratio-16-9">
+                    <div class="ratio-content cms-radius">
+                        <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wipng-4tm9ip703ytrq32w77yegrl5t/chinese-wedding1-3.png?width=340">
+    
+    
+        <source media="(max-width: 1199px)" srcset="https://image-tc.galaxy.tf/wipng-4tm9ip703ytrq32w77yegrl5t/chinese-wedding1-3.png?width=860">
+    
+    
+    <img src="https://image-tc.galaxy.tf/wipng-4tm9ip703ytrq32w77yegrl5t/chinese-wedding1-3.png?width=850" alt="White calla lilies bouquet held by a bride in a white gown, captured during a wedding at One World Hotel">
+    
+</picture>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6  col-content" data-text-alignment="left">
+                
+                <h3 class="h2 stripe__title">Western Wedding</h3>
+                
+                
+                
+                <div class="stripe__text cms-html-var"><p class="MsoNormal" style="text-align:justify;text-justify:inter-ideograph;">Say “I do” in style at One World Hotel. Whether you’re dreaming of a romantic ballroom affair or an intimate celebration, our elegant venues and dedicated team will bring your perfect Western wedding to life.<o:p></o:p></p></div>
+                
+                <div class="stripe__actions">
+                    
+                    
+                        <div class="stripe__btn__wrap js-dynamic-book-url">
+                            <a href="https://wa.link/mpj4rj" target="_blank"  class="btn btn-action
+">
+                                Get Quote
+                                <span class="sr-only"> opens in a new tab</span>
+
+                            </a>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tab__panel panel__body" role="tabpanel" aria-hidden="true">
+    <div class="tab__title hidden" aria-hidden="true">Mahligai Impian</div>
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-lg-6  col-media">
+                <div class="ratio-16-9">
+                    <div class="ratio-content cms-radius">
+                        <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wipng-31llawxabrqoyjd5zctxdkd2n/chinese-wedding1-2.png?width=340">
+    
+    
+        <source media="(max-width: 1199px)" srcset="https://image-tc.galaxy.tf/wipng-31llawxabrqoyjd5zctxdkd2n/chinese-wedding1-2.png?width=860">
+    
+    
+    <img src="https://image-tc.galaxy.tf/wipng-31llawxabrqoyjd5zctxdkd2n/chinese-wedding1-2.png?width=850" alt="Newlywed couple holding hands, dressed in white traditional attire, looking out at the calm water near One World Hotel">
+    
+</picture>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6  col-content" data-text-alignment="left">
+                
+                <h3 class="h2 stripe__title">Mahligai Impian</h3>
+                
+                
+                
+                <div class="stripe__text cms-html-var"><p class="MsoNormal" style="text-align:justify;text-justify:inter-ideograph;">From akad nikah to sanding, One World Hotel is the perfect venue for your traditional or modern Malay wedding. Let us turn your dream day into reality with elegance, tradition and heartfelt hospitality.<o:p></o:p></p></div>
+                
+                <div class="stripe__actions">
+                    
+                    
+                        <div class="stripe__btn__wrap js-dynamic-book-url">
+                            <a href="https://wa.link/mpj4rj" target="_blank"  class="btn btn-action
+">
+                                Get Quote
+                                <span class="sr-only"> opens in a new tab</span>
+
+                            </a>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tab__panel panel__body" role="tabpanel" aria-hidden="true">
+    <div class="tab__title hidden" aria-hidden="true">Indian Wedding</div>
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-lg-6  col-media">
+                <div class="ratio-16-9">
+                    <div class="ratio-content cms-radius">
+                        <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wipng-1pmmnu9dzwafzi76z1q44y1ct/chinese-wedding1-1.png?width=340">
+    
+    
+        <source media="(max-width: 1199px)" srcset="https://image-tc.galaxy.tf/wipng-1pmmnu9dzwafzi76z1q44y1ct/chinese-wedding1-1.png?width=860">
+    
+    
+    <img src="https://image-tc.galaxy.tf/wipng-1pmmnu9dzwafzi76z1q44y1ct/chinese-wedding1-1.png?width=850" alt="Beautiful close-up of a happy couple in traditional wedding attire, celebrating their special day at One World Hotel">
+    
+</picture>
+
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6  col-content" data-text-alignment="left">
+                
+                <h3 class="h2 stripe__title">Indian Wedding</h3>
+                
+                
+                
+                <div class="stripe__text cms-html-var"><p class="MsoNormal" style="text-align:justify;text-justify:inter-ideograph;">Make your Indian wedding a majestic affair at One World Hotel. With grand ballrooms, authentic cuisine and expertise in hosting traditional ceremonies, we promise an unforgettable experience filled with colour, culture, and celebration.<o:p></o:p></p></div>
+                
+                <div class="stripe__actions">
+                    
+                    
+                        <div class="stripe__btn__wrap js-dynamic-book-url">
+                            <a href="https://wa.link/mpj4rj" target="_blank"  class="btn btn-action
+">
+                                Get Quote
+                                <span class="sr-only"> opens in a new tab</span>
+
+                            </a>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            </div><!-- .tabs__body -->
+        </div><!-- .tabs -->
+    </div><!-- .container -->
+</div><!-- .stripe -->
+
+
+
+
+
+
+
+
+
+
+
+<div class="cms-slider">
+  <div class="m-slider-items stripe-default-padding id-c0d4618fa22ad671812d9f4dab2d14cc 
+          
+          "
+      style="
+             "
+      data-equalize-parent='[".m-content-object--title",".m-content-object--content"]'
+  >
+    <div class="container">
+      
+      <div class="row">
+          <div class="js-slider__wrapper">
+              <div class="js-slider slider--arrows-external slider--align-top slider-blog-list" data-columns="3"
+              data-text-alignment="">
+<div class="col-sm-4 m-content-object col-filters center">
+        
+  <div class="removable-cms-slider-content m-content-object--illu " style="">
+    <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wijpeg-9uombxrfg80cvrzf4xr07qq3/imperial-ballroom3.jpg?width=700">
+    
+    
+    
+    <img src="https://image-tc.galaxy.tf/wijpeg-9uombxrfg80cvrzf4xr07qq3/imperial-ballroom3.jpg?width=700" alt="">
+    
+</picture>
+
+    
+  </div>
+
+    <div class="m-content-object--infos">
+        <div class="m-content-object__content center-align" data-text-alignment-child>
+            
+                <h3 class="h3 m-content-object--title content-padding">
+                    
+                        Imperial Ballroom
+                    
+                </h3>
+            
+            <div class="m-content-object--content content-padding"><p>Let us make your dream wedding a reality at our elegant pillar-less Imperial Ballroom. Captivating 360-degree views with 9 strategically placed LED screens, all beneath a soaring 9-meter ceiling, allowing flexibility to split into various smaller ballrooms.</p>
+</div>
+            
+        </div>
+        
+            <div class="m-content-object--footer module-room___button-slider info-price" data-id="{a.id}">
+                <div class="stripe-btn-wrapper">
+                    <a href="https://www.actsugi.com/OneWorldHotelPetalingJaya/" target="_blank"  class="btn btn-action
+">
+                        View Venue
+                        <span class="sr-only"> opens in a new tab</span>
+
+                    </a>
+                </div>
+            </div>  
+        
+    </div>
+</div><div class="col-sm-4 m-content-object col-filters center">
+        
+  <div class="removable-cms-slider-content m-content-object--illu " style="">
+    <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wijpeg-dxvmtjpp9i3r3zqgwkohfi59g/copyof30nov2024syafiqshannon687.jpg?width=700">
+    
+    
+    
+    <img src="https://image-tc.galaxy.tf/wijpeg-dxvmtjpp9i3r3zqgwkohfi59g/copyof30nov2024syafiqshannon687.jpg?width=700" alt="Elegantly set round table for a banquet at One World Hotel, featuring a large floral centerpiece and fine place settings">
+    
+</picture>
+
+    
+  </div>
+
+    <div class="m-content-object--infos">
+        <div class="m-content-object__content center-align" data-text-alignment-child>
+            
+                <h3 class="h3 m-content-object--title content-padding">
+                    
+                        Junior Ballroom
+                    
+                </h3>
+            
+            <div class="m-content-object--content content-padding"><p>Celebrate at our Junior Ballroom, a pillarless function space and foyer. Fully equipped with LED Screens and ideal for an intimate gathering of up to 200 guests.</p>
+</div>
+            
+        </div>
+        
+            <div class="m-content-object--footer module-room___button-slider info-price" data-id="{a.id}">
+                <div class="stripe-btn-wrapper">
+                    <a href="https://www.actsugi.com/OneWorldHotelPetalingJaya/" target="_blank"  class="btn btn-action
+">
+                        View Venue
+                        <span class="sr-only"> opens in a new tab</span>
+
+                    </a>
+                </div>
+            </div>  
+        
+    </div>
+</div><div class="col-sm-4 m-content-object col-filters center">
+        
+  <div class="removable-cms-slider-content m-content-object--illu " style="">
+    <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wijpeg-4ygdok6amfwjgn0sndxjewq8j/zuan-yuan-dining-area.jpg?width=700">
+    
+    
+    
+    <img src="https://image-tc.galaxy.tf/wijpeg-4ygdok6amfwjgn0sndxjewq8j/zuan-yuan-dining-area.jpg?width=700" alt="Zuan Yuan Chinese Restaurant featuring blue carpet & brown interior at One World Hotel">
+    
+</picture>
+
+    
+  </div>
+
+    <div class="m-content-object--infos">
+        <div class="m-content-object__content center-align" data-text-alignment-child>
+            
+                <h3 class="h3 m-content-object--title content-padding">
+                    
+                        Zuan Yuan Chinese Restaurant
+                    
+                </h3>
+            
+            <div class="m-content-object--content content-padding"><p>Zuan Yuan Chinese Restaurant serves authentic pork-free Cantonese and Teo Chew cuisine, making it ideal for any wedding celebration from intimate to large.</p>
+</div>
+            
+        </div>
+        
+            <div class="m-content-object--footer module-room___button-slider info-price" data-id="{a.id}">
+                <div class="stripe-btn-wrapper">
+                    <a href="/dining/zuan-yuan-chinese-restaurant" target="_blank"  class="btn btn-action
+">
+                        View Venue
+                        <span class="sr-only"> opens in a new tab</span>
+
+                    </a>
+                </div>
+            </div>  
+        
+    </div>
+</div><div class="col-sm-4 m-content-object col-filters center">
+        
+  <div class="removable-cms-slider-content m-content-object--illu " style="">
+    <picture>
+    
+        <source media="(max-width: 767px)" srcset="https://image-tc.galaxy.tf/wijpeg-bi58cm1xxdwa5e3c133e8xx7f/img-1796-edited.jpg?width=700">
+    
+    
+    
+    <img src="https://image-tc.galaxy.tf/wijpeg-bi58cm1xxdwa5e3c133e8xx7f/img-1796-edited.jpg?width=700" alt="Outdoor wedding or event setup on a green lawn at One World Hotel, featuring white chairs and floral decor">
+    
+</picture>
+
+    
+  </div>
+
+    <div class="m-content-object--infos">
+        <div class="m-content-object__content center-align" data-text-alignment-child>
+            
+                <h3 class="h3 m-content-object--title content-padding">
+                    
+                        Amber Hall
+                    
+                </h3>
+            
+            <div class="m-content-object--content content-padding"><p>Embracing a stunning glass-house aesthetic, Amber Hall is bathed in natural light and surrounded by vibrant greenery. It serves as an idyllic setting for garden wedding celebrations, tea ceremony, ROM and meaningful social events.</p>
+</div>
+            
+        </div>
+        
+            <div class="m-content-object--footer module-room___button-slider info-price" data-id="{a.id}">
+                <div class="stripe-btn-wrapper">
+                    <a href="https://www.actsugi.com/OneWorldHotelPetalingJaya/" target="_blank"  class="btn btn-action
+">
+                        View Venue
+                        <span class="sr-only"> opens in a new tab</span>
+
+                    </a>
+                </div>
+            </div>  
+        
+    </div>
+</div>          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><style>
+  
+    .id-8a820d40bde2fa08502a41adc9fb9cb0 .stripe__text, .id-8a820d40bde2fa08502a41adc9fb9cb0 a {
+      color: #FFFFFF;
+    }
+
+    .id-8a820d40bde2fa08502a41adc9fb9cb0 .slider__actions--flat {
+      color: #FFFFFF;
+      z-index: 99;
+    }
+  
+
+  
+</style>
+
+
+
+
+
+<div class="stripe-default-padding id-8a820d40bde2fa08502a41adc9fb9cb0 cms-image-slider  "
+    style=" background-color: #F1F0EC;
+                padding-top: 40px;    padding-bottom: 40px;"
+>
+    
+    <div class="container">
+    
+        
+        <div class="js-slider__wrapper slider--with-radius cms-radius image-slider">
+            <span class="sr-only">Slideshow</span>
+            <div class="js-slider slider--align-top" data-pagination="true"  aria-live="polite" id="rotator-id-8a820d40bde2fa08502a41adc9fb9cb0"><div class="rotator-box-item cms-rotator-box-item">
+  <div class="row row-flex">
+      <div class="col-lg-12">
+        <div class="ratio-16-9">
+    
+  <div class="ratio-content">
+      
+      <picture>
+          
+          
+          
+              <source media="(min-width: 1200px)" srcset="https://image-tc.galaxy.tf/wijpeg-7a81zbpa0mcs86jsbvt8udz4t/copyof-whatsappimage2024-09-03at9-09-11am1.jpg?width=1920">
+          
+          
+              <img loading="lazy" src="https://image-tc.galaxy.tf/wijpeg-7a81zbpa0mcs86jsbvt8udz4t/copyof-whatsappimage2024-09-03at9-09-11am1.jpg?width=1920" alt="Luxurious wedding ceremony setup at One World Hotel, adorned with abundant white flowers, elegant arches, and candles">
+          
+      </picture>
+      
+  </div>
+</div>
+        <div class="col-lg-8 col-xs-12 col-sm-9 rotator-box-item__content-col 
+        overlay-controls
+            
+            ">
+            <div class="image-slider-item__content">
+              <div 
+              class="stripe__text cms-html-var content-padding" 
+              data-max-height="100">
+                  
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div><div class="rotator-box-item cms-rotator-box-item">
+  <div class="row row-flex">
+      <div class="col-lg-12">
+        <div class="ratio-16-9">
+    
+  <div class="ratio-content">
+      
+      <picture>
+          
+          
+          
+              <source media="(min-width: 1200px)" srcset="https://image-tc.galaxy.tf/wijpeg-6r4jl2uv73pd22lsbcf5kt16w/copyofimg-2234.jpg?width=1920">
+          
+          
+              <img loading="lazy" src="https://image-tc.galaxy.tf/wijpeg-6r4jl2uv73pd22lsbcf5kt16w/copyofimg-2234.jpg?width=1920" alt="Ocean-themed event setup at One World Hotel, featuring luminous jellyfish, a large whale sculpture, and blue lighting">
+          
+      </picture>
+      
+  </div>
+</div>
+        <div class="col-lg-8 col-xs-12 col-sm-9 rotator-box-item__content-col 
+        overlay-controls
+            
+            ">
+            <div class="image-slider-item__content">
+              <div 
+              class="stripe__text cms-html-var content-padding" 
+              data-max-height="100">
+                  
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div><div class="rotator-box-item cms-rotator-box-item">
+  <div class="row row-flex">
+      <div class="col-lg-12">
+        <div class="ratio-16-9">
+    
+  <div class="ratio-content">
+      
+      <picture>
+          
+          
+          
+              <source media="(min-width: 1200px)" srcset="https://image-tc.galaxy.tf/wijpeg-dxvmtjpp9i3r3zqgwkohfi59g/copyof30nov2024syafiqshannon687.jpg?width=1920">
+          
+          
+              <img loading="lazy" src="https://image-tc.galaxy.tf/wijpeg-dxvmtjpp9i3r3zqgwkohfi59g/copyof30nov2024syafiqshannon687.jpg?width=1920" alt="Elegantly set round table for a banquet at One World Hotel, featuring a large floral centerpiece and fine place settings">
+          
+      </picture>
+      
+  </div>
+</div>
+        <div class="col-lg-8 col-xs-12 col-sm-9 rotator-box-item__content-col 
+        overlay-controls
+            
+            ">
+            <div class="image-slider-item__content">
+              <div 
+              class="stripe__text cms-html-var content-padding" 
+              data-max-height="100">
+                  
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div><div class="rotator-box-item cms-rotator-box-item">
+  <div class="row row-flex">
+      <div class="col-lg-12">
+        <div class="ratio-16-9">
+    
+  <div class="ratio-content">
+      
+      <picture>
+          
+          
+          
+              <source media="(min-width: 1200px)" srcset="https://image-tc.galaxy.tf/wijpeg-4vnz8jvb0sskq461ej9tzgyih/copyofae801.jpg?width=1920">
+          
+          
+              <img loading="lazy" src="https://image-tc.galaxy.tf/wijpeg-4vnz8jvb0sskq461ej9tzgyih/copyofae801.jpg?width=1920" alt="Wedding banquet setup at One World Hotel, with a couple seated on a stage and guests dining below">
+          
+      </picture>
+      
+  </div>
+</div>
+        <div class="col-lg-8 col-xs-12 col-sm-9 rotator-box-item__content-col 
+        overlay-controls
+            
+            ">
+            <div class="image-slider-item__content">
+              <div 
+              class="stripe__text cms-html-var content-padding" 
+              data-max-height="100">
+                  
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div><div class="rotator-box-item cms-rotator-box-item">
+  <div class="row row-flex">
+      <div class="col-lg-12">
+        <div class="ratio-16-9">
+    
+  <div class="ratio-content">
+      
+      <picture>
+          
+          
+          
+              <source media="(min-width: 1200px)" srcset="https://image-tc.galaxy.tf/wijpeg-qt57bf06qjb93u5ycq19n3wl/copyofwhatsappimage2024-09-23at9-57-51am2.jpg?width=1920">
+          
+          
+              <img loading="lazy" src="https://image-tc.galaxy.tf/wijpeg-qt57bf06qjb93u5ycq19n3wl/copyofwhatsappimage2024-09-23at9-57-51am2.jpg?width=1920" alt="Elaborate wedding aisle decorated with pink and white floral arrangements, leading to a grand setting at One World Hotel">
+          
+      </picture>
+      
+  </div>
+</div>
+        <div class="col-lg-8 col-xs-12 col-sm-9 rotator-box-item__content-col 
+        overlay-controls
+            
+            ">
+            <div class="image-slider-item__content">
+              <div 
+              class="stripe__text cms-html-var content-padding" 
+              data-max-height="100">
+                  
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div>        </div>
+        <div class="js-slider__insert-grouped-actions
+        overlay-controls
+            
+            " aria-controls="rotator-id-8a820d40bde2fa08502a41adc9fb9cb0"></div>
+    </div>
+    
+    </div>
+    
+</div><div class="stripe-default-padding custom-form-wrapper " style="    padding-top: 0px;    padding-bottom: 0px;">
+    <div class="container">
+        
+        
+            <h2 class="h3 box__title-before" id="id-d0140797c7b5793131953103bfb79285"><br><br><h1 id="Request"><center>SCHEDULE A VENUE TOUR</center></h1><br><center><p style="margin-top:-30px;">Arrange a personal consultation with our wedding specialists at <a href="tel:+60163391027">+60 16-339 1027</a></center></p></h2>
+        
+        <form class="box--form clearfix js-lead js-form-builder js-module-lead" id="id-d0140797c7b5793131953103bfb79285" data-form-type="RFP" >
+            <div class="row row-flex">
+                <input type="hidden" name="form" value="WEDDING REQUEST PROPOSAL" />
+<input type="hidden" name="form_recipients[]" value="/LD8EfWN6vm3DE5XVGfZDq32RvCCJk3GgeLptxYYiLy6kZLBvaqYhNJK0sPRm8mgozw6Tm7f3UDYEqd+m3+ToOiPIM0zzAeXzHwpQ4KvAS+R/WCC3PY5aqSazu2zYgg8QmcVRWEmTobQbjKi/0XOtA==">
+
+
+
+    <div class="col-sm-12">
+      <input type="hidden" name="section_ABOUT YOU" value="ABOUT YOU">
+      <div class="h4">ABOUT YOU</div>
+    </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_contact-person" value="Input label">
+            
+              <label for="field-id-79dac44863b61c8dc48a4ad3208a9961" class="form-label">Input label<span class="required"> *</span></label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-79dac44863b61c8dc48a4ad3208a9961" type="text" name="contact-person" class="form-input" placeholder="Input label" required>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        
+        
+        
+        <div class="form-group">
+  <input type="hidden" name="label_phone" value="Telephone">
+  <label for="field-id-48dac1e0d0a080640c690e2e54e33478" class="form-label">Telephone<span class="required"> *</span></label>
+  <input autocomplete="tel" 
+    type="text" 
+    id="field-id-48dac1e0d0a080640c690e2e54e33478" name="phone" class="form-input" placeholder="Telephone" 
+    required
+  >
+</div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        
+        
+        
+        <div class="form-group">
+  <input type="hidden" name="label_email" value="E-mail">
+  <label for="field-id-74039535832f0ce8c978ddd6fcd184aa" class="form-label">E-mail<span class="required"> *</span></label>
+  <input autocomplete="email" 
+    type="email" 
+    id="field-id-74039535832f0ce8c978ddd6fcd184aa" name="email" class="form-input" placeholder="E-mail" 
+    required
+  >
+</div>
+      
+  </div>
+
+
+
+    <div class="col-sm-12">
+      <input type="hidden" name="section_ABOUT THE EVENT" value="ABOUT THE EVENT">
+      <div class="h4">ABOUT THE EVENT</div>
+    </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_groom's-name" value="Groom's Name">
+            
+              <label for="field-id-6995fde13fa565a30ce4d21a727a935c" class="form-label">Groom's Name<span class="required"> *</span></label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-6995fde13fa565a30ce4d21a727a935c" type="text" name="groom's-name" class="form-input" placeholder="Groom's Name" required>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 ">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_bride's-name" value="Bride's Name">
+            
+              <label for="field-id-7ccf1615f92acd8b925bc62bee1e8f71" class="form-label">Bride's Name<span class="required"> *</span></label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-7ccf1615f92acd8b925bc62bee1e8f71" type="text" name="bride's-name" class="form-input" placeholder="Bride's Name" required>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_unique-input-venue-setup" value="Venue Setup">
+            
+              <label for="field-id-033e0f377c64886c331b59186a47f757" class="form-label">Venue Setup<span class="required"> *</span></label>
+            
+          
+
+          
+            <div class="select-wrapper">
+  <select id="field-id-033e0f377c64886c331b59186a47f757" class="form-input select2" name="unique-input-venue-setup" required  
+      
+          data-placeholder="Select...">
+          <option value="" disabled selected>Select...</option>
+      
+      
+          <option value="Banquet">Banquet</option>
+      
+      
+          <option value="Cocktail">Cocktail</option>
+      
+      
+          <option value="Garden Wedding">Garden Wedding</option>
+      
+      
+          <option value="Tea Ceremony">Tea Ceremony</option>
+      
+      
+          <option value="Zuan Yuan (maximum 28 tables)">Zuan Yuan (maximum 28 tables)</option>
+      
+      
+      
+      
+      
+      
+  </select>
+</div>         
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_Attendees" value="Number of Attendees">
+            
+              <label for="field-id-0460cf3cf60cabf4cd403ce896ce3601" class="form-label">Number of Attendees<span class="required"> *</span></label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-0460cf3cf60cabf4cd403ce896ce3601" type="text" name="Attendees" class="form-input" placeholder="Number of Attendees" required>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_unique-input-event-duration" value="Event Time">
+            
+              <label for="field-id-5694b707041dbc97eaf6b4fc4af371d6" class="form-label">Event Time<span class="required"> *</span></label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-5694b707041dbc97eaf6b4fc4af371d6" type="text" name="unique-input-event-duration" class="form-input" placeholder="Event Time" required>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_unique-input-event-date" value="Event Date">
+            
+              <label for="field-id-e771ae8d661ff1d3451e36bf74e9abcc" class="form-label">Event Date<span class="required"> *</span></label>
+            
+          
+
+          
+                <input class="form-input datepicker" 
+data-date-format="DD / MM / YYYY" 
+data-first-day="0"
+data-theme="in-form" 
+data-min-date="1"
+type="text" id="field-id-e771ae8d661ff1d3451e36bf74e9abcc" 
+name="unique-input-event-date" 
+placeholder="DD / MM / YYYY" 
+required>
+<div class="calendar-icon___wrapper">
+  <span class="calendar-icon">
+    <svg class="icon icon-calendar"><use href="#icon-calendar"></use></svg>
+  </span>
+</div>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 col-lg-6">
+      
+        <div class="form-group form-group--horizontal">
+          
+
+             
+            <input type="hidden" name="label_unique-input-guest" value="Guestroom(s) Required">
+            
+          
+
+          
+            <fieldset 
+    role="group" 
+    aria-label="Guestroom(s) Required"
+>
+    
+    <legend class="form-label form-legend">Guestroom(s) Required<span class="required"> *</span></legend>
+    <span class="sr-only">Consent Preferences</span>
+    
+    
+        <div class="custom-radio">
+            <label class="radio-label">
+                <span>Yes</span>
+                <input type="radio" required value="Yes" name="unique-input-guest">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+    
+    
+        <div class="custom-radio">
+            <label class="radio-label">
+                <span>No</span>
+                <input type="radio" required value="No" name="unique-input-guest">
+                <span class="checkmark"></span>
+            </label>
+        </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</fieldset>
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 ">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_unique-input-name" value="Number of Room(s)">
+            
+              <label for="field-id-ce226b99933dad8dc5b73bcf30c593c1" class="form-label">Number of Room(s)</label>
+            
+          
+
+          
+            <input autocomplete="on" id="field-id-ce226b99933dad8dc5b73bcf30c593c1" type="text" name="unique-input-name" class="form-input" placeholder="Number of Room(s)" >
+          
+        </div>
+      
+  </div>
+
+
+
+  <div class="col-sm-12 ">
+      
+        <div class="form-group ">
+          
+
+             
+            <input type="hidden" name="label_unique-input-additional-request" value="Additional Request(s)">
+            
+              <label for="field-id-fa1cf45c31b25283023974536b6ab3f8" class="form-label">Additional Request(s)</label>
+            
+          
+
+          
+            <textarea  id="field-id-fa1cf45c31b25283023974536b6ab3f8" class="form-input" name="unique-input-additional-request" placeholder="Additional Request(s)" ></textarea>
+          
+        </div>
+      
+  </div>
+
+        </div><!-- .row-flex -->
+    <div class="submit-btn text-center">
+    <button type="submit" class="btn btn-action
+">Submit</button>
+</div>
+
+    <script type="text/template" class="template-success">
+    
+        <h1 class="h1">Success</h1>
+    
+    
+        <div class="dialog-text"><p>Thank you! We will be in touch soon.</p>
+</div>
+    
+    
+</script>
+<script type="text/template" class="template-error">
+    
+        <h1 class="h1">Error</h1>
+    
+    
+        <div class="dialog-text"><p>Please ensure all required fields are completed before submitting. Thank you!</p>
+</div>
+    
+    
+</script>
+
+    <div class="dialog" aria-hidden="true">
+    <div class="dialog-content" aria-describedby="form-dialog-desc-id-d0140797c7b5793131953103bfb79285" role="dialog">
+        <div role="document">
+            <div id="form-dialog-desc-id-d0140797c7b5793131953103bfb79285" class="sr-only">This dialog informs you the status of your form submission</div>
+            <button class="dialog-close js-dialog-close" aria-label="Close this dialog window">&times;</button>
+
+            <div class="js-message tac"></div>
+        </div>
+    </div>
+</div>
+
+    
+        </form>
+        
+    </div><!-- .container -->
+</div><!-- .stripe-default-padding -->
+
+
+<script>
+    if(!window.enableResponseMessageInSamePage) {
+        window.enableResponseMessageInSamePage = [];
+    }
+    window.enableResponseMessageInSamePage['id-d0140797c7b5793131953103bfb79285'] = false;    
+    if(!window.successText) {
+        window.successText = [];
+    }
+    window.successText['id-d0140797c7b5793131953103bfb79285'] = `<p>Thank you! We will be in touch soon.<\/p>\r\n`;
+
+    if(!window.errorDescription) {
+        window.errorDescription = [];
+    }
+    window.errorDescription['id-d0140797c7b5793131953103bfb79285'] = `<p>Please ensure all required fields are completed before submitting. Thank you!<\/p>\r\n`;
+</script>    <style>
+        
+                        .id-fd1fef7dda854e77f9150bc3389bbccd.highlight-grid {
+                                }
+                                            
+        
+        
+        
+                    .id-fd1fef7dda854e77f9150bc3389bbccd.highlight-grid  .highlight-grid__price{
+                                                place-content: center;
+                    align-items: center;
+                                        }
+        
+            </style>
+    
+
+<div 
+  class="stripe highlight-grid id-fd1fef7dda854e77f9150bc3389bbccd  js-preload-url-params
+    "
+  data-module="wedding"
+  data-limit=""
+  data-featured="0"
+>
+  <div class="container">
+        <div
+      class="row row-flex highlight-grid__list m-content-object--list "
+      data-text-alignment="center"
+            data-equalize-parent='[".m-content-object--subtitle", ".m-content-object--content", ".m-content-object--footer", ".m-content-object--read-more"]'
+          >
+        
+    </div>
+  </div>
+</div>
+    </div>
+</div><!-- #main-content -->
+
+
+
+
+
+<div id="back-to-top" class="back-to-top__wrapper ">
+    <a class="back-to-top link-text" href="#top" data-page-height="1050" data-scroll-height="400">
+        <span>Back to top</span>
+        <div class="btn btn-ghost" aria-hidden="true" >
+            <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13.125 18.666">
+                <title>Back to top</title>
+                <path d="M.2 6.095a.662.662 0 0 0 .931.941L5.9 2.265v15.741a.655.655 0 0 0 .658.659.663.663 0 0 0 .668-.659V2.265l4.761 4.77a.675.675 0 0 0 .941 0 .659.659 0 0 0 0-.941l-5.9-5.9a.648.648 0 0 0-.931 0z"/>
+            </svg>
+        </div>
+    </a>
+</div>
+<script>
+    window.footerConfigs = {
+        "footerLanguages": {
+  
+    languageCount: '2',
+    currentLanguage: 'English',
+    currentLanguageShort: 'en',
+    currentLanguageIcon: 'https://image-tc.galaxy.tf/wisvg-38ik1cqndysd7mdveqwcraqid/english.svg',
+    languages: [
+              {
+          url: '/zh/weddings',
+          local: 'zh',
+          full: '中文 （简体）',
+          short: 'zh',
+          icon: 'https://image-tc.galaxy.tf/wisvg-7jrwnmhl9e8f21v26uqev6jfg/file.svg',
+        },
+          ]
+  
+}
+    }
+
+    if(!window.footerOneTextFields) {
+        window.footerOneTextFields = [];
+    }
+    window.footerOneTextFields['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {
+        hotelName: ``,
+        contact: `<h5><img alt=\"Official logo of One World Hotel\" src=\"https://image-tc.galaxy.tf/wipng-zws6c3bp4lvdi7luwpdokbxb/file.png\" style=\"margin-bottom: 10px; margin-top: 10px; width: 172px; height: 120px;\" \/><br \/>\r\n&nbsp;<\/h5>\r\n\r\n<p style=\"color:rgb(255, 255, 255);line-height:25px;\"><span style=\"font-size:14px;\">First Avenue, Bandar Utama City Centre<\/span><br \/>\r\n<span style=\"font-size:14px;\">47800 Petaling Jaya<\/span><br \/>\r\n<span style=\"font-size:14px;\">Selangor, Malaysia<\/span><br \/>\r\n&nbsp;<\/p>\r\n\r\n<p style=\"line-height:20px;\"><a href=\"https:\/\/iprefer.com\/members\/signup?enrollcode=KULOW&amp;hotel=KULOW\" target=\"_blank\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong><img alt=\"Text logo of I prefer Hotel Rewards used at One World Hotel\" src=\"https://image-tc.galaxy.tf/wipng-amnjisi3n5v9agucg65f803so/file.png\" style=\"width: 128px; height: 80px;\" \/><\/strong><\/span><\/span><\/a><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong> &nbsp;<\/strong><\/span><\/span><a href=\"https:\/\/preferredhotels.com\/hotels\/malaysia\/one-world-hotel\" target=\"_blank\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong><img alt=\"LVX by Preferred Hotels &amp; Resorts logo used at One World Hotel\" src=\"https://image-tc.galaxy.tf/wipng-3jx1nixduric760z439yc1d85/file.png\" style=\"width: 128px; height: 80px;\" \/><\/strong><\/span><\/span><\/a><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong> &nbsp; &nbsp;<\/strong><\/span><\/span><\/p>\r\n`,
+        copyright: `<h5 style=\"line-height:20px;\">&nbsp;<\/h5>\r\n\r\n<h5 style=\"color:#fff;line-height:20px;\"><strong>Connect with us<\/strong><\/h5>\r\n\r\n<p style=\"line-height:20px;margin-bottom:10px;\"><a href=\"https:\/\/www.facebook.com\/OneWorldHotelPetalingJaya\" target=\"_blank\"><img alt=\"Logo of Facebook icon used at One World Hotel\" src=\"https://image-tc.galaxy.tf/wisvg-24ibqji1lb6f05mnyw08fpwv2/file.svg\" style=\"width: 20px; height: 20px;\" \/><\/a> &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"https:\/\/www.instagram.com\/accounts\/login\/?next=https%3A%2F%2Fwww.instagram.com%2Foneworldhotelpj%2F\" target=\"_blank\"><img alt=\"Logo of Instagram icon used at One World Hotel\" src=\"https://image-tc.galaxy.tf/wisvg-6wsgbvibwbp0psf3c0e4p7pqg/file.svg\" style=\"width: 20px; height: 20px;\" \/><\/a> &nbsp; &nbsp; &nbsp; &nbsp;<a href=\"https:\/\/www.linkedin.com\/company\/one-world-hotel-sdn-bhd\" target=\"_blank\"><img alt=\"Logo of Linkedin icon used at One World Hotel\" src=\"https://image-tc.galaxy.tf/wisvg-a4uiqg6su80xq92if801vcebd/file.svg\" style=\"width: 30px; height: 30px;\" \/><\/a><br \/>\r\n&nbsp;<\/p>\r\n\r\n<p style=\"line-height: 20px;\"><a href=\"/about-us\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong>ABOUT US<\/strong><\/span><\/span><\/a><br \/>\r\n<a href=\"/careers\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong>CAREERS<\/strong><\/span><\/span><\/a><br \/>\r\n<a href=\"/privacy-policy\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong>PRIVACY POLICY<\/strong><\/span><\/span><\/a><\/p>\r\n\r\n<p style=\"line-height: 20px;\"><a href=\"/terms-conditions\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong>Terms &amp; Conditions<\/strong><\/span><\/span><\/a><\/p>\r\n\r\n<p style=\"font-weight:700;line-height:20px;\">&nbsp;<\/p>\r\n\r\n<p style=\"line-height:20px;\"><span style=\"font-size:13px;\">T:&nbsp;<\/span><a href=\"tel:+60 16-339 1027\"><span style=\"font-size:13px;\"><strong>+60 16-339 1027&nbsp;<\/strong><\/span><\/a><br \/>\r\n<span style=\"font-size:13px;\">E:&nbsp;<\/span><a href=\"mailto:enquiry@oneworldhotel.com.my\"><span style=\"font-size:13px;\"><strong>enquiry@oneworldhotel.com.my<\/strong><\/span><\/a><\/p>\r\n\r\n<p style=\"line-height:15px;\"><br \/>\r\n<span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\">&copy;<\/span><\/span><script>document.write(new Date().getFullYear())<\/script><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"> One World HoteL 199601041114 (413467-A)&nbsp;| Created by <\/span><\/span><a href=\"https:\/\/amadeus.com\/en\" target=\"_blank\"><span style=\"font-size:12px;\"><span style=\"letter-spacing:.5px;text-transform:uppercase;\"><strong>Amadeus<\/strong><\/span><\/span><\/a><\/p>\r\n`
+    }
+
+    if(!window.footerOneLinks) {
+        window.footerOneLinks = {};
+    }
+    window.footerOneLinks['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {footerLinksList: []}
+
+    if(!window.footerOneNewsLetter) {
+        window.footerOneNewsLetter = [];
+    }
+    window.footerOneNewsLetter['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {
+        btnTitle: `Button`,
+        placeholder: `Your email`
+    }
+
+    if(!window.footerOneCustomHtml) {
+        window.footerOneCustomHtml = [];
+    }
+    window.footerOneCustomHtml['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {
+        contentHtml: ''
+    }
+
+    if(!window.footerOneLocales) {
+        window.footerOneLocales = [];
+    }
+    window.footerOneLocales['id-2c8a8fe2fdb986f36522e2f0ad6a3aa6'] = {
+        opensInANewTab: `opens in a new tab`,
+        addEmailToSub: `Add your email to subscribe`,
+        followUs: `Follow us`,
+        navigationLink: `Link`,
+        manageCookies: `Manage Cookies`
+    }
+</script>
+<footer class="m-footer-base_1 js-footer-one-app" id="footer-content" data-footer-name="ft1" v-cloak>
+    <footer-one-app
+        :configs="{
+            websiteType: 'hotel',
+            blockId: 'id-2c8a8fe2fdb986f36522e2f0ad6a3aa6',
+            newsletter: {
+                enabled: false,
+                buttonOnly: false,
+                url: '',
+                opensInNewTab: false,
+                style: ''
+            },
+            logo: {
+                logoTop: '',
+                logoBottom: '',
+                customBackground: {
+                    enabled: false,
+                    backgroundColor: ''
+                },
+                additionalLanguages: {
+                    enabled: false,
+                    logoTop: '',
+                    logoBottom: '',
+                    backgroundColor: ''
+                }
+            },
+            hr: {
+                enabled: false,
+                width: '100',
+                devices: 'All Devices'
+            },
+            socialIcons: {
+                enabled: true,
+                label: false
+            },
+            languageSelectorEnabled: false,
+            widgetEnabled: false,
+            isSecurePrivacyEnabled: true,
+            manageCookies: true,
+            socialIconLinks: {},
+            customSocialIconsList: {iconColor: '',
+customSocialIconsList: []}
+        }"
+    >
+    </footer-one-app>
+    
+</footer>
+<script type="text/javascript" id="lightbox_json_store">
+	var GalaxyPersonalization = { pageCampaigns : [],
+	allActiveCampaigns : [{"id":"fb91e57fecbc1fa4411d518b216fc2b9f97ef931","visits_type":""}]}
+</script>
+
+<script src="/frontend/galaxy-helpers/public/galaxy-helpers.js?v=l-85364adc-ff47-4fb1-9955-f76ce0bd41d5"></script><!-- Generated by Galaxy-->
+<script type="text/template" id="sliderPrevArrow">
+    <button class="slick-prev" aria-label="Go to previous slideshow element" type="button"><svg aria-hidden="true" class="icon icon-arrow-left"><use href="#icon-arrow-left"></use></svg> <span class="sr-only">Previous</span></button>
+</script>
+<script type="text/template" id="sliderNextArrow">
+    <button class="slick-next" aria-label="Go to next slideshow element" type="button"><svg aria-hidden="true" class="icon icon-arrow-right"><use href="#icon-arrow-right"></svg><span class="sr-only">Next</span></button>
+</script>
+<script type="text/template" id="sliderPagination">
+    <div class="slick-custom-pagination"><span class="slick-current-slide"></span> / <span class="slick-total-slide"></span></div>
+</script>
+<script type="text/template" id="sliderPlayPause">
+    <button class="slick-play-pause" type="button">
+        <span class="slick-play-pause__pause"><svg aria-hidden="true" class="icon icon-pause"><use href="#icon-pause"></svg><span class="sr-only">Pause slideshow</span></span>
+        <span class="slick-play-pause__play"><svg aria-hidden="true" class="icon icon-play"><use href="#icon-play"></svg><span class="sr-only">Play slideshow</span></span>
+    </button>
+</script>
+<script type="text/template" id="sliderGroupedActions">
+    <div class="slider__actions slider__actions--flat">
+		<span class="sr-only">Slideshow control buttons</span>
+		<span class="sr-only">Clicking on the following links will update the content above</span>
+        <div class="slider__action js-slider-prev-container"></div>
+        <div class="slider__action js-slider-pagination-container"></div>
+        <div class="slider__action js-slider-next-container"></div>
+    </div>
+</script>
+<script type="text/template" id="sliderGroupedActionsAutoRotate">
+    <div class="slider__actions slider__actions--flat">
+		<span class="sr-only">Slideshow control buttons</span>
+		<span class="sr-only">Clicking on the following links will update the content above</span>
+        <div class="slider__action js-slider-pagination-container"></div>
+        <div class="slider__action js-slider-prev-container"></div>
+        <div class="slider__action js-slider-playpause-container"></div>
+        <div class="slider__action js-slider-next-container"></div>
+    </div>
+</script>
+<script type="text/template" id="templateReadMore">
+    <a class="l-read-more" href="#"  aria-label="Read more about One World Hotel" ><span>Read More</span><svg aria-hidden="true" class="icon icon-arrow-left"><use href="#icon-arrow-left"></use></svg></a>
+</script>
+<script type="text/template" id="templateReadLess">
+    <a class="l-read-less" href="#"  aria-label="Read less about One World Hotel"><span>Read less</span><svg aria-hidden="true" class="icon icon-arrow-left"><use href="#icon-arrow-left"></use></svg></a>
+</script>
+<script>
+var traductionBM = {
+    previousMonth: 'Previous Month',
+    nextMonth: 'Next Month',
+}
+</script>
+<script>
+var validationMessages = {
+    required: "This field is required.",
+    email: "Please enter a valid e-mail address.",
+    url: "Please enter a valid URL.",
+    date: "Please enter a valid date.",
+}
+</script>
+<script>
+  window.isHome = "0";
+
+  window.localeSlider = {
+  goToNextSlide: 'Go to next slide, slide {current} of {total}',
+  goToPrevSlide: 'Go to previous slide, slide {current} of {total}',
+  lastSlide: 'You are on the last slide',
+  firstSlide: 'You are on the first slide',
+  nowOnSlide: 'You are now on slide {current} of {total}',
+  videoPause: 'Slider is paused',
+  videoPlay: 'Slider is playing',
+  toggleFullScreen: 'Toggles gallery to full screen, {current} of {total}',
+  youAreOnFullScreen: 'You are on full image',
+  youCloseFullScreen: 'You closed the full image'
+  };
+</script>
+
+<script defer src="/integration/tc-theme/public/js/bundle.js?v6b5aa40932e5a7b9b79b57b017ee07c0"></script>
+<div id="bm-calendars" class="bm-calendar-container bm___calendar-container"></div>
+<div class="dialog js-dialog-lightbox-vue" aria-hidden="true">
+  <div class="dialog-content--lightbox container">
+    <div class="js-slider-container container"></div>
+    <script type="text/template" class="js-template" id="js-template-lightbox">
+      <div class="js-slider__wrapper">
+        <div class="js-slider-lightbox slider-lightbox" data-pagination="true" [%? it.options.download %]data-download="true"[%?%]>
+          [%~ it.images :item%]
+          <div class="slider-lightbox__slide">
+            <div class="slider-lightbox__image-container">
+              [%? item.url && !item.caption%]
+                <div class="slider-lightbox__captions icon-chain">
+                    <a href="[%= item.url %]"
+                        [%? item.urlTarget && item.urlTarget.length %] target="[%= item.urlTarget %]"[%?%]
+                        [%? item.ariaLabel && item.ariaLabel.length %] aria-label="[%= item.ariaLabel %]"[%?%]
+                        class="icon-chain-wrapper">
+                        <svg class="icon icon-chain-link"><use href="#icon-chain-link" style="color: [%= item.color %];"></use></svg>
+                    </a>
+                </div>
+              [%?%]
+              [%? item.isVideo === true %]
+                <div class="slider-lightbox__video-wrapper">
+                  [%= item.video %]
+                </div>
+              [%?? item.isVideo === false %]
+                <img crossorigin="anonymous" data-lazy="[%= item.src %]" alt="[%= item.alt %]" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+                [%? item.title || item.desc || item.caption%]
+                <div class="slider-lightbox__captions">
+                  [%? item.title %]<div class="slider-lightbox__captions-title">[%= item.title %]</div>[%?%]
+                  [%? item.desc %]<div class="slider-lightbox__captions-desc">[%= item.desc %]</div>[%?%]
+                  [%? item.caption %]<div class="m-gallery--itemCaption">[%= item.caption %]</div>[%?%]
+                </div>
+                [%?%]
+              [%?%]
+              [%? it.options.download %]
+                <div class="slider-lightbox__actions">
+                  <a class="download-link" href="[%= item.downloadLink %]" download>
+                    <svg class="icon icon-download-arrow" aria-hidden="1"><use href="#icon-download-arrow"></use></svg>
+                    Download
+                  </a>
+                </div>
+              [%?%]
+            </div>
+          </div>
+          [%~%]
+        </div>
+        <div class="slider-lightbox__slides-controls clearfix">
+          <div class="pull-right">
+            <div class="js-slider__insert-grouped-actions"></div>
+          </div>
+        </div>
+      </div>
+    </script>
+  </div>
+</div>
+<div id="generalAnnoucement" aria-atomic="true" aria-live="assertive" class="sr-only"></div>
+<div id="aria-announcer" class="sr-only" aria-live="polite" role="status" aria-atomic="true"></div>
+<script>
+  window.locale ={
+    moreMenuClosed : 'More menu closed',
+    moreMenuOpened :'More menu opened',
+    bookingMaskClosed: 'Booking mask closed',
+    bookingMaskOpened: 'Booking mask Opened'
+  }
+</script>
+<div id="tooltips-wrapper"></div>
+
+<script type="text/javascript"  src="/Qa3Z/U8g_/dhVq/Qs/FX3A/bcQLkVttb0th8VYruc/IQI5JQ/FE/ohcAR2BQU"></script></body></html>

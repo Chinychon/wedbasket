@@ -1,0 +1,2057 @@
+{
+  "generatedAt": "2026-12-06T14:57:34.683Z",
+  "asOf": "2026-12-06",
+  "staleAfterMonths": 6,
+  "vendors": [
+    {
+      "slug": "intercontinental-kuala-lumpur",
+      "name": "InterContinental Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://kualalumpur.intercontinental.com/packages/chinese-wedding-package",
+      "summaryEn": "Hotel ballroom Chinese dinners, plus a smaller Tao Chinese Cuisine menu. Prices below are copied from the hotel’s own 2026 brochure and Tao sheet.",
+      "summaryZh": "酒店宴会厅中式晚宴，以及 Tao 中餐厅的小型婚宴。下列价格抄自酒店自己的 2026 年手册与 Tao 价目。",
+      "capacityNoteEn": "Junior Ballroom minimum 15 tables. Grand Ballroom minimum 30 tables. Tao seats 80 to 100 persons.",
+      "capacityNoteZh": "小型宴会厅最低 15 席。大会堂最低 30 席。Tao 可坐 80 至 100 人。",
+      "sourceIds": [
+        "ickl-brochure-pdf",
+        "ickl-tao-pdf",
+        "ickl-chinese-html"
+      ]
+    },
+    {
+      "slug": "crowne-plaza-kuala-lumpur-city-centre",
+      "name": "Crowne Plaza Kuala Lumpur City Centre",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://crowneplaza.com/kualalumpur",
+      "phone": "+603 2782 8888",
+      "summaryEn": "A 2026 wedding factsheet for Merbau Ballroom. The sheet prints three per-table prices and the tax line. It does not print a menu.",
+      "summaryZh": "2026 年婚宴说明书，场地为 Merbau 宴会厅。说明书印有三档每席价格与税项，没有印菜单。",
+      "capacityNoteEn": "Minimum 20 tables at Merbau Ballroom.",
+      "capacityNoteZh": "Merbau 宴会厅最低 20 席。",
+      "sourceIds": [
+        "crowne-plaza-klcc-pdf"
+      ]
+    },
+    {
+      "slug": "parkroyal-collection-kuala-lumpur",
+      "name": "PARKROYAL COLLECTION Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.panpacific.com/content/dam/pphg-revamp/en/prckul/prc2-0/celebration/wedding-packages/Chinese%20Wedding%20Package%202027.pdf",
+      "phone": "+60 3 2782 8388",
+      "email": "sales.prckul@parkroyalcollection.com",
+      "summaryEn": "Three Chinese wedding packages in the hotel’s 2027 PDF. The city is the property code on that official file (prckul); the text layer does not repeat a street address.",
+      "summaryZh": "酒店 2027 年 PDF 里的三款中式婚宴。城市依据该官方文件路径上的物业代码 prckul；正文没有再印街道地址。",
+      "sourceIds": [
+        "parkroyal-collection-kl-pdf"
+      ]
+    },
+    {
+      "slug": "pullman-kuala-lumpur-city-centre",
+      "name": "Pullman Kuala Lumpur City Centre",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.pullmanklcc.com.my/",
+      "summaryEn": "Chinese set lunch and two Chinese set dinners from the hotel’s own 2026 PDFs. Dinner prices are before an extra 8% service tax. The lunch price is printed as nett.",
+      "summaryZh": "酒店自己的 2026 年 PDF：中式午宴一套、中式晚宴两套。晚宴价格另加 8% 服务税。午宴按净价印出。",
+      "capacityNoteEn": "Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
+      "capacityNoteZh": "Pullman 宴会厅最低 15 席。大会堂最低 25 席。",
+      "sourceIds": [
+        "pullman-klcc-lunch-pdf",
+        "pullman-klcc-eternity-pdf",
+        "pullman-klcc-everafter-pdf"
+      ]
+    },
+    {
+      "slug": "hao-xiang-chi-pudu",
+      "name": "Hao Xiang Chi Seafood, ICC Pudu",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://haoxiangchi.com.my/",
+      "phone": "014-332 7760",
+      "summaryEn": "A Chinese restaurant ballroom, not a hotel. Four 2026 nett menus per table of 10, from the restaurant’s own PDF. The sheet includes SST.",
+      "summaryZh": "中餐厅宴会厅，不是酒店。四款 2026 年净价菜单，每席 10 位，来自餐厅自己的 PDF。价格已含销售与服务税。",
+      "capacityNoteEn": "Sky Ballroom seats up to 40 tables. No minimum number of tables is printed.",
+      "capacityNoteZh": "天空宴会厅最多 40 席。说明书没有印最低席数。",
+      "sourceIds": [
+        "hxc-pudu-pdf"
+      ]
+    },
+    {
+      "slug": "eq-kuala-lumpur",
+      "name": "EQ Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.eqkualalumpur.equatorial.com/",
+      "summaryEn": "Chinese Romance menus from the hotel’s 2026–2027 PDFs. The Conservatory is priced per person. The Diamond Ballroom is priced per table. The wedding HTML page returned 403, so these figures come from the PDFs only.",
+      "summaryZh": "酒店 2026–2027 年 PDF 上的 Chinese Romance。Conservatory 按位计价，Diamond 宴会厅按席计价。婚宴网页返回 403，因此只采用 PDF。",
+      "sourceIds": [
+        "eq-conservatory-chinese-pdf",
+        "eq-diamond-chinese-pdf"
+      ]
+    },
+    {
+      "slug": "ac-hotel-kuala-lumpur",
+      "name": "AC Hotel by Marriott Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "A from-price on Marriott’s Malaysia weddings showcase, in the block headed AC Hotel by Marriott Kuala Lumpur. It is not a standalone hotel PDF.",
+      "summaryZh": "万豪马来西亚婚宴展示页上、以 AC Hotel by Marriott Kuala Lumpur 为标题的起价。不是酒店单独的 PDF。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "ac-hotel-puchong",
+      "name": "AC Hotel by Marriott Puchong",
+      "category": "banquet",
+      "areaSlug": "puchong",
+      "city": "Puchong",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "A from-price in the Puchong block of the same Marriott showcase page. Ipoh, Penang and Kuantan prices on that page are not listed here.",
+      "summaryZh": "同一页万豪展示里蒲种酒店那一段的起价。怡保、槟城与关丹的价格没有收录。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "courtyard-kuala-lumpur-south",
+      "name": "Courtyard by Marriott Kuala Lumpur South",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "A from-price on the Marriott showcase, with a printed minimum of 30 tables or 300 persons.",
+      "summaryZh": "万豪展示页上的起价，并印有最低 30 席或 300 人。",
+      "capacityNoteEn": "Minimum reservation of 300 persons (30 tables).",
+      "capacityNoteZh": "最低预订 300 人（30 席）。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "the-ritz-carlton-kuala-lumpur",
+      "name": "The Ritz-Carlton, Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "Li Yen Chinese wedding package, from-price, printed in the Ritz-Carlton block of the Marriott showcase.",
+      "summaryZh": "丽苑中式婚宴起价，印在万豪展示页的丽思卡尔顿段落。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "the-majestic-hotel-kuala-lumpur",
+      "name": "The Majestic Hotel Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The Majestic Collection from-price on the Marriott showcase. The alternative minimum is a food-and-beverage spend, printed beside the per-table figure.",
+      "summaryZh": "万豪展示页上的 Majestic Collection 起价。另一最低消费是餐饮金额，印在每席价格旁边。",
+      "capacityNoteEn": "Minimum of 70 tables, or a minimum spend of MYR 180,000++.",
+      "capacityNoteZh": "最低 70 席，或最低消费 MYR 180,000++。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "le-meridien-kuala-lumpur",
+      "name": "Le Méridien Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The showcase prints a ROM package per person, valid through 2027. The Clarke Ballroom dinner is described only as a percentage off an unpublished original price, so that dinner stays on request.",
+      "summaryZh": "展示页印有注册婚礼（ROM）每人价格，有效期至 2027 年。Clarke 宴会厅晚宴只写了在未公布原价上的折扣，因此晚宴价格仍为洽询。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "w-kuala-lumpur",
+      "name": "W Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The showcase lists perks, including a minimum spend that unlocks one dining perk. It does not print a per-table package price. WedBasket does not turn that spend into a banquet price.",
+      "summaryZh": "展示页列出礼遇，其中一项餐饮礼遇有最低消费门槛。页面没有印每席配套价格。WedBasket 不会把该消费额当成婚宴价格。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "the-st-regis-kuala-lumpur",
+      "name": "The St. Regis Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "Listed from Marriott’s showcase, which prints perks but not a per-table price. A separate events page prints meeting meal rates. Those are not wedding packages and are not shown as banquet prices.",
+      "summaryZh": "收录自万豪展示页。该页有礼遇，没有每席价格。另一会议活动页印有会议餐标，那些不是婚宴配套，不会当成婚宴价格。",
+      "sourceIds": [
+        "marriott-my-showcase-html",
+        "st-regis-kl-events-html"
+      ]
+    },
+    {
+      "slug": "renaissance-kuala-lumpur",
+      "name": "Renaissance Kuala Lumpur Hotel & Convention Centre",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "Named on the Marriott showcase with complimentary items and no printed per-table price.",
+      "summaryZh": "出现在万豪展示页，列有赠送项目，没有印每席价格。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "sheraton-imperial-kuala-lumpur",
+      "name": "Sheraton Imperial Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The showcase offers a percentage off the wedding package and does not print the package price itself.",
+      "summaryZh": "展示页写了婚宴配套折扣，没有印出配套本身的价格。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "aloft-kuala-lumpur-sentral",
+      "name": "Aloft Kuala Lumpur Sentral",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The showcase mentions a discount off wedding packages for a minimum of 15 tables, without printing the package price.",
+      "summaryZh": "展示页提到最低 15 席可享配套折扣，没有印出配套价格。",
+      "capacityNoteEn": "Discount wording refers to a minimum booking of 15 tables. The base price is not printed.",
+      "capacityNoteZh": "折扣文字提到最低预订 15 席。底价没有印出。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "four-points-sheraton-kuala-lumpur-city-centre",
+      "name": "Four Points by Sheraton Kuala Lumpur City Centre",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "Named beside Renaissance on the showcase. No per-table price is printed for this hotel.",
+      "summaryZh": "与万丽酒店一起出现在展示页。没有印出这家酒店的每席价格。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "petaling-jaya-marriott",
+      "name": "Petaling Jaya Marriott Hotel",
+      "category": "banquet",
+      "areaSlug": "petaling-jaya",
+      "city": "Petaling Jaya",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "The showcase prints perks for a minimum of 20 tables and does not print a per-table price.",
+      "summaryZh": "展示页为最低 20 席列出礼遇，没有印每席价格。",
+      "capacityNoteEn": "Perks require a minimum guarantee of 20 tables or 200 persons.",
+      "capacityNoteZh": "礼遇要求最低保证 20 席或 200 人。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "palm-garden-hotel-putrajaya",
+      "name": "Palm Garden Hotel, Putrajaya",
+      "category": "banquet",
+      "areaSlug": "putrajaya",
+      "city": "Putrajaya",
+      "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "summaryEn": "Putrajaya, just outside the Klang Valley core. The showcase prints perks for a minimum of 300 guests and no per-table price.",
+      "summaryZh": "布城，在巴生谷核心区外缘。展示页为最低 300 人列出礼遇，没有每席价格。",
+      "capacityNoteEn": "Perks require a minimum of 300 guests.",
+      "capacityNoteZh": "礼遇要求最低 300 位宾客。",
+      "sourceIds": [
+        "marriott-my-showcase-html"
+      ]
+    },
+    {
+      "slug": "sofitel-kuala-lumpur-damansara",
+      "name": "Sofitel Kuala Lumpur Damansara",
+      "category": "banquet",
+      "areaSlug": "damansara",
+      "city": "Kuala Lumpur",
+      "website": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
+      "summaryEn": "The hotel’s wedding page names the Wau Bulan Ballroom and Chinese wedding packages. It does not print a package price. A RM299+ line on the same page is a gym membership, not a banquet.",
+      "summaryZh": "酒店婚宴页写了 Wau Bulan 宴会厅与中式婚宴配套，没有印配套价格。同一页的 RM299+ 是健身会籍，不是婚宴。",
+      "sourceIds": [
+        "sofitel-damansara-html"
+      ]
+    },
+    {
+      "slug": "one-world-hotel",
+      "name": "One World Hotel",
+      "category": "banquet",
+      "areaSlug": "petaling-jaya",
+      "city": "Petaling Jaya",
+      "website": "https://www.oneworldhotel.com.my/weddings",
+      "summaryEn": "The hotel’s wedding page describes 2025/2026 packages and a fair discount. It does not print the per-table price, so nothing is inferred from the discount.",
+      "summaryZh": "酒店婚宴页介绍 2025/2026 配套与展销折扣，没有印每席价格。折扣不能反推原价。",
+      "sourceIds": [
+        "one-world-html"
+      ]
+    },
+    {
+      "slug": "sunway-resort",
+      "name": "Sunway Resort Hotel",
+      "category": "banquet",
+      "areaSlug": "sunway",
+      "city": "Bandar Sunway",
+      "website": "https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings",
+      "summaryEn": "The resort’s wedding page invites couples to speak to a specialist. No package price is printed on the page we saved.",
+      "summaryZh": "度假村婚宴页邀请新人联系婚礼顾问。我们保存的页面没有印配套价格。",
+      "sourceIds": [
+        "sunway-resort-html"
+      ]
+    },
+    {
+      "slug": "mandarin-oriental-kuala-lumpur",
+      "name": "Mandarin Oriental, Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.mandarinoriental.com/en/kuala-lumpur/petronas-towers/celebrate",
+      "phone": "+60 (3) 2380 8888",
+      "email": "mokul-wedding@mohg.com",
+      "summaryEn": "The celebrate page describes Chinese, Malay and Western wedding menus and ballroom capacity. It does not print a price.",
+      "summaryZh": "庆典页介绍中式、马来与西式婚宴菜单和宴会厅容量，没有印价格。",
+      "capacityNoteEn": "The page says the hotel can hold banquets of up to 1,100 guests, and a second ballroom for 300.",
+      "capacityNoteZh": "页面写酒店宴会可容纳最多 1,100 人，另一宴会厅可容纳 300 人。",
+      "sourceIds": [
+        "mandarin-oriental-kl-html"
+      ]
+    },
+    {
+      "slug": "sorot-studio",
+      "name": "Sorot Studio",
+      "category": "bridal",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+      "summaryEn": "Pre-wedding and engagement sessions in Kuala Lumpur. Local sessions have printed from-prices. Destination sessions are quoted separately on the same page, so they stay on request.",
+      "summaryZh": "吉隆坡婚纱与订婚摄影。本地拍摄有公布起价。同一页写外地拍摄另行报价，因此外地价格为洽询。",
+      "sourceIds": [
+        "sorot-prewedding-html"
+      ]
+    },
+    {
+      "slug": "ketvondee-studio",
+      "name": "Ketvondee Studio",
+      "category": "bridal",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.ketvondeestudio.com/packages",
+      "phone": "0179717889",
+      "summaryEn": "Indoor and outdoor pre-wedding from-prices printed on the studio’s package page. Other services on that page are not wedding shoots and are omitted.",
+      "summaryZh": "摄影室配套页上的室内与户外婚纱起价。同一页的其他服务不是婚纱拍摄，没有收录。",
+      "sourceIds": [
+        "ketvondee-packages-html"
+      ]
+    },
+    {
+      "slug": "unplanned-moments",
+      "name": "Unplanned Moments",
+      "category": "bridal",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "summaryEn": "2026 pre-wedding packages, some with wardrobe from That White Dress. Outstation fees on the page are within Malaysia. An overseas country price is not printed.",
+      "summaryZh": "2026 年婚纱配套，部分含 That White Dress 礼服。页面上的外地费用限于马来西亚境内。没有印某个海外国家的价格。",
+      "sourceIds": [
+        "unplanned-prewedding-html"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "intercontinental-kuala-lumpur--opulent-occasion",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "opulent-occasion",
+      "name": "Opulent Occasion",
+      "amount": 3888,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "9-course authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative ceremonial dummy wedding cake",
+        "Two bottles of sparkling wine for toasting ceremony",
+        "Fresh floral arrangements for the registration table, main table, and guest tables",
+        "One function room for the bride and groom as a tea ceremony, changing or crew room",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Corkage waiver for one bottle of wine or hard liquor per table",
+        "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-brochure-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf",
+      "snapshotSha": "a3a4f49faaeac4b70c59f59fa42b9751741f002483c6c9d9778e5067495eed57",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Printed as nett. The hotel page also says prices are inclusive of prevailing taxes.",
+      "notes": "Junior Ballroom minimum 15 tables. Grand Ballroom minimum 30 tables. Some extra inclusions require 25 tables. Figure is printed as “starting at”.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--auspicious-affair",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "auspicious-affair",
+      "name": "Auspicious Affair",
+      "amount": 4088,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "9-course authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative ceremonial dummy wedding cake",
+        "Two bottles of sparkling wine for toasting ceremony",
+        "Fresh floral arrangements for the registration table, main table, and guest tables",
+        "One function room for the bride and groom as a tea ceremony, changing or crew room",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Corkage waiver for one bottle of wine or hard liquor per table",
+        "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-brochure-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf",
+      "snapshotSha": "a3a4f49faaeac4b70c59f59fa42b9751741f002483c6c9d9778e5067495eed57",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Printed as nett. The hotel page also says prices are inclusive of prevailing taxes.",
+      "notes": "Junior Ballroom minimum 15 tables. Grand Ballroom minimum 30 tables. Some extra inclusions require 25 tables. Figure is printed as “starting at”.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--bountiful-blessings",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "bountiful-blessings",
+      "name": "Bountiful Blessings",
+      "amount": 4588,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "9-course authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative ceremonial dummy wedding cake",
+        "Two bottles of sparkling wine for toasting ceremony",
+        "Fresh floral arrangements for the registration table, main table, and guest tables",
+        "One function room for the bride and groom as a tea ceremony, changing or crew room",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Corkage waiver for one bottle of wine or hard liquor per table",
+        "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-brochure-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf",
+      "snapshotSha": "a3a4f49faaeac4b70c59f59fa42b9751741f002483c6c9d9778e5067495eed57",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Printed as nett. The hotel page also says prices are inclusive of prevailing taxes.",
+      "notes": "Junior Ballroom minimum 15 tables. Grand Ballroom minimum 30 tables. Some extra inclusions require 25 tables. Figure is printed as “starting at”.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--tao-opening",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "tao-opening",
+      "name": "Intimate Weddings opening price",
+      "amount": 3688,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minPax": 80,
+      "maxPax": 100,
+      "inclusions": [
+        "Authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative 3-tier ceremonial dummy wedding cake",
+        "One bottle of sparkling wine for the toasting ceremony and one bottle of house wine per confirmed table",
+        "Free flow of Chinese tea and soft drinks, up to a maximum of four hours during dinner",
+        "Pre-dinner tidbits for one hour",
+        "One private dining room for the bride and groom as a tea ceremony, changing or holding room",
+        "Corkage waiver for one bottle of wine or hard liquor per table"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-tao-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/intimate-wedding-package-tao/tao-wedding-package-2026.pdf",
+      "snapshotSha": "53d66e7599781928f4293e678cf2c7aff3a3120cfba775b6f11e91cd8c041587",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "This figure is printed before the named menus. The text layer does not put a separate menu title on this line. Inclusions above are printed once for Intimate Weddings at Tao.",
+      "tags": [
+        "chinese-banquet",
+        "dinner",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--tao-tale",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "tao-tale",
+      "name": "Tale as Old as Time menu",
+      "amount": 3788,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minPax": 80,
+      "maxPax": 100,
+      "inclusions": [
+        "Authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative 3-tier ceremonial dummy wedding cake",
+        "One bottle of sparkling wine for the toasting ceremony and one bottle of house wine per confirmed table",
+        "Free flow of Chinese tea and soft drinks, up to a maximum of four hours during dinner",
+        "Pre-dinner tidbits for one hour",
+        "One private dining room for the bride and groom as a tea ceremony, changing or holding room",
+        "Corkage waiver for one bottle of wine or hard liquor per table"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-tao-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/intimate-wedding-package-tao/tao-wedding-package-2026.pdf",
+      "snapshotSha": "53d66e7599781928f4293e678cf2c7aff3a3120cfba775b6f11e91cd8c041587",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Inclusions are printed once for Intimate Weddings at Tao, ahead of the named menus. Tao Chinese Cuisine at InterContinental Kuala Lumpur.",
+      "tags": [
+        "chinese-banquet",
+        "dinner",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--tao-stars",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "tao-stars",
+      "name": "Written in the Stars menu",
+      "amount": 4188,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minPax": 80,
+      "maxPax": 100,
+      "inclusions": [
+        "Authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative 3-tier ceremonial dummy wedding cake",
+        "One bottle of sparkling wine for the toasting ceremony and one bottle of house wine per confirmed table",
+        "Free flow of Chinese tea and soft drinks, up to a maximum of four hours during dinner",
+        "Pre-dinner tidbits for one hour",
+        "One private dining room for the bride and groom as a tea ceremony, changing or holding room",
+        "Corkage waiver for one bottle of wine or hard liquor per table"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-tao-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/intimate-wedding-package-tao/tao-wedding-package-2026.pdf",
+      "snapshotSha": "53d66e7599781928f4293e678cf2c7aff3a3120cfba775b6f11e91cd8c041587",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Inclusions are printed once for Intimate Weddings at Tao, ahead of the named menus. Tao Chinese Cuisine at InterContinental Kuala Lumpur.",
+      "tags": [
+        "chinese-banquet",
+        "dinner",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "intercontinental-kuala-lumpur--tao-blossoms",
+      "vendorSlug": "intercontinental-kuala-lumpur",
+      "key": "tao-blossoms",
+      "name": "Blossoms of Love menu",
+      "amount": 4588,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minPax": 80,
+      "maxPax": 100,
+      "inclusions": [
+        "Authentic oriental dinner crafted by Senior Executive Chinese Chef Wong",
+        "Decorative 3-tier ceremonial dummy wedding cake",
+        "One bottle of sparkling wine for the toasting ceremony and one bottle of house wine per confirmed table",
+        "Free flow of Chinese tea and soft drinks, up to a maximum of four hours during dinner",
+        "Pre-dinner tidbits for one hour",
+        "One private dining room for the bride and groom as a tea ceremony, changing or holding room",
+        "Corkage waiver for one bottle of wine or hard liquor per table"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "ickl-tao-pdf",
+      "sourceUrl": "https://ejmse4m6ybw.exactdn.com/assets/packages/intimate-wedding-package-tao/tao-wedding-package-2026.pdf",
+      "snapshotSha": "53d66e7599781928f4293e678cf2c7aff3a3120cfba775b6f11e91cd8c041587",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Inclusions are printed once for Intimate Weddings at Tao, ahead of the named menus. Tao Chinese Cuisine at InterContinental Kuala Lumpur.",
+      "tags": [
+        "chinese-banquet",
+        "dinner",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "crowne-plaza-kuala-lumpur-city-centre--elegant-bliss",
+      "vendorSlug": "crowne-plaza-kuala-lumpur-city-centre",
+      "key": "elegant-bliss",
+      "name": "Elegant Bliss",
+      "amount": 2888,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "minTables": 20,
+      "inclusions": [],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "crowne-plaza-klcc-pdf",
+      "sourceUrl": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+      "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
+      "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "crowne-plaza-kuala-lumpur-city-centre--radiant-celebration",
+      "vendorSlug": "crowne-plaza-kuala-lumpur-city-centre",
+      "key": "radiant-celebration",
+      "name": "Radiant Celebration",
+      "amount": 3288,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "minTables": 20,
+      "inclusions": [],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "crowne-plaza-klcc-pdf",
+      "sourceUrl": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+      "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
+      "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "crowne-plaza-kuala-lumpur-city-centre--ultimate-dream",
+      "vendorSlug": "crowne-plaza-kuala-lumpur-city-centre",
+      "key": "ultimate-dream",
+      "name": "Ultimate Dream",
+      "amount": 3688,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "minTables": 20,
+      "inclusions": [],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "crowne-plaza-klcc-pdf",
+      "sourceUrl": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+      "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
+      "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "parkroyal-collection-kuala-lumpur--auspicious",
+      "vendorSlug": "parkroyal-collection-kuala-lumpur",
+      "key": "auspicious",
+      "name": "Chinese Auspicious",
+      "amount": 3088,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "inclusions": [
+        "A sumptuous 8-course Chinese set menu",
+        "One (1) food tasting of a selected menu for ten (10) persons",
+        "Free flow of wedding mocktail, chilled juice and Chinese tea during dinner",
+        "Special corkage for wine at MYR 90.00 nett per opened bottle",
+        "Special corkage for hard liquor at MYR 110.00 nett per opened bottle",
+        "Special corkage for beer barrel at MYR 500.00 nett per opened barrel",
+        "PARKROYAL COLLECTION wedding favours for all invited guests",
+        "An elegantly designed decorative wedding cake for the cake cutting ceremony",
+        "Two (2) bottles of sparkling juice for the toasting ceremony",
+        "Floral arrangements for reception, bridal table and all guest tables",
+        "A specially designed PARKROYAL COLLECTION wedding guest book",
+        "Usage of basic in-house PA system",
+        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the",
+        "One (1) complimentary parking on wedding day"
+      ],
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "parkroyal-collection-kl-pdf",
+      "sourceUrl": "https://www.panpacific.com/content/dam/pphg-revamp/en/prckul/prc2-0/celebration/wedding-packages/Chinese%20Wedding%20Package%202027.pdf",
+      "snapshotSha": "8ec286aced458aa6d3d727f651e62bb1a13db18c42ace8d58b3a3766b3cb2531",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Prices quoted are exclusive of 8% Sales & Service Tax and any prevailing Government Tax.",
+      "notes": "2027 Chinese wedding PDF. The “+” is the hotel’s mark. No minimum table count is printed on this sheet.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "parkroyal-collection-kuala-lumpur--blissful",
+      "vendorSlug": "parkroyal-collection-kuala-lumpur",
+      "key": "blissful",
+      "name": "Chinese Blissful",
+      "amount": 3388,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "inclusions": [
+        "A sumptuous 8-course Chinese set menu",
+        "One (1) food tasting of a selected menu for ten (10) persons",
+        "Free flow of wedding mocktail, chilled juice and Chinese tea during dinner",
+        "Special corkage for wine at MYR 90.00 nett per opened bottle",
+        "Special corkage for hard liquor at MYR 110.00 nett per opened bottle",
+        "Special corkage for beer barrel at MYR 500.00 nett per opened barrel",
+        "PARKROYAL COLLECTION wedding favours for all invited guests",
+        "An elegantly designed decorative wedding cake for the cake cutting ceremony",
+        "Two (2) bottles of sparkling juice for the toasting ceremony",
+        "Floral arrangements for reception, bridal table and all guest tables",
+        "A specially designed PARKROYAL COLLECTION wedding guest book",
+        "Usage of basic in-house PA system",
+        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the",
+        "Two (2) complimentary one (1) night stay in Lifestyle Premier room with breakfast for",
+        "Two (2) complimentary parking on wedding day"
+      ],
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "parkroyal-collection-kl-pdf",
+      "sourceUrl": "https://www.panpacific.com/content/dam/pphg-revamp/en/prckul/prc2-0/celebration/wedding-packages/Chinese%20Wedding%20Package%202027.pdf",
+      "snapshotSha": "8ec286aced458aa6d3d727f651e62bb1a13db18c42ace8d58b3a3766b3cb2531",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Prices quoted are exclusive of 8% Sales & Service Tax and any prevailing Government Tax.",
+      "notes": "2027 Chinese wedding PDF. The “+” is the hotel’s mark. No minimum table count is printed on this sheet.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "parkroyal-collection-kuala-lumpur--harmonious",
+      "vendorSlug": "parkroyal-collection-kuala-lumpur",
+      "key": "harmonious",
+      "name": "Chinese Harmonious",
+      "amount": 3988,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "inclusions": [
+        "A sumptuous 8-course Chinese set menu",
+        "One (1) food tasting of a selected menu for ten (10) persons",
+        "Two (2) types of canapés and tidbits during pre-dinner reception",
+        "Free flow of wedding mocktail, chilled juice and Chinese tea during dinner",
+        "One (1) bottle of house wine for every 10 persons",
+        "One (1) barrel of local draught beer per occasion",
+        "Special corkage for wine at MYR 90.00 nett per opened bottle",
+        "Special corkage for hard liquor at MYR 110.00 nett per opened bottle",
+        "Special corkage for beer barrel at MYR 500.00 nett per opened barrel",
+        "PARKROYAL COLLECTION wedding favours for all invited guests",
+        "An elegantly designed decorative wedding cake for the cake cutting ceremony",
+        "Two (2) bottles of sparkling juice for the toasting ceremony",
+        "Floral arrangements for reception, bridal table and all guest tables",
+        "A specially designed PARKROYAL COLLECTION wedding guest book",
+        "Usage of built-in LED video wall and in-house PA system",
+        "Two (2) complimentary nights stay for the newlyweds in a Bridal Suite with breakfast at the",
+        "Two (2) complimentary one (1) night stay in Lifestyle Premier room with breakfast for two",
+        "Three (3) complimentary parking on wedding day"
+      ],
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "parkroyal-collection-kl-pdf",
+      "sourceUrl": "https://www.panpacific.com/content/dam/pphg-revamp/en/prckul/prc2-0/celebration/wedding-packages/Chinese%20Wedding%20Package%202027.pdf",
+      "snapshotSha": "8ec286aced458aa6d3d727f651e62bb1a13db18c42ace8d58b3a3766b3cb2531",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Prices quoted are exclusive of 8% Sales & Service Tax and any prevailing Government Tax.",
+      "notes": "2027 Chinese wedding PDF. The “+” is the hotel’s mark. No minimum table count is printed on this sheet.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "pullman-kuala-lumpur-city-centre--chinese-lunch",
+      "vendorSlug": "pullman-kuala-lumpur-city-centre",
+      "key": "chinese-lunch",
+      "name": "Chinese set wedding lunch",
+      "amount": 2788,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "minTables": 15,
+      "inclusions": [
+        "Food tasting of selected banquet menu for 10 persons upon",
+        "Free flow of tidbits and soft drinks during pre-lunch",
+        "A tantalizing choice of wedding set menu selections",
+        "Free flow of soft drinks and Chinese tea throughout wedding lunch",
+        "Waiver of corkage fee for two (2) bottles of hard liquor or wine per table",
+        "An elegant 3 tiers champagne fountain with two (2) bottles of sparkling",
+        "Decorative wedding fairy light backdrop",
+        "Complimentary usage of 3 units of motorized LCD projectors and",
+        "Beautifully designed wedding dummy cake for cake cutting ceremony",
+        "Wedding favours for all your guests",
+        "Complimentary usage of bridal changing room",
+        "Complimentary usage of basic in-house PA system",
+        "Elegant centerpiece for the bridal table",
+        "Special floral arrangement for all guest tables",
+        "Flower arrangements for reception table",
+        "Four (4) walkway pedestals along the red carpet",
+        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "One (1) complimentary valet parking",
+        "Two (2) rooms for one (1) night stay in our Deluxe room",
+        "Special room rates for Deluxe room inclusive of breakfast"
+      ],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "pullman-klcc-lunch-pdf",
+      "sourceUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/08.-2026-Chinese-Set-Wedding-Lunch.pdf",
+      "snapshotSha": "6f95a5eb7264f91e715fa1675af2eff91a2e1b2930bb9405b6c646ad198dccfd",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The wedding package price quoted is inclusive of 8% service tax. Other new government taxes are borne by the guest.",
+      "notes": "Weekend lunch. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
+      "tags": [
+        "chinese-banquet",
+        "lunch"
+      ]
+    },
+    {
+      "id": "pullman-kuala-lumpur-city-centre--eternity",
+      "vendorSlug": "pullman-kuala-lumpur-city-centre",
+      "key": "eternity",
+      "name": "Eternity Chinese set dinner",
+      "amount": 2988,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "before_tax",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "minTables": 15,
+      "inclusions": [
+        "Food tasting of selected banquet menu for 10 persons upon",
+        "Free flow of tidbits and soft drinks during pre-dinner",
+        "A tantalizing choice of wedding set menu selections",
+        "Free flow of soft drinks and Chinese tea throughout wedding dinner",
+        "Waiver of corkage fee for two (2) bottles of hard liquor or wine per table",
+        "Complimentary one (1) bottle of house wine (red/white) per table",
+        "An elegant 3 tiers champagne fountain with two (2) bottles of sparkling",
+        "Decorative wedding fairy light backdrop (only for Pullman Ballroom)",
+        "Complimentary usage of LED screens (only for Grand Ballroom)",
+        "Complimentary usage of 3 units of LCD projectors and screens",
+        "Complimentary Blissful Harmony Spa massage (60 minutes massage,",
+        "Beautifully designed wedding dummy cake for cake cutting ceremony",
+        "Wedding favours for all your guests",
+        "Complimentary usage of bridal changing room",
+        "Complimentary usage of basic in-house PA system",
+        "Elegant centerpiece for the bridal table",
+        "Special floral arrangement for all guest tables",
+        "Flower arrangements for reception table",
+        "Four (4) walkway pedestals along the red carpet",
+        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "One (1) complimentary valet parking",
+        "Two (2) rooms for one (1) night stay in our Deluxe room",
+        "Special room rates for Deluxe room inclusive of breakfast"
+      ],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "pullman-klcc-eternity-pdf",
+      "sourceUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/02.-2026-Eternity_Chinese-Set-Wedding-Dinner.pdf",
+      "snapshotSha": "810f4570da5d43cbfbd56534979c43c07e0c552b034df79473c894a9c93b9d4e",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "All prices quoted are subject to an additional of 8% service tax.",
+      "notes": "The PDF does not call this figure nett or ++. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "pullman-kuala-lumpur-city-centre--everafter",
+      "vendorSlug": "pullman-kuala-lumpur-city-centre",
+      "key": "everafter",
+      "name": "EverAfter Chinese set dinner",
+      "amount": 3388,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "before_tax",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "minTables": 15,
+      "inclusions": [
+        "Food tasting on banquet menu for 10 persons upon",
+        "Free flow of tidbits and soft drinks during pre-dinner",
+        "Dessert table for pre-dinner",
+        "A tantalizing choice of wedding set menu selections",
+        "Free flow of soft drinks and Chinese tea throughout wedding dinner",
+        "Complimentary one (1) bottle of house wine (red/white) per table",
+        "Waiver of corkage fee for two (2) bottles of hard liquor or wine per table",
+        "An elegant 3 tiers champagne fountain with two (2) bottles of sparkling",
+        "Beautifully designed wedding dummy cake for cake cutting ceremony",
+        "Beautifully design photo backdrop at foyer 16ft x 8ft",
+        "Complimentary Blissful Harmony Spa massage (60 minutes massage,",
+        "Wedding favours for all your guests",
+        "Complimentary usage of bridal changing room",
+        "Complimentary usage of basic in-house PA system",
+        "Complimentary usage of built-in LED backdrop in Grand Ballroom",
+        "Complimentary usage of 3 units of LCD projectors and screens",
+        "Elegant centerpiece for the bridal table",
+        "Special floral arrangement for all guest tables",
+        "Flower arrangements for reception table",
+        "Four (4) walkway pedestals along the red carpet",
+        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "Three (3) complimentary valet parking",
+        "Two (2) rooms for one (1) night stay in our Deluxe room",
+        "Special room rates for Deluxe room inclusive of breakfast"
+      ],
+      "validUntil": "2026-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "pullman-klcc-everafter-pdf",
+      "sourceUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/07.-2026-EverAfter_Chinese-Set-Wedding-Dinner.pdf",
+      "snapshotSha": "abea7646506194986c29065836ac961a6ea12c9f0be3e251c76416560fb23859",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "All prices quoted are subject to an additional of 8% service tax.",
+      "notes": "The PDF does not call this figure nett or ++. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "hao-xiang-chi-pudu--menu-1988",
+      "vendorSlug": "hao-xiang-chi-pudu",
+      "key": "menu-1988",
+      "name": "天生一对",
+      "nameZh": "天生一对",
+      "amount": 1988,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "maxTables": 40,
+      "inclusions": [
+        "Grand Ballroom with air-conditioning, stage for ceremonies and performances.",
+        "Complimentary 6 pieces of wedding cards for each table.",
+        "Complimentary wedding door gifts for all guests.",
+        "Unlimited free-flow soft drinks and Chinese tea (for dine-in only).",
+        "Corkage fees for wine and hard liquor are waived. (Service staff are not included.)",
+        "Includes stage LED screen, stage lighting, and PA system."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "hxc-pudu-pdf",
+      "sourceUrl": "https://haoxiangchi.com.my/wp-content/uploads/2026/01/HXC_ICC-Pudu-Sky-Ballroom_Wedding-Package-2026-FOR-PREVIEW_compressed.pdf",
+      "snapshotSha": "0435319f44cb944a4e0ad30a119c62c17acc16bd1c825a85c6e0765a1981bc32",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The above package price includes Sales and Services Tax. (SST)",
+      "notes": "Name as printed. No English package title is on the sheet. Food tasting is complimentary from 35 tables and half price from 30 tables. That is not a minimum booking.",
+      "tags": [
+        "chinese-banquet",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "hao-xiang-chi-pudu--menu-2488",
+      "vendorSlug": "hao-xiang-chi-pudu",
+      "key": "menu-2488",
+      "name": "天作之合",
+      "nameZh": "天作之合",
+      "amount": 2488,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "maxTables": 40,
+      "inclusions": [
+        "Grand Ballroom with air-conditioning, stage for ceremonies and performances.",
+        "Complimentary 6 pieces of wedding cards for each table.",
+        "Complimentary wedding door gifts for all guests.",
+        "Unlimited free-flow soft drinks and Chinese tea (for dine-in only).",
+        "Corkage fees for wine and hard liquor are waived. (Service staff are not included.)",
+        "Includes stage LED screen, stage lighting, and PA system."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "hxc-pudu-pdf",
+      "sourceUrl": "https://haoxiangchi.com.my/wp-content/uploads/2026/01/HXC_ICC-Pudu-Sky-Ballroom_Wedding-Package-2026-FOR-PREVIEW_compressed.pdf",
+      "snapshotSha": "0435319f44cb944a4e0ad30a119c62c17acc16bd1c825a85c6e0765a1981bc32",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The above package price includes Sales and Services Tax. (SST)",
+      "notes": "Name as printed. No English package title is on the sheet. Food tasting is complimentary from 35 tables and half price from 30 tables. That is not a minimum booking.",
+      "tags": [
+        "chinese-banquet",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "hao-xiang-chi-pudu--menu-2788",
+      "vendorSlug": "hao-xiang-chi-pudu",
+      "key": "menu-2788",
+      "name": "天长地久",
+      "nameZh": "天长地久",
+      "amount": 2788,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "maxTables": 40,
+      "inclusions": [
+        "Grand Ballroom with air-conditioning, stage for ceremonies and performances.",
+        "Complimentary 6 pieces of wedding cards for each table.",
+        "Complimentary wedding door gifts for all guests.",
+        "Unlimited free-flow soft drinks and Chinese tea (for dine-in only).",
+        "Corkage fees for wine and hard liquor are waived. (Service staff are not included.)",
+        "Includes stage LED screen, stage lighting, and PA system."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "hxc-pudu-pdf",
+      "sourceUrl": "https://haoxiangchi.com.my/wp-content/uploads/2026/01/HXC_ICC-Pudu-Sky-Ballroom_Wedding-Package-2026-FOR-PREVIEW_compressed.pdf",
+      "snapshotSha": "0435319f44cb944a4e0ad30a119c62c17acc16bd1c825a85c6e0765a1981bc32",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The above package price includes Sales and Services Tax. (SST)",
+      "notes": "Name as printed. No English package title is on the sheet. Food tasting is complimentary from 35 tables and half price from 30 tables. That is not a minimum booking.",
+      "tags": [
+        "chinese-banquet",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "hao-xiang-chi-pudu--menu-3688",
+      "vendorSlug": "hao-xiang-chi-pudu",
+      "key": "menu-3688",
+      "name": "佳偶天成",
+      "nameZh": "佳偶天成",
+      "amount": 3688,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "nett",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "maxTables": 40,
+      "inclusions": [
+        "Grand Ballroom with air-conditioning, stage for ceremonies and performances.",
+        "Complimentary 6 pieces of wedding cards for each table.",
+        "Complimentary wedding door gifts for all guests.",
+        "Unlimited free-flow soft drinks and Chinese tea (for dine-in only).",
+        "Corkage fees for wine and hard liquor are waived. (Service staff are not included.)",
+        "Includes stage LED screen, stage lighting, and PA system."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "hxc-pudu-pdf",
+      "sourceUrl": "https://haoxiangchi.com.my/wp-content/uploads/2026/01/HXC_ICC-Pudu-Sky-Ballroom_Wedding-Package-2026-FOR-PREVIEW_compressed.pdf",
+      "snapshotSha": "0435319f44cb944a4e0ad30a119c62c17acc16bd1c825a85c6e0765a1981bc32",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The above package price includes Sales and Services Tax. (SST)",
+      "notes": "Name as printed. No English package title is on the sheet. Food tasting is complimentary from 35 tables and half price from 30 tables. That is not a minimum booking.",
+      "tags": [
+        "chinese-banquet",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "eq-kuala-lumpur--conservatory-emerald",
+      "vendorSlug": "eq-kuala-lumpur",
+      "key": "conservatory-emerald",
+      "name": "Chinese Romance Emerald, Conservatory",
+      "amount": 488,
+      "currency": "MYR",
+      "unit": "per_person",
+      "basis": "plus",
+      "fromPrice": false,
+      "minPax": 100,
+      "inclusions": [
+        "Exclusive selection of six-course menus by our celebrated chef.",
+        "Unlimited servings of two (2) types of EQ signature coolers and soft drinks with titbits during the pre-dinner cocktail and dinner.",
+        "Two (2) types of canapés served for one hour at the pre-dinner cocktail.",
+        "Corkage waiver of one (1) bottle of wine/liquor per confirmed table. Subsequent bottles will be chargeable.",
+        "One (1) 2D/1N stay in a Studio Suite with club lounge access, complete with exclusive wedding amenities and complimentary breakfast.",
+        "Preferential room rate for invited family and friends on the wedding date.",
+        "Stylish decorative wedding cake.",
+        "Choice of wedding favours for invited guests.",
+        "Complimentary one (1) bottle of champagne for toasting.",
+        "Exclusive fresh floral centrepiece for bridal table.",
+        "Fresh floral centrepieces for all guest tables and reception table.",
+        "Flower pedestal stands for main entrance.",
+        "Selection of table linen and accessories.",
+        "Red carpet for bridal march-in.",
+        "Complimentary usage of built-in PA system.",
+        "Complimentary usage of LCD screens and projectors.",
+        "Designated professional audio & visual technician support on the event day.",
+        "Complimentary porte cochère parking for the wedding couple.",
+        "Food tasting for ten (10) persons can be arranged at a preferential rate. Available from Mondays to Fridays, except on the eve of public holidays and on public holidays."
+      ],
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "eq-conservatory-chinese-pdf",
+      "sourceUrl": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Conservatory-Package-Chinese.pdf",
+      "snapshotSha": "72ac68d67ec6e7e3116ede1637fcf6a4de2142f171ed30e21ace7ad257322497",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate quoted is in Ringgit Malaysia and subject to prevailing government taxes.",
+      "notes": "Conservatory only. Priced per person, not per table. Valid for weddings scheduled for 2026–2027.",
+      "tags": [
+        "chinese-banquet"
+      ]
+    },
+    {
+      "id": "eq-kuala-lumpur--conservatory-diamond",
+      "vendorSlug": "eq-kuala-lumpur",
+      "key": "conservatory-diamond",
+      "name": "Chinese Romance Diamond, Conservatory",
+      "amount": 538,
+      "currency": "MYR",
+      "unit": "per_person",
+      "basis": "plus",
+      "fromPrice": false,
+      "minPax": 100,
+      "inclusions": [
+        "Exclusive selection of six-course menus by our celebrated chef.",
+        "Unlimited servings of two (2) types of EQ signature coolers and soft drinks with titbits during the pre-dinner cocktail and dinner.",
+        "Three (3) types of canapés served for one hour at the pre-dinner cocktail.",
+        "Two (2) bottles of house wine for every 10-person confirmed.",
+        "Corkage waiver of one (1) bottle of wine/liquor per confirmed table.",
+        "Subsequent bottles will be chargeable.",
+        "One (1) 2D/1N stay in a Studio Suite with club lounge access, complete with exclusive wedding amenities and complimentary breakfast.",
+        "Preferential room rate for invited family and friends on the wedding date.",
+        "Stylish decorative wedding cake.",
+        "Choice of wedding favours for invited guests.",
+        "Complimentary one (1) bottle of champagne for toasting.",
+        "Exclusive fresh floral centrepiece for bridal table.",
+        "Fresh floral centrepieces for all guest tables and reception table.",
+        "Flower pedestal stands for main entrance.",
+        "Selection of table linen and accessories.",
+        "Red carpet for bridal march-in.",
+        "Complimentary usage of built-in PA system.",
+        "Complimentary usage of LCD screens and projectors.",
+        "Designated professional audio & visual technician support on the event day.",
+        "Complimentary porte cochère parking for the wedding couple.",
+        "Food tasting for ten (10) persons can be arranged at a preferential rate. Available from Mondays to Fridays, except on the eve of public holidays and on public holidays."
+      ],
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "eq-conservatory-chinese-pdf",
+      "sourceUrl": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Conservatory-Package-Chinese.pdf",
+      "snapshotSha": "72ac68d67ec6e7e3116ede1637fcf6a4de2142f171ed30e21ace7ad257322497",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate quoted is in Ringgit Malaysia and subject to prevailing government taxes.",
+      "notes": "Conservatory only. Priced per person, not per table. Valid for weddings scheduled for 2026–2027.",
+      "tags": [
+        "chinese-banquet"
+      ]
+    },
+    {
+      "id": "eq-kuala-lumpur--diamond-emerald",
+      "vendorSlug": "eq-kuala-lumpur",
+      "key": "diamond-emerald",
+      "name": "Chinese Romance Emerald, Diamond Ballroom",
+      "amount": 4688,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "minTables": 28,
+      "inclusions": [
+        "Exclusive selection of eight-course menus by our celebtated chef.",
+        "Unlimited servings of two (2) types of EQ signature coolers and soft drinks with titbits during the pre-dinner cocktail and dinner.",
+        "Two (2) types of canapés served for one hour at the pre-dinner cocktail.",
+        "Corkage waiver of one (1) bottle of wine/liquor per confirmed table. Subsequent bottles will be chargeable.",
+        "One (1) 2D/1N stay in a Studio Suite with club lounge access, complete with exclusive wedding amenities and complimentary breakfast",
+        "Two (2) 2D/1N stays in a Deluxe Room for parents and in-laws with complimentary breakfast for two (2) persons at Nipah.",
+        "Preferential room rate for invited family and friends on the wedding date.",
+        "Stylish decorative wedding cake.",
+        "Choice of wedding favours for invited guests.",
+        "Complimentary one (1) bottle of champagne for toasting.",
+        "Exclusive fresh floral centrepiece for bridal table.",
+        "Fresh floral centrepieces for all guest tables and reception table.",
+        "Flower pedestal stands for main entrance.",
+        "Selection of table linen and accessories.",
+        "Red carpet for bridal march-in.",
+        "Complimentary usage of built-in PA system.",
+        "Complimentary usage of LED Screen (17 x 7 metres).",
+        "Designated professional audio & visual technician support on the event day.",
+        "Complimentary porte cochère parking for the wedding couple.",
+        "Complimentary food tasting for ten (10) persons upon confirmation of reservation and deposit received. Available from Mondays to",
+        "Fridays, except on the eve of public holidays and on public holidays.",
+        "Complimentary one (1) 2D/1N Club Deluxe Room for an anniversary stay at EQ inclusive of breakfast and club lounge access.",
+        "Complimentary access to EQ signature hotspots for the pre-wedding photo shoot."
+      ],
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "eq-diamond-chinese-pdf",
+      "sourceUrl": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Diamond-Package-Chinese.pdf",
+      "snapshotSha": "70ba285166e2daf882d674c14ddb13fdb6baeaa373d154be8bb9394dbd40d44f",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate quoted is in Ringgit Malaysia and subject to prevailing government taxes.",
+      "notes": "Diamond Ballroom only. Eight-course Chinese menus. Valid for weddings scheduled for 2026–2027.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "eq-kuala-lumpur--diamond-diamond",
+      "vendorSlug": "eq-kuala-lumpur",
+      "key": "diamond-diamond",
+      "name": "Chinese Romance Diamond, Diamond Ballroom",
+      "amount": 5388,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": false,
+      "paxPerTable": 10,
+      "minTables": 28,
+      "inclusions": [
+        "Exclusive selection of eight-course menus by our celebrated chef.",
+        "Unlimited servings of two (2) types of EQ signature coolers and soft drinks with titbits during the pre-dinner cocktail and dinner.",
+        "Three (3) types of canapés served for one hour at the pre-dinner cocktail.",
+        "Two (2) bottles of house wine per confirmed table.",
+        "Corkage waiver of one (1) bottle of wine/liquor per confirmed table.",
+        "Subsequent bottles will be chargeable.",
+        "One (1) 2D/1N stay in a Studio Suite with club lounge access, complete with exclusive wedding amenities and complimentary breakfast.",
+        "Two (2) 2D/1N stays in a Deluxe Room for parents and in-laws with complimentary breakfast for two (2) persons at Nipah.",
+        "Preferential room rate for invited family and friends on the wedding date.",
+        "Stylish decorative wedding cake.",
+        "Choice of wedding favours for invited guests.",
+        "Complimentary one (1) bottle of champagne for toasting.",
+        "Exclusive fresh floral centrepiece for bridal table.",
+        "Fresh floral centrepieces for all guest tables and reception table.",
+        "Flower pedestal stands for main entrance.",
+        "Selection of table linen and accessories.",
+        "Red carpet for bridal march-in.",
+        "Complimentary usage of built-in PA system.",
+        "Complimentary usage of LED Screen (17 x 7 metres).",
+        "Designated professional audio & visual technician support on the event day.",
+        "Complimentary porte cochère parking for the wedding couple.",
+        "Complimentary food tasting for ten (10) persons upon confirmation of reservation and deposit received. Available from Mondays to Fridays, except on the eve of public holidays and on public holidays.",
+        "Complimentary one (1) 2D/1N Club Deluxe Room for an anniversary stay at EQ inclusive of breakfast and club lounge access.",
+        "Complimentary access to EQ signature hotspots for the pre-wedding photo shoot.",
+        "After-party at Sky51 (VIP Deck, maximum capacity of 50 persons) from 10PM – 1AM with complimentary three (3) bottles of house spirit with mixer, four (4) bottles of premium house wine and five (5) types of snacks. terms & conditions",
+        "Offer valid for weddings scheduled for 2026–2027.",
+        "Offer is only applicable for bookings held at the Diamond Ballroom.",
+        "Rate quoted is in Ringgit Malaysia and subject to prevailing government taxes."
+      ],
+      "validFrom": "2026-01-01",
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "eq-diamond-chinese-pdf",
+      "sourceUrl": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Diamond-Package-Chinese.pdf",
+      "snapshotSha": "70ba285166e2daf882d674c14ddb13fdb6baeaa373d154be8bb9394dbd40d44f",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Rate quoted is in Ringgit Malaysia and subject to prevailing government taxes.",
+      "notes": "Diamond Ballroom only. Eight-course Chinese menus. Valid for weddings scheduled for 2026–2027.",
+      "tags": [
+        "chinese-banquet",
+        "dinner"
+      ]
+    },
+    {
+      "id": "ac-hotel-kuala-lumpur--from-table",
+      "vendorSlug": "ac-hotel-kuala-lumpur",
+      "key": "from-table",
+      "name": "Wedding package",
+      "amount": 1388,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus_plus",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "Complimentary 1 night stay in an AC Suite and 1 Premium Room with breakfasts",
+        "Special package price for ROM ceremony at the poolside.",
+        "Complimentary 2 types of canapés for 1 hour during the pre-function drinks",
+        "Complimentary unlimited corkage.",
+        "Complimentary 3 days 2 nights stay in The Majestic Malacca or Tanjong Jara Resort."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": true,
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
+      "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "ac-hotel-puchong--from-table",
+      "vendorSlug": "ac-hotel-puchong",
+      "key": "from-table",
+      "name": "Wedding package",
+      "amount": 1388,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus_plus",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "Complimentary 1 night stay in AC Suite and 1 Premium Room with breakfasts.",
+        "Special package price for ROM ceremony at Hollywood West",
+        "Complimentary 2 types of canapés for 1 hour during the pre-function drinks",
+        "Complimentary unlimited corkage.",
+        "Complimentary 3 days 2 nights stay in The Majestic Malacca or Tanjong Jara Resort."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": true,
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
+      "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "courtyard-kuala-lumpur-south--from-table",
+      "vendorSlug": "courtyard-kuala-lumpur-south",
+      "key": "from-table",
+      "name": "Wedding package",
+      "amount": 2888,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minTables": 30,
+      "minPax": 300,
+      "inclusions": [
+        "Complimentary 1 x additional Deluxe Room for one night with breakfast for two persons at Subtance (all-day dining) restaurant",
+        "Complimentary 1 x Tiger beer barrel (30litres)",
+        "Unlimited corkage waiver for wine and hard liquor throughout the pre-dinner and dinner (Duty paid bottles)",
+        "Complimentary 1 x Deluxe Room upgrade to Suite for one night",
+        "Complimentary function space usage for 4-Hours for Tea Ceremony or Akad Nikah on the same day",
+        "Additional 2 x beautifully decorated flower pedestal stands at the wedding hall entrance",
+        "2 canapés selections by our Chef to be served during the pre-event reception"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": true,
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "taxNote": "Printed as MYR 2,888+. The page does not define the plus.",
+      "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "the-ritz-carlton-kuala-lumpur--li-yen",
+      "vendorSlug": "the-ritz-carlton-kuala-lumpur",
+      "key": "li-yen",
+      "name": "Li Yen Chinese wedding package",
+      "amount": 2688,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus_plus",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "inclusions": [
+        "Free flow of three types of canapés during the pre-dinner reception",
+        "A carving station offering succulent roasted pork, and served with traditional condiments",
+        "Two elegantly appointed deluxe rooms for a 1-night stay, including a sumptuous breakfast.",
+        "Two bottles of house wine per table or one beer barrel per event",
+        "Embrace the ‘Samui Way of Life’ and begin your new journey with a romantic 3-day, 2-night honeymoon stay at The Ritz-Carlton, Koh Samui"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": true,
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "taxNote": "Printed as MYR 2,688++. The page does not define the two pluses.",
+      "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Choose three of the printed benefits.",
+      "tags": [
+        "chinese-banquet"
+      ]
+    },
+    {
+      "id": "the-majestic-hotel-kuala-lumpur--collection",
+      "vendorSlug": "the-majestic-hotel-kuala-lumpur",
+      "key": "collection",
+      "name": "The Majestic Collection",
+      "amount": 2788,
+      "currency": "MYR",
+      "unit": "per_table",
+      "basis": "plus_plus",
+      "fromPrice": true,
+      "paxPerTable": 10,
+      "minTables": 70,
+      "inclusions": [
+        "Additional 2 Deluxe Rooms with breakfast for 2 persons",
+        "Complimentary 2 beer barrels or a complimentary 30 persons crew meal.",
+        "Complimentary 2 types of canapés for 1 hour during the pre-function.",
+        "Complimentary unlimited corkage."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": true,
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "taxNote": "Printed as MYR 2,788.00++.",
+      "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Alternative to 70 tables: minimum spend of MYR 180,000++, as printed. That spend is not converted into a per-table price.",
+      "tags": [
+        "banquet"
+      ]
+    },
+    {
+      "id": "le-meridien-kuala-lumpur--rom",
+      "vendorSlug": "le-meridien-kuala-lumpur",
+      "key": "rom",
+      "name": "ROM package, Pool Bar & Grill @ 8",
+      "amount": 290,
+      "currency": "MYR",
+      "unit": "per_person",
+      "basis": "plus",
+      "fromPrice": false,
+      "minPax": 50,
+      "inclusions": [
+        "Special ROM Package, minimum guarantee of 50 persons."
+      ],
+      "validUntil": "2027-12-31",
+      "observedAt": "2026-12-06",
+      "sourceId": "marriott-my-showcase-html",
+      "sourceUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "snapshotSha": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "Printed as MYR 290.00+ per person.",
+      "notes": "This is the solemnisation package, not the Clarke Ballroom dinner. The dinner is only described as a percentage off an unpublished original price.",
+      "tags": [
+        "rom"
+      ]
+    },
+    {
+      "id": "sorot-studio--single",
+      "vendorSlug": "sorot-studio",
+      "key": "single",
+      "name": "Single location",
+      "amount": 1500,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": true,
+      "inclusions": [
+        "2–3 hour session at 1–2 locations is the service description on the page.",
+        "40–80 retouched images."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "sorot-prewedding-html",
+      "sourceUrl": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+      "snapshotSha": "d671f93d3f0515e081a1a4ab2cdf32845a5d51dc829c8ec39073d59e053b5194",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The studio prints ringgit amounts and does not say nett or ++.",
+      "notes": "Printed as “from RM1,500”.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "sorot-studio--dual",
+      "vendorSlug": "sorot-studio",
+      "key": "dual",
+      "name": "Dual location",
+      "amount": 2500,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": true,
+      "inclusions": [
+        "Printed together with the single-location from-price."
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "sorot-prewedding-html",
+      "sourceUrl": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+      "snapshotSha": "d671f93d3f0515e081a1a4ab2cdf32845a5d51dc829c8ec39073d59e053b5194",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The studio prints ringgit amounts and does not say nett or ++.",
+      "notes": "Printed as “from RM2,500”.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "sorot-studio--destination",
+      "vendorSlug": "sorot-studio",
+      "key": "destination",
+      "name": "Destination session",
+      "amount": null,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [],
+      "observedAt": "2026-12-06",
+      "sourceId": "sorot-prewedding-html",
+      "sourceUrl": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+      "snapshotSha": "d671f93d3f0515e081a1a4ab2cdf32845a5d51dc829c8ec39073d59e053b5194",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "taxNote": "The studio prints ringgit amounts and does not say nett or ++.",
+      "notes": "Melaka, Cameron Highlands and Langkawi are named and quoted separately. No figure is printed.",
+      "tags": [
+        "pre-wedding",
+        "outstation"
+      ]
+    },
+    {
+      "id": "ketvondee-studio--indoor",
+      "vendorSlug": "ketvondee-studio",
+      "key": "indoor",
+      "name": "Indoor pre-wedding",
+      "amount": 1988,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": true,
+      "inclusions": [],
+      "observedAt": "2026-12-06",
+      "sourceId": "ketvondee-packages-html",
+      "sourceUrl": "https://www.ketvondeestudio.com/packages",
+      "snapshotSha": "2b2a0cbecad4c46fe92b16b147d8f81bfe06f3956bebb6340c9a42daeeb41376",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Printed as “Package starts from RM1988”. Inclusions are not listed on the page.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "ketvondee-studio--outdoor",
+      "vendorSlug": "ketvondee-studio",
+      "key": "outdoor",
+      "name": "Outdoor pre-wedding",
+      "amount": 2588,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": true,
+      "inclusions": [],
+      "observedAt": "2026-12-06",
+      "sourceId": "ketvondee-packages-html",
+      "sourceUrl": "https://www.ketvondeestudio.com/packages",
+      "snapshotSha": "2b2a0cbecad4c46fe92b16b147d8f81bfe06f3956bebb6340c9a42daeeb41376",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Printed as “Package starts from RM2588”. Inclusions are not listed on the page.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "unplanned-moments--self-wardrobe",
+      "vendorSlug": "unplanned-moments",
+      "key": "self-wardrobe",
+      "name": "6 hours, two outfits you bring",
+      "amount": 2400,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [
+        "6 hours of photography session",
+        "2 makeup session by professional makeup artist",
+        "All soft-copies return in high resolution"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "unplanned-prewedding-html",
+      "sourceUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "snapshotSha": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "2026 pre-wedding page. Gown packages add That White Dress wardrobe and a printed security deposit of RM1000 per gown, paid to the dresser.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "unplanned-moments--one-gown",
+      "vendorSlug": "unplanned-moments",
+      "key": "one-gown",
+      "name": "6 hours, one gown and one suit",
+      "amount": 3500,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [
+        "6 hours of photography session",
+        "2 makeup session by professional makeup artist",
+        "All soft-copies return in high resolution"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "unplanned-prewedding-html",
+      "sourceUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "snapshotSha": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "2026 pre-wedding page. Gown packages add That White Dress wardrobe and a printed security deposit of RM1000 per gown, paid to the dresser.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "unplanned-moments--two-gowns",
+      "vendorSlug": "unplanned-moments",
+      "key": "two-gowns",
+      "name": "6 hours, two gowns and two suits",
+      "amount": 4200,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [
+        "6 hours of photography session",
+        "2 makeup session by professional makeup artist",
+        "All soft-copies return in high resolution"
+      ],
+      "observedAt": "2026-12-06",
+      "sourceId": "unplanned-prewedding-html",
+      "sourceUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "snapshotSha": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "2026 pre-wedding page. Gown packages add That White Dress wardrobe and a printed security deposit of RM1000 per gown, paid to the dresser.",
+      "tags": [
+        "pre-wedding"
+      ]
+    },
+    {
+      "id": "unplanned-moments--outstation-day",
+      "vendorSlug": "unplanned-moments",
+      "key": "outstation-day",
+      "name": "Outstation day trip, within 100km",
+      "amount": 500,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [],
+      "observedAt": "2026-12-06",
+      "sourceId": "unplanned-prewedding-html",
+      "sourceUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "snapshotSha": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "A travel fee, not a shoot package. Within Malaysia, as printed.",
+      "tags": [
+        "outstation"
+      ]
+    },
+    {
+      "id": "unplanned-moments--outstation-3d2n",
+      "vendorSlug": "unplanned-moments",
+      "key": "outstation-3d2n",
+      "name": "Outstation 3 days, within Malaysia",
+      "amount": 1000,
+      "currency": "MYR",
+      "unit": "package",
+      "basis": "as_printed",
+      "fromPrice": false,
+      "inclusions": [],
+      "observedAt": "2026-12-06",
+      "sourceId": "unplanned-prewedding-html",
+      "sourceUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "snapshotSha": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "reviewStatus": "approved",
+      "reviewerNote": "Matches the literal amount in the saved source file.",
+      "stale": false,
+      "notes": "Printed as RM 1000 plus 2 nights’ accommodation (2 rooms). Not an overseas country price.",
+      "tags": [
+        "outstation"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ickl-brochure-pdf",
+      "url": "https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf",
+      "fetchedAt": "2026-12-06T14:45:27Z",
+      "sha256": "a3a4f49faaeac4b70c59f59fa42b9751741f002483c6c9d9778e5067495eed57",
+      "bytes": 801265,
+      "status": 200,
+      "robotsNotes": "same CDN as hotel site; href present on the Chinese wedding package page; crawl-delay 2 observed by waiting"
+    },
+    {
+      "id": "ickl-tao-pdf",
+      "url": "https://ejmse4m6ybw.exactdn.com/assets/packages/intimate-wedding-package-tao/tao-wedding-package-2026.pdf",
+      "fetchedAt": "2026-12-06T14:42:02Z",
+      "sha256": "53d66e7599781928f4293e678cf2c7aff3a3120cfba775b6f11e91cd8c041587",
+      "bytes": 519597,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "ickl-chinese-html",
+      "url": "https://kualalumpur.intercontinental.com/packages/chinese-wedding-package",
+      "fetchedAt": "2026-12-06T14:41:51Z",
+      "sha256": "6dddb7d81456c3395ecc2da5c93322c30dfa37855472f254aebed4496f0205fa",
+      "bytes": 132216,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "crowne-plaza-klcc-pdf",
+      "url": "https://digital.ihg.com/is/content/ihg/crowne-plaza-kuala-lumpur-11203370558-original?fmt=pdf",
+      "fetchedAt": "2026-12-06T14:42:05Z",
+      "sha256": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
+      "bytes": 296914,
+      "status": 200,
+      "robotsNotes": "robots.txt 404; treated as allow"
+    },
+    {
+      "id": "parkroyal-collection-kl-pdf",
+      "url": "https://www.panpacific.com/content/dam/pphg-revamp/en/prckul/prc2-0/celebration/wedding-packages/Chinese%20Wedding%20Package%202027.pdf",
+      "fetchedAt": "2026-12-06T14:42:11Z",
+      "sha256": "8ec286aced458aa6d3d727f651e62bb1a13db18c42ace8d58b3a3766b3cb2531",
+      "bytes": 10216639,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "pullman-klcc-lunch-pdf",
+      "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/08.-2026-Chinese-Set-Wedding-Lunch.pdf",
+      "fetchedAt": "2026-12-06T14:42:16Z",
+      "sha256": "6f95a5eb7264f91e715fa1675af2eff91a2e1b2930bb9405b6c646ad198dccfd",
+      "bytes": 568542,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "pullman-klcc-eternity-pdf",
+      "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/02.-2026-Eternity_Chinese-Set-Wedding-Dinner.pdf",
+      "fetchedAt": "2026-12-06T14:42:20Z",
+      "sha256": "810f4570da5d43cbfbd56534979c43c07e0c552b034df79473c894a9c93b9d4e",
+      "bytes": 582321,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "pullman-klcc-everafter-pdf",
+      "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/07.-2026-EverAfter_Chinese-Set-Wedding-Dinner.pdf",
+      "fetchedAt": "2026-12-06T14:42:23Z",
+      "sha256": "abea7646506194986c29065836ac961a6ea12c9f0be3e251c76416560fb23859",
+      "bytes": 538979,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "hxc-pudu-pdf",
+      "url": "https://haoxiangchi.com.my/wp-content/uploads/2026/01/HXC_ICC-Pudu-Sky-Ballroom_Wedding-Package-2026-FOR-PREVIEW_compressed.pdf",
+      "fetchedAt": "2026-12-06T14:42:30Z",
+      "sha256": "0435319f44cb944a4e0ad30a119c62c17acc16bd1c825a85c6e0765a1981bc32",
+      "bytes": 523563,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "eq-conservatory-chinese-pdf",
+      "url": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Conservatory-Package-Chinese.pdf",
+      "fetchedAt": "2026-12-06T14:42:35Z",
+      "sha256": "72ac68d67ec6e7e3116ede1637fcf6a4de2142f171ed30e21ace7ad257322497",
+      "bytes": 411001,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "eq-diamond-chinese-pdf",
+      "url": "https://www.eqkualalumpur.equatorial.com/wp-content/uploads/sites/2/2026/08/EQ-Wedding-Diamond-Package-Chinese.pdf",
+      "fetchedAt": "2026-12-06T14:42:37Z",
+      "sha256": "70ba285166e2daf882d674c14ddb13fdb6baeaa373d154be8bb9394dbd40d44f",
+      "bytes": 421255,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "marriott-my-showcase-html",
+      "url": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+      "fetchedAt": "2026-12-06T14:43:02Z",
+      "sha256": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+      "bytes": 771076,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "sofitel-damansara-html",
+      "url": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
+      "fetchedAt": "2026-12-06T14:42:45Z",
+      "sha256": "20783748a396505020ccdfde2eaf085e8f621b3909111bbbb29b1eed37ace5cf",
+      "bytes": 97111,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "one-world-html",
+      "url": "https://www.oneworldhotel.com.my/weddings",
+      "fetchedAt": "2026-12-06T14:42:49Z",
+      "sha256": "90e25498f37230e9cf8c695c240f7eca9003d110221dd6bbfa7439859b350e8a",
+      "bytes": 100241,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "sunway-resort-html",
+      "url": "https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings",
+      "fetchedAt": "2026-12-06T14:42:53Z",
+      "sha256": "c0d20c46cc0070523aa342fd6ce1c1e6aa7c1d573cb331836747206bca73b8f6",
+      "bytes": 106682,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "mandarin-oriental-kl-html",
+      "url": "https://www.mandarinoriental.com/en/kuala-lumpur/petronas-towers/celebrate",
+      "fetchedAt": "2026-12-06T14:42:57Z",
+      "sha256": "1c53fd92d59b0e724e60445899963ddc9c2948c449d7e922fb73a0e3c9fc1882",
+      "bytes": 1451101,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "sorot-prewedding-html",
+      "url": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
+      "fetchedAt": "2026-12-06T14:43:05Z",
+      "sha256": "d671f93d3f0515e081a1a4ab2cdf32845a5d51dc829c8ec39073d59e053b5194",
+      "bytes": 18189,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "ketvondee-packages-html",
+      "url": "https://www.ketvondeestudio.com/packages",
+      "fetchedAt": "2026-12-06T14:43:08Z",
+      "sha256": "2b2a0cbecad4c46fe92b16b147d8f81bfe06f3956bebb6340c9a42daeeb41376",
+      "bytes": 744931,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "unplanned-prewedding-html",
+      "url": "https://www.unplannedproduction.com/pre-wedding-2026",
+      "fetchedAt": "2026-12-06T14:43:12Z",
+      "sha256": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+      "bytes": 722552,
+      "status": 200,
+      "robotsNotes": "allowed by allow:/"
+    },
+    {
+      "id": "st-regis-kl-events-html",
+      "url": "https://www.marriott.com/en-us/hotels/kulxr-the-st-regis-kuala-lumpur/events/",
+      "fetchedAt": "2026-12-06T14:43:21Z",
+      "sha256": "eddbfbe558981aaa39e92b91c417944a18e37d117730b87b7cd5d16ab9ce3ce8",
+      "bytes": 581361,
+      "status": 200,
+      "robotsNotes": "no matching disallow"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "shangri-la-kuala-lumpur",
+      "url": "https://www.shangri-la.com/",
+      "reason": "robots.txt returned HTTP 403 to WedBasketBot. Not fetched. A 2026 brochure is publicly linked elsewhere, but the price was not copied in from search snippets."
+    },
+    {
+      "id": "grand-hyatt-kuala-lumpur",
+      "url": "https://www.hyatt.com/",
+      "reason": "robots.txt returned HTTP 403. The Grand Hyatt wedding PDF was not fetched."
+    },
+    {
+      "id": "pavilion-hotel-kuala-lumpur",
+      "url": "https://www.banyantree.com/",
+      "reason": "robots.txt returned HTTP 403. The Pavilion Hotel wedding PDF was not fetched."
+    },
+    {
+      "id": "lai-ching-yuen-grand-millennium",
+      "url": "https://www.millenniumhotels.com/",
+      "reason": "robots.txt returned HTTP 403. The Lai Ching Yuen 2025 PDF was not fetched."
+    },
+    {
+      "id": "four-seasons-kuala-lumpur",
+      "url": "https://www.fourseasons.com/kualalumpur/weddings/venues/",
+      "reason": "robots.txt returned HTTP 403. Not listed, even as price on request."
+    },
+    {
+      "id": "weddings-at-hilton",
+      "url": "https://weddingsathilton.com/doubletree-by-hilton-kuala-lumpur/",
+      "reason": "TLS certificate hostname does not match weddingsathilton.com. Verification was not disabled. DoubleTree by Hilton Kuala Lumpur and the Hilton Kuala Lumpur wedding portal were not ingested. A commonly quoted per-table figure was not copied in."
+    },
+    {
+      "id": "hilton-com-hotel-pages",
+      "url": "https://www.hilton.com/en/hotels/kulhihi-hilton-kuala-lumpur/events/",
+      "reason": "robots.txt allows the events path, but the origin returned HTTP 403 to WedBasketBot. Not listed."
+    },
+    {
+      "id": "me-studio",
+      "url": "https://mestudio.me/",
+      "reason": "DNS lookup failed for mestudio.me. Not ingested."
+    },
+    {
+      "id": "jw-marriott-kuala-lumpur-events",
+      "url": "https://www.marriott.com/en-us/hotels/kuljw-jw-marriott-hotel-kuala-lumpur/events/",
+      "reason": "Official events URL returned HTTP 404. Not listed."
+    },
+    {
+      "id": "ickl-guessed-brochure-path",
+      "url": "https://kualalumpur.intercontinental.com/resources/wedding-assets/ickl-chinese-wedding-brochure-2026.pdf",
+      "reason": "This guessed path returned HTTP 404. The brochure actually linked from the Chinese wedding page, on the hotel’s asset CDN, was fetched instead."
+    },
+    {
+      "id": "eq-chinese-romance-html",
+      "url": "https://www.eqkualalumpur.equatorial.com/en/weddings/chinese-romance/",
+      "reason": "HTML returned HTTP 403. Prices were taken from the hotel’s own PDFs, which returned 200."
+    },
+    {
+      "id": "aggregators",
+      "reason": "Bridepay, The Wedding Notebook and KL Wedding were not used as price sources. They are not the vendor’s own site."
+    },
+    {
+      "id": "social",
+      "reason": "Facebook, Instagram and any page behind a login were not fetched."
+    },
+    {
+      "id": "st-regis-meeting-rates",
+      "url": "https://www.marriott.com/en-us/hotels/kulxr-the-st-regis-kuala-lumpur/events/",
+      "reason": "The events page was fetched. It prints meeting meal rates (breakfast, lunch, dinner per person). Those are not wedding packages and were not turned into banquet prices."
+    },
+    {
+      "id": "sofitel-gym",
+      "url": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
+      "reason": "The wedding page includes RM299+ for a one-month Sofitel Fitness membership. That line was not treated as a wedding price."
+    },
+    {
+      "id": "singapore",
+      "reason": "No Singapore hotel sheet was fetched in this seed. The Singapore page stays empty rather than repeating a remembered price."
+    }
+  ],
+  "issues": []
+}

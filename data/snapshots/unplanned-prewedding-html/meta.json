@@ -1,0 +1,15 @@
+{
+  "sourceId": "unplanned-prewedding-html",
+  "url": "https://www.unplannedproduction.com/pre-wedding-2026",
+  "finalUrl": "https://www.unplannedproduction.com/pre-wedding-2026",
+  "fetchedAt": "2026-12-06T14:43:12Z",
+  "status": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "sha256": "a0a237a1e7033cec4d74c41a0e10147ee4e8ffaf2e3548aa556515c4f3b00b0c",
+  "bytes": 722552,
+  "robotsUrl": "https://www.unplannedproduction.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "allowed by allow:/",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 2
+}

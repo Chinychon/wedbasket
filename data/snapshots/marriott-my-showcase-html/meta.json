@@ -1,0 +1,15 @@
+{
+  "sourceId": "marriott-my-showcase-html",
+  "url": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+  "finalUrl": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
+  "fetchedAt": "2026-12-06T14:43:02Z",
+  "status": 200,
+  "contentType": "text/html; charset=utf-8",
+  "sha256": "3fa957c09dab628ddf57d1d88fc850ee37ccf613e0826e2d39ab569bbc335884",
+  "bytes": 771076,
+  "robotsUrl": "https://www.marriott.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 11
+}

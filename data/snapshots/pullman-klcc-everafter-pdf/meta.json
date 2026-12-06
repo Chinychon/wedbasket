@@ -1,0 +1,14 @@
+{
+  "sourceId": "pullman-klcc-everafter-pdf",
+  "url": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/07.-2026-EverAfter_Chinese-Set-Wedding-Dinner.pdf",
+  "finalUrl": "https://www.pullmanklcc.com.my/wp-content/uploads/2026/03/07.-2026-EverAfter_Chinese-Set-Wedding-Dinner.pdf",
+  "fetchedAt": "2026-12-06T14:42:23Z",
+  "status": 200,
+  "contentType": "application/pdf",
+  "sha256": "abea7646506194986c29065836ac961a6ea12c9f0be3e251c76416560fb23859",
+  "bytes": 538979,
+  "robotsUrl": "https://www.pullmanklcc.com.my/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)"
+}

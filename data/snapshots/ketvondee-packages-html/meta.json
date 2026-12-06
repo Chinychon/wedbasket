@@ -1,0 +1,15 @@
+{
+  "sourceId": "ketvondee-packages-html",
+  "url": "https://www.ketvondeestudio.com/packages",
+  "finalUrl": "https://www.ketvondeestudio.com/packages",
+  "fetchedAt": "2026-12-06T14:43:08Z",
+  "status": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "sha256": "2b2a0cbecad4c46fe92b16b147d8f81bfe06f3956bebb6340c9a42daeeb41376",
+  "bytes": 744931,
+  "robotsUrl": "https://www.ketvondeestudio.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "allowed by allow:/",
+  "userAgent": "WedBasketBot/1.0 (+https://wedbasket.local/bot; public price research; rate-limited)",
+  "extractedLinks": 2
+}
