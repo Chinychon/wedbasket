@@ -19,7 +19,7 @@ export default async function CreditsPage({ params }: LayoutProps<"/[locale]">) 
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "照片致谢" : "Photo credits"}</h1>
       <p>
         {locale === "zh"
@@ -50,8 +50,8 @@ export default async function CreditsPage({ params }: LayoutProps<"/[locale]">) 
         {photoCredits().map((photo) => (
           <li key={photo.id}>
             {photo.caption} {photo.author}.{" "}
-            <a href={photo.pageUrl} rel="noreferrer">
-              {photo.pageUrl}
+            <a href={photo.pageUrl} title={photo.pageUrl} rel="noreferrer">
+              {photo.pageUrl.replace(/^https?:\/\//, "").split("/")[0]}
             </a>
             .{" "}
             <a href={photo.licenceUrl} rel="noreferrer">

@@ -25,7 +25,7 @@ export default async function FaqPage({ params }: LayoutProps<"/[locale]">) {
   const locale = raw as Locale;
   const paragraphs = essay("faq", locale);
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <JsonLd
         data={{
           "@context": "https://schema.org",

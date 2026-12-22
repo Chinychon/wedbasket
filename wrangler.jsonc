@@ -21,7 +21,7 @@
   "r2_buckets": [
     {
       "binding": "MEDIA",
-      "bucket_name": "wedbasket-media"
+      "bucket_name": "wedbasket-images"
     }
   ]
 }

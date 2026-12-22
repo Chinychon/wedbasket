@@ -80,7 +80,7 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
           </div>
           <div className="mosaic">
             <Link className="tile lead" href={`/${locale}/banquets/`}>
-              <Image src="/editorial/tables.jpg" alt="" fill sizes="(min-width: 760px) 60vw, 100vw" />
+              <Image src="/editorial/tables.jpg" alt="" fill sizes="(min-width: 760px) 60vw, 100vw" priority />
               <span>
                 <strong>{t.banquetTitle}</strong>
                 <small>{t.banquetLede}</small>
@@ -97,7 +97,7 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
               <Image src="/editorial/church.jpg" alt="" fill sizes="40vw" />
               <span>
                 <strong>{locale === "zh" ? "教堂婚礼" : "Church weddings"}</strong>
-                <small>{locale === "zh" ? "费用尚未找到出处" : "Fees not yet sourced"}</small>
+                <small>{locale === "zh" ? "教堂费用尚未找到出处" : "Church fees not yet sourced"}</small>
               </span>
             </Link>
           </div>

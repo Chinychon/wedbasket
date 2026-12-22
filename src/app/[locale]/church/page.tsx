@@ -29,7 +29,7 @@ export default async function ChurchPage({ params }: { params: Promise<{ locale:
   const rom = packagesFor("le-meridien-kuala-lumpur");
   const vendor = vendorBySlug("le-meridien-kuala-lumpur");
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "教堂婚礼" : "Church weddings"}</h1>
       <p className="price">
         <strong>{locale === "zh" ? "教堂费用：价格尚未找到出处" : "Church fee: Price not yet sourced"}</strong>
@@ -45,8 +45,8 @@ export default async function ChurchPage({ params }: { params: Promise<{ locale:
           <p className="note">{fee.appliesTo}</p>
           <p className="cite">
             {locale === "zh" ? "出处" : "Source"}: {fee.sourceName}.{" "}
-            <a className="source-link" href={fee.sourceUrl} rel="noreferrer">
-              {fee.sourceUrl}
+            <a className="source-link" href={fee.sourceUrl} title={fee.sourceUrl} rel="noreferrer">
+              {fee.sourceUrl.replace(/^https?:\/\//, "").split("/")[0]}
             </a>
             . {locale === "zh" ? "读取于" : "Retrieved"} {fee.retrievedAt}.
           </p>

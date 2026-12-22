@@ -28,7 +28,7 @@ export default async function TeaPage({ params }: { params: Promise<{ locale: st
   const locale = raw as Locale;
   const packages = compiledPackages("compiled").filter((pkg) => /tea/i.test(pkg.tags.join(" ")) || /tea ceremony/i.test(pkg.name));
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "敬茶" : "Tea ceremony"}</h1>
       <Essay paragraphs={essay("tea", locale)} />
       <CompiledList packages={packages} locale={locale} />

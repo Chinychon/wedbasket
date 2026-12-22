@@ -25,7 +25,7 @@ export default async function CarsPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "婚车" : "Wedding cars"}</h1>
       <Essay paragraphs={essay("cars", locale)} />
       <CompiledList packages={compiledPackages("car")} locale={locale} />

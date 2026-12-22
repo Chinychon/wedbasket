@@ -43,7 +43,7 @@ export default async function PackagePage({ params }: { params: Promise<{ locale
   if (!vendor) notFound();
   const name = locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name;
   return (
-    <article className="wrap ruled page-hero">
+    <article className="page-hero">
       <p className="meta">
         <Link href={`/${locale}/vendors/${vendor.slug}/`}>{vendor.name}</Link>
       </p>

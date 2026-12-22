@@ -36,7 +36,7 @@ export default async function BandPage({ params }: { params: Promise<{ locale: s
   const rows = bandRows(band);
   if (!item || rows.length < 3) notFound();
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? item.zh : item.en}</h1>
       <Essay paragraphs={essay("budget", locale)} />
       <p>

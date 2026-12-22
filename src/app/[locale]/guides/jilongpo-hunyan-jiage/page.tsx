@@ -8,6 +8,10 @@ import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
+export function generateStaticParams() {
+  return [{ locale: "zh" }];
+}
+
 export async function generateMetadata() {
   return pageMeta({
     locale: "zh",
@@ -19,10 +23,10 @@ export async function generateMetadata() {
 
 export default async function KeywordZh({ params }: LayoutProps<"/[locale]">) {
   const { locale: raw } = await params;
-  if (!isLocale(raw)) notFound();
+  if (!isLocale(raw) || raw !== "zh") notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>吉隆坡婚宴价格一桌</h1>
       <Essay paragraphs={essay("banquets", locale)} />
       <p>

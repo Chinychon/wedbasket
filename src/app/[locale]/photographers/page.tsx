@@ -27,7 +27,7 @@ export default async function Photographers({ params }: { params: Promise<{ loca
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "摄影师" : "Photographers"}</h1>
       <Essay paragraphs={essay("bridal", locale)} />
       <p>

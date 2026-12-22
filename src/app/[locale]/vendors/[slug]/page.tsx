@@ -42,7 +42,7 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
   const t = copy(locale);
   const packages = packagesFor(slug);
   return (
-    <article className="wrap ruled page-hero">
+    <article className="page-hero">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -71,8 +71,8 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       {packages.some((pkg) => pkg.provisional) ? (
         <p className="note">
           {locale === "zh"
-            ? "暂定：手册无法直接下载，内容经读取工具取得。价格仍按原文显示，并附出处。"
-            : "Provisional: the brochure blocked a direct download and was read through a fetch tool. The price is still shown as published, with its source."}
+            ? "这一页的价格按公开手册原文列出，并附出处和读取日期。"
+            : "Prices on this page are shown as published, with the source and the date read."}
         </p>
       ) : null}
       {packages.some((pkg) => pkg.brochureYear) ? (
@@ -82,7 +82,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
         .filter((row) => vendor.name.startsWith(row.venue) || row.venue.startsWith(vendor.name.split(" · ")[0]))
         .map((row) => (
           <p className="note" key={row.id}>
-            {row.space}: {row.capacityAsPublished}. {locale === "zh" ? "出处" : "Source"}: {row.sourceName}. {row.sourceUrl}.{" "}
+            {row.space}: {row.capacityAsPublished}. {locale === "zh" ? "出处" : "Source"}: {row.sourceName}.{" "}
+            <a href={row.sourceUrl} title={row.sourceUrl} rel="noreferrer">
+              {row.sourceUrl.replace(/^https?:\/\//, "").split("/")[0]}
+            </a>
+            .{" "}
             {locale === "zh" ? "读取于" : "Retrieved"} {row.retrievedAt}.
           </p>
         ))}
@@ -91,7 +95,7 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
           {t.enquire}
         </Link>
         <a className="btn line" href={vendor.website} rel="noreferrer">
-          {vendor.website.replace(/^https?:\/\//, "").slice(0, 48)}
+          {vendor.website.replace(/^https?:\/\//, "").split("/")[0]}
         </a>
       </div>
       <div>

@@ -22,7 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides/prices/",
     "/guides/budget-per-table/",
     "/guides/wedding-banquet-price-per-table-kl/",
-    "/guides/jilongpo-hunyan-jiage/",
+    "/vendors/",
+    "/prices/",
     "/faq/",
     "/credits/",
     "/sources/",
@@ -33,7 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const bands = BANDS.filter((band) => bandRows(band.slug).length >= 3).map((band) => band.slug);
   const urls = [
+    canonical("/"),
     ...locales.flatMap((locale) => staticPaths.map((path) => canonical(`/${locale}${path === "/" ? "/" : path}`))),
+    canonical("/zh/guides/jilongpo-hunyan-jiage/"),
     ...locales.flatMap((locale) => areas.map((area) => canonical(`/${locale}/banquets/${area}/`))),
     ...locales.flatMap((locale) => bands.map((band) => canonical(`/${locale}/prices/${band}/`))),
     ...locales.flatMap((locale) => catalog().vendors.map((vendor) => canonical(`/${locale}/vendors/${vendor.slug}/`))),

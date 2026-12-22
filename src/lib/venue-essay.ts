@@ -1,6 +1,7 @@
 import { areaName } from "./areas";
 import { catalog, packagesFor, sourceFor, venueKind } from "./catalog";
 import { basisLabel, money, unitLabel, unsourcedLabel } from "./money";
+import { readerNote } from "./reader-note";
 import type { Locale, PackagePrice, Vendor } from "./types";
 
 function priced(packages: PackagePrice[]) {
@@ -68,7 +69,7 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
     if (pkg.minPax) bits.push(zh ? `最低 ${pkg.minPax} 人` : `minimum ${pkg.minPax} persons`);
     if (pkg.validUntil) bits.push(zh ? `有效期至 ${pkg.validUntil}` : `valid until ${pkg.validUntil}`);
     if (pkg.taxNote) bits.push(pkg.taxNote);
-    if (pkg.notes) bits.push(pkg.notes);
+    if (readerNote(pkg.notes)) bits.push(readerNote(pkg.notes));
     const inclusions = pkg.inclusions.slice(0, 6);
     if (zh) {
       paragraphs.push(
@@ -122,8 +123,8 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
     );
     paragraphs.push(
       zh
-        ? `比较 ${vendor.name} 时，先读计价单位和税项原文，再读金额。这一页不把二手区间和场地自己的配套价混成一个数字，也不把每位价格乘成每席价格。城市写作 ${vendor.city}。出处网址和读取日期写在每一条价格下面。若手册年份、暂定标记或二手来源适用于这一页，页面上方会单独写明。没有印出的包含项目，不会按常见做法补上。`
-        : `When reading ${vendor.name}, check the unit and the tax wording before the amount. This page does not mix a secondary range with a venue’s own package price, and it does not multiply a per-person price into a table price. The city on file is ${vendor.city}. The source URL and the retrieval date sit under each price. A brochure year, a provisional mark, or a secondary-source label is written on the page when it applies. An inclusion the sheet does not print is not added from common practice.`,
+        ? `比较 ${vendor.name} 时，先读计价单位和税项原文，再读金额。这一页不把二手区间和场地自己的配套价混成一个数字，也不把每位价格乘成每席价格。城市写作 ${vendor.city}。出处和读取日期写在每一条价格下面。没有印出的包含项目，不会按常见做法补上。`
+        : `When reading ${vendor.name}, check the unit and the tax wording before the amount. This page does not mix a secondary range with a venue’s own package price, and it does not multiply a per-person price into a table price. The city on file is ${vendor.city}. The source and the date read sit under each price. An inclusion the sheet does not print is not added from common practice.`,
     );
   }
   return paragraphs;
@@ -163,7 +164,7 @@ export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale):
           : pkg.amount == null
             ? "这一条没有印出价格，因此写价格尚未找到出处。"
             : `印出的金额是 ${pkg.fromPrice ? "起 " : ""}${money(pkg.amount)}，${basisLabel(pkg.basis, locale)}，${unitLabel(pkg.unit, locale)}。`
-      }${pkg.taxNote ? `税项原文：${pkg.taxNote}。` : ""}${pkg.notes ? pkg.notes : ""}`,
+      }${pkg.taxNote ? `税项原文：${pkg.taxNote}。` : ""}${readerNote(pkg.notes)}`,
     );
     paragraphs.push(
       `出处是 ${source.name}，网址 ${source.url}，读取于 ${source.retrievedAt}。这一页把该配套从场地页里单独列出，方便按名称查找，内容仍以同一份文件为准。`,
@@ -176,7 +177,7 @@ export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale):
           : pkg.amount == null
             ? "This line does not print a price, so the page says Price not yet sourced."
             : `The printed amount is ${pkg.fromPrice ? "from " : ""}${money(pkg.amount)}, ${basisLabel(pkg.basis, locale)}, ${unitLabel(pkg.unit, locale)}.`
-      }${pkg.taxNote ? ` Tax wording: ${pkg.taxNote}.` : ""} ${pkg.notes ?? ""}`,
+      }${pkg.taxNote ? ` Tax wording: ${pkg.taxNote}.` : ""} ${readerNote(pkg.notes)}`,
     );
     paragraphs.push(
       `The source is ${source.name}, at ${source.url}, retrieved ${source.retrievedAt}. This page lists the package on its own so it can be found by name. The figures still come from the same file as the venue page.`,

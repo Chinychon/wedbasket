@@ -23,7 +23,7 @@ export default async function KeywordEn({ params }: LayoutProps<"/[locale]">) {
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "吉隆坡婚宴每席价格" : "Wedding banquet price per table in KL"}</h1>
       <Essay paragraphs={essay("banquets", locale)} />
       <p>

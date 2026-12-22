@@ -3,6 +3,7 @@ import type { Locale, PackagePrice } from "@/lib/types";
 import { copy } from "@/lib/i18n";
 import { basisLabel, money, unitLabel, unsourcedLabel } from "@/lib/money";
 import { sourceFor } from "@/lib/catalog";
+import { SourceLink } from "./source-link";
 import { Wordmark } from "./brand";
 
 export { Mark, Wordmark } from "./brand";
@@ -41,12 +42,18 @@ export function Citation({ pkg, locale }: { pkg: PackagePrice; locale: Locale })
   return (
     <p className="cite">
       {t.source}: {source.name}.{" "}
-      <a className="source-link" href={source.url} rel="noreferrer">
-        {source.url}
-      </a>
+      <SourceLink url={source.url} />
       . {t.retrieved} {source.retrievedAt}.
     </p>
   );
+}
+
+function unitAlreadyShown(pkg: PackagePrice): boolean {
+  const published = (pkg.priceAsPublished || "").toLowerCase();
+  const unit = (pkg.unitAsPublished || "").toLowerCase();
+  if (!published) return false;
+  if (unit && published.includes(unit.replace(/\s+/g, " "))) return true;
+  return /per table|per person|per pax|每席|每位/.test(published);
 }
 
 export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale }) {
@@ -54,10 +61,10 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
   if (pkg.priceAsPublished) {
     return (
       <div className="price-block">
-        <p className="price">
+        <p className={pkg.priceAsPublished.length > 28 ? "price price-long" : "price"}>
           <strong>{pkg.priceAsPublished}</strong>
           <em>
-            {pkg.unitAsPublished || unitLabel(pkg.unit, locale)}
+            {unitAlreadyShown(pkg) ? "" : pkg.unitAsPublished || unitLabel(pkg.unit, locale)}
             {pkg.provisional ? (locale === "zh" ? " · 暂定" : " · provisional") : ""}
             {pkg.secondary ? (locale === "zh" ? " · 二手指南" : " · secondary guide") : ""}
             {pkg.brochureYear ? ` · ${locale === "zh" ? "手册年份" : "brochure"} ${pkg.brochureYear}` : ""}

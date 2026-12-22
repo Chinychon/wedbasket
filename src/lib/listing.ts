@@ -41,6 +41,9 @@ export function listingRows(filter: (vendor: Vendor) => boolean) {
     .vendors.filter(filter)
     .map((vendor) => {
       const lead = leadFor(vendor);
-      return { vendor, lead, card: cardFor(lead) };
+      const slim = lead
+        ? { ...lead, notes: undefined, inclusions: [], taxNote: undefined, reviewerNote: undefined }
+        : null;
+      return { vendor, lead: slim, card: cardFor(lead) };
     });
 }

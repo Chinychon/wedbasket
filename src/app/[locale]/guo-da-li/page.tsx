@@ -26,7 +26,7 @@ export default async function GuoDaLiPage({ params }: { params: Promise<{ locale
   const locale = raw as Locale;
   const packages = compiledPackages("compiled").filter((pkg) => /guo da li|hui li/i.test(`${pkg.tags.join(" ")} ${pkg.name}`));
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "过大礼" : "Guo da li"}</h1>
       <Essay paragraphs={essay("guodali", locale)} />
       <CompiledList packages={packages} locale={locale} />

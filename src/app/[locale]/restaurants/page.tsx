@@ -27,7 +27,7 @@ export default async function Restaurants({ params }: LayoutProps<"/[locale]">) 
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "中餐厅婚宴" : "Restaurant banquet rooms"}</h1>
       <Essay paragraphs={essay("restaurants", locale)} />
       <ListingBrowser

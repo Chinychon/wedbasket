@@ -24,7 +24,7 @@ export default async function Bridal({ params }: LayoutProps<"/[locale]">) {
   const locale = raw as Locale;
   const t = copy(locale);
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{t.bridalTitle}</h1>
       <p>{t.bridalLede}</p>
       <Essay paragraphs={essay("bridal", locale)} />

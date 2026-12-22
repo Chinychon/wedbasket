@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SourceLink } from "./source-link";
 import type { Locale } from "@/lib/types";
 import { copy } from "@/lib/i18n";
 import { areaName } from "@/lib/areas";
@@ -43,7 +44,7 @@ export function VendorCard({
         <span className="meta">{areaName(area, locale)}</span>
       </header>
       {price?.priceAsPublished ? (
-        <p className="price">
+        <p className={price.priceAsPublished.length > 28 ? "price price-long" : "price"}>
           <strong>{price.priceAsPublished}</strong>
           <em>
             {price.provisional ? (locale === "zh" ? "暂定" : "provisional") : ""}
@@ -67,7 +68,7 @@ export function VendorCard({
       )}
       {price ? (
         <p className="cite">
-          {t.source}: {price.sourceName}. {price.sourceUrl}. {t.retrieved} {price.retrievedAt}.
+          {t.source}: {price.sourceName}. {price.sourceUrl ? <SourceLink url={price.sourceUrl} /> : null}. {t.retrieved} {price.retrievedAt}.
         </p>
       ) : null}
       {price?.minTables ? (

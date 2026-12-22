@@ -31,7 +31,7 @@ export default async function Prices({ params }: LayoutProps<"/[locale]">) {
   const top = Math.max(...groups.map((group) => group.median), 1);
   const priced = catalog().packages.filter((pkg) => pkg.amount != null).length;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{t.guideTitle}</h1>
       <p>{t.guideLede}</p>
       <p className="note">

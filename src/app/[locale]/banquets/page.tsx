@@ -26,7 +26,7 @@ export default async function Banquets({ params }: LayoutProps<"/[locale]">) {
   const locale = raw as Locale;
   const t = copy(locale);
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{t.banquetTitle}</h1>
       <p className="lede">{t.banquetLede}</p>
       <Essay paragraphs={essay("banquets", locale)} />

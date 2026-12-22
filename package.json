@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run pipeline && npm run sync && next build && node scripts/check-pages.mjs && node scripts/bundle-worker.mjs",
+    "build": "npm run pipeline && npm run sync && next build && node scripts/fix-export.mjs && node scripts/check-pages.mjs && node scripts/bundle-worker.mjs",
     "start": "npx --yes serve out -l 4173",
     "lint": "eslint",
     "pipeline": "node --experimental-strip-types pipeline/run.ts",
@@ -14,7 +14,7 @@
     "import:compiled": "node scripts/import-compiled.mjs",
     "sync": "node scripts/import-compiled.mjs && node scripts/sync-data.mjs",
     "predev": "npm run pipeline && npm run sync",
-    "test": "node --experimental-strip-types --test pipeline/extract.test.ts"
+    "test": "node --experimental-strip-types --test pipeline/extract.test.ts worker/enquiry.test.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -26,6 +26,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",

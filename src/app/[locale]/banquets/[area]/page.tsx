@@ -39,7 +39,7 @@ export default async function AreaBanquets({ params }: { params: Promise<{ local
   const t = copy(locale);
   const name = areaName(area, locale);
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? `${name}婚宴价格` : `${name} banquet prices`}</h1>
       <Essay
         paragraphs={[

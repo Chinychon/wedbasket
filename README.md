@@ -30,9 +30,9 @@ Leave `ALLOW_INDEX` unset. The preview then sends `X-Robots-Tag: noindex, nofoll
 
 Gabriel deploys this. The Worker name is `wedbasket-preview`.
 
-1. Create a D1 database named `wedbasket` and an R2 bucket named `wedbasket-media`.
+1. Create a D1 database named `wedbasket` and an R2 bucket named `wedbasket-images`.
 2. Put the real D1 `database_id` into `wrangler.jsonc`. The committed id is a placeholder.
-3. Apply `migrations/schema.sql`, then `migrations/seed.sql`.
+3. Apply `migrations/schema.sql`, then `migrations/seed.sql`, then `migrations/enquiries.sql`.
 4. Upload `public/editorial/*` to R2 under `editorial/`.
 5. Build, then deploy the Worker with the `out` assets, the `DB` binding and the `MEDIA` binding.
 
@@ -40,10 +40,13 @@ Gabriel deploys this. The Worker name is `wedbasket-preview`.
 npm run build
 npx wrangler d1 execute wedbasket --file=migrations/schema.sql --remote
 npx wrangler d1 execute wedbasket --file=migrations/seed.sql --remote
+npx wrangler d1 execute wedbasket --file=migrations/enquiries.sql --remote
 npx wrangler deploy
 ```
 
-`SITE_URL` sets canonicals. `POSTHOG_KEY` turns analytics on. Leave it unset to keep PostHog off.
+`SITE_URL` sets canonicals. PostHog loads only when `POSTHOG_KEY` is set and the request host equals `PRODUCTION_HOST`. Leave both unset on the preview.
+
+`POST /api/enquiry` writes to D1. WhatsApp renders only when `WHATSAPP_NUMBER` is set. Turnstile is checked only when both Turnstile keys are set. Resend sends only when `NOTIFY_ENABLED` is `true`, the Resend key and both notify addresses are set, and the host equals `PRODUCTION_HOST`.
 
 ## Photographs
 

@@ -21,7 +21,7 @@ export default async function Enquire({ params }: { params: Promise<{ locale: st
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "查询" : "Enquire"}</h1>
       <Essay paragraphs={essay("faq", locale)} />
       <EnquireForm locale={locale} />

@@ -31,7 +31,8 @@ export function bandRows(slug: string) {
         (pkg) => pkg.vendorSlug === vendor.slug && pkg.unit === "per_table" && pkg.amount != null && !pkg.stale && !pkg.secondary,
       );
       const lead = prices.sort((a, b) => a.amount! - b.amount!)[0];
-      return lead && lead.amount! >= band.min && lead.amount! <= band.max ? { vendor, lead, card: cardFor(lead) } : null;
+      const slim = lead ? { ...lead, notes: undefined, inclusions: [], taxNote: undefined, reviewerNote: undefined } : null;
+      return slim && slim.amount! >= band.min && slim.amount! <= band.max ? { vendor, lead: slim, card: cardFor(lead) } : null;
     })
     .filter((row): row is NonNullable<typeof row> => Boolean(row));
 }
@@ -56,7 +57,7 @@ export default async function BudgetPage({ params }: LayoutProps<"/[locale]">) {
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   return (
-    <div className="wrap ruled page-hero">
+    <div className="page-hero">
       <h1>{locale === "zh" ? "每席预算" : "Budget per table"}</h1>
       <Essay paragraphs={essay("budget", locale)} />
       <p>

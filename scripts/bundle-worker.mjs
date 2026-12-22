@@ -1,6 +1,14 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { buildSync } from "esbuild";
 
 mkdirSync(join(process.cwd(), "dist"), { recursive: true });
-copyFileSync(join(process.cwd(), "worker", "index.js"), join(process.cwd(), "dist", "worker.js"));
+const result = buildSync({
+  entryPoints: [join(process.cwd(), "worker", "index.js")],
+  bundle: true,
+  format: "esm",
+  platform: "neutral",
+  write: false,
+});
+writeFileSync(join(process.cwd(), "dist", "worker.js"), result.outputFiles[0].text);
 console.log("wrote dist/worker.js");
