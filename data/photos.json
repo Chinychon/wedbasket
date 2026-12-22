@@ -1,0 +1,72 @@
+[
+  {
+    "id": "venue",
+    "file": "venue.jpg",
+    "pageUrl": "https://www.pexels.com/photo/elegant-wedding-reception-venue-with-chandelier-29624008/",
+    "imageUrl": "https://images.pexels.com/photos/29624008/pexels-photo-29624008.jpeg",
+    "author": "Masood Aslami",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "caption": "Atmosphere photograph of a banquet room set with round tables. Not a photograph of any venue listed on WedBasket."
+  },
+  {
+    "id": "tables",
+    "file": "tables.jpg",
+    "pageUrl": "https://www.pexels.com/photo/elegant-banquet-setup-with-round-tables-and-pink-flower-arrangements-16120247/",
+    "imageUrl": "https://images.pexels.com/photos/16120247/pexels-photo-16120247.jpeg",
+    "author": "Matheus Bertelli",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "caption": "Atmosphere photograph of round banquet tables. Not a photograph of any venue listed on WedBasket."
+  },
+  {
+    "id": "gown",
+    "file": "gown.jpg",
+    "pageUrl": "https://www.pexels.com/photo/elegant-white-wedding-dress-on-hanger-28889885/",
+    "imageUrl": "https://images.pexels.com/photos/28889885/pexels-photo-28889885.jpeg",
+    "author": "Jonathan Borba",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "caption": "Atmosphere photograph of a wedding dress on a hanger. Not a photograph of any studio listed on WedBasket."
+  },
+  {
+    "id": "church",
+    "file": "church.jpg",
+    "pageUrl": "https://www.pexels.com/photo/elegant-church-interior-with-stained-glass-windows-34615199/",
+    "imageUrl": "https://images.pexels.com/photos/34615199/pexels-photo-34615199.jpeg",
+    "author": "Caleb Oquendo",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "caption": "Atmosphere photograph of a church interior. Not a photograph of any parish listed on WedBasket."
+  },
+  {
+    "id": "hands",
+    "file": "hands.jpg",
+    "pageUrl": "https://www.pexels.com/photo/holding-hands-of-bride-and-groom-11379041/",
+    "imageUrl": "https://images.pexels.com/photos/11379041/pexels-photo-11379041.jpeg",
+    "author": "Melike B",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "caption": "Atmosphere photograph of a couple holding hands. Not a photograph of any vendor listed on WedBasket."
+  },
+  {
+    "id": "couple",
+    "file": "couple.jpg",
+    "pageUrl": "https://unsplash.com/photos/5BB_atDT4oA",
+    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552",
+    "author": "Nathan Dumlao",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "caption": "Atmosphere photograph of a couple with a bouquet. Not a photograph of any vendor listed on WedBasket."
+  },
+  {
+    "id": "tea",
+    "file": "tea.jpg",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Chinese_wedding_tea.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Chinese_wedding_tea.jpg",
+    "author": "csss",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "caption": "Teapots photographed at a Chinese wedding. Resized for the site. Not a photograph of any vendor listed on WedBasket."
+  }
+]

@@ -173,7 +173,7 @@ async function main() {
     if (!row.draft) continue;
     const draft = row.draft;
     const id = `${draft.vendorSlug}--${draft.key}`;
-    const print = fingerprint([row.source.sourceId, draft.key, draft.amount, draft.basis, row.source.sha256]);
+    const print = fingerprint([draft.vendorSlug, row.source.sourceId, draft.key, draft.amount, draft.basis, row.source.sha256]);
     proposed[print] = { approvedAt: new Date().toISOString().slice(0, 10), note: "Matches the literal amount in the saved source file." };
     const signed = approvals.items[print];
     const reviewStatus: ReviewStatus = signed ? "approved" : "pending_review";

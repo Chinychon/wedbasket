@@ -1,22 +1,25 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { insightGroups } from "@/components/directory";
+import { Essay } from "@/components/site";
+import { essay } from "@/content/essays";
 import { areaName } from "@/lib/areas";
 import { catalog } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { basisLabel, money } from "@/lib/money";
+import { pageMeta } from "@/lib/seo";
 import type { Basis, Locale } from "@/lib/types";
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  return {
+  return pageMeta({
+    locale: locale === "zh" ? "zh" : "en",
+    path: "/guides/prices/",
     title: locale === "zh" ? "吉隆坡婚宴价格指南" : "Klang Valley wedding price guide",
     description:
       locale === "zh"
-        ? "按地区和计价方式计算的婚宴每席中位数，数据来自已收录的官方价目。"
-        : "Median per-table banquet prices by area and price basis, computed from filed official sheets.",
-    alternates: { languages: { en: "/en/guides/prices", "zh-Hans": "/zh/guides/prices" } },
-  };
+        ? "按地区和计价方式计算的婚宴每席中位数。"
+        : "Median per-table banquet prices by area and price basis, from filed official sheets.",
+  });
 }
 
 export default async function Prices({ params }: LayoutProps<"/[locale]">) {
@@ -28,17 +31,14 @@ export default async function Prices({ params }: LayoutProps<"/[locale]">) {
   const top = Math.max(...groups.map((group) => group.median), 1);
   const priced = catalog().packages.filter((pkg) => pkg.amount != null).length;
   return (
-    <div className="wrap page-hero">
-      <p className="kicker">WedBasket</p>
+    <div className="wrap ruled page-hero">
       <h1>{t.guideTitle}</h1>
-      <p style={{ maxWidth: "40rem", color: "var(--muted)" }}>{t.guideLede}</p>
+      <p>{t.guideLede}</p>
       <p className="note">
-        {priced} {locale === "zh" ? "个已标价配套。" : "priced packages on file."} {t.basisNote}{" "}
-        {locale === "zh"
-          ? "过了印刷日期的价格不进入中位数。"
-          : "Prices past their printed date are left out of the median."}
+        {priced} {locale === "zh" ? "个已标价配套。" : "priced packages on file."} {t.basisNote}
       </p>
-      <div className="bars" style={{ marginTop: "1.5rem" }}>
+      <Essay paragraphs={essay("budget", locale)} />
+      <div className="bars">
         {groups.map((group) => (
           <article className="bar-row" key={`${group.area}-${group.basis}`}>
             <strong>

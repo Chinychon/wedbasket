@@ -4,15 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "npm run pipeline && npm run sync && next build && node scripts/check-pages.mjs && node scripts/bundle-worker.mjs",
+    "start": "npx --yes serve out -l 4173",
     "lint": "eslint",
     "pipeline": "node --experimental-strip-types pipeline/run.ts",
     "pipeline:refresh": "node --experimental-strip-types pipeline/run.ts --live",
     "pipeline:sign": "node --experimental-strip-types pipeline/run.ts --sign",
     "review": "node --experimental-strip-types pipeline/run.ts --review",
-    "predev": "node --experimental-strip-types pipeline/run.ts",
-    "prebuild": "node --experimental-strip-types pipeline/run.ts",
+    "sync": "node scripts/sync-data.mjs",
+    "predev": "npm run pipeline && npm run sync",
     "test": "node --experimental-strip-types --test pipeline/extract.test.ts"
   },
   "dependencies": {

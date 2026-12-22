@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Fraunces, Noto_Sans_SC, Noto_Serif_SC, Outfit } from "next/font/google";
+import { allowIndex, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const serif = Fraunces({
@@ -13,16 +14,29 @@ const sans = Outfit({
   variable: "--font-sans",
 });
 
+const serifZh = Noto_Serif_SC({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-serif-zh",
+});
+
+const sansZh = Noto_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans-zh",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "WedBasket", template: "%s · WedBasket" },
+  metadataBase: new URL(siteUrl()),
+  title: { default: "WedBasket 婚篮", template: "%s · WedBasket 婚篮" },
   description: "Published wedding banquet prices per table in Kuala Lumpur and the Klang Valley.",
-  applicationName: "WedBasket",
+  applicationName: "WedBasket 婚篮",
+  robots: allowIndex() ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${serifZh.variable} ${sansZh.variable}`}>
       <body>{children}</body>
     </html>
   );

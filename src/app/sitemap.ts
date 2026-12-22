@@ -1,17 +1,43 @@
 import type { MetadataRoute } from "next";
 import { AREAS } from "@/lib/areas";
 import { catalog } from "@/lib/catalog";
+import { canonical } from "@/lib/site";
+import { BANDS, bandRows } from "./[locale]/guides/budget-per-table/page";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const locales = ["en", "zh"];
-  const paths = ["", "/banquets", "/bridal", "/guides/prices", "/guides/wedding-banquet-price-per-table-kl", "/guides/jilongpo-hunyan-jiage", "/enquire", "/about"];
-  const categories = ["church", "rom", "tea-ceremony", "guo-da-li", "cars", "gowns", "planners"];
-  const urls = [
-    ...locales.flatMap((locale) => paths.map((path) => `${base}/${locale}${path}`)),
-    ...locales.flatMap((locale) => Object.keys(AREAS).map((area) => `${base}/${locale}/banquets/${area}`)),
-    ...locales.flatMap((locale) => catalog().vendors.map((vendor) => `${base}/${locale}/vendors/${vendor.slug}`)),
-    ...locales.flatMap((locale) => categories.map((slug) => `${base}/${locale}/categories/${slug}`)),
+  const locales = ["en", "zh"] as const;
+  const staticPaths = [
+    "/",
+    "/banquets/",
+    "/hotels/",
+    "/restaurants/",
+    "/bridal/",
+    "/photographers/",
+    "/church/",
+    "/tea-ceremony/",
+    "/guo-da-li/",
+    "/cars/",
+    "/guides/prices/",
+    "/guides/budget-per-table/",
+    "/guides/wedding-banquet-price-per-table-kl/",
+    "/guides/jilongpo-hunyan-jiage/",
+    "/faq/",
+    "/credits/",
+    "/sources/",
+    "/enquire/",
   ];
-  return urls.map((url) => ({ url, changeFrequency: "weekly", priority: url.endsWith("/en") || url.endsWith("/zh") ? 1 : 0.7 }));
+  const areas = Object.keys(AREAS).filter(
+    (area) => area !== "singapore" && area !== "klang-valley" && catalog().vendors.some((vendor) => vendor.areaSlug === area),
+  );
+  const bands = BANDS.filter((band) => bandRows(band.slug).length >= 3).map((band) => band.slug);
+  const urls = [
+    ...locales.flatMap((locale) => staticPaths.map((path) => canonical(`/${locale}${path === "/" ? "/" : path}`))),
+    ...locales.flatMap((locale) => areas.map((area) => canonical(`/${locale}/banquets/${area}/`))),
+    ...locales.flatMap((locale) => bands.map((band) => canonical(`/${locale}/prices/${band}/`))),
+    ...locales.flatMap((locale) => catalog().vendors.map((vendor) => canonical(`/${locale}/vendors/${vendor.slug}/`))),
+    ...locales.flatMap((locale) => catalog().packages.map((pkg) => canonical(`/${locale}/packages/${pkg.id}/`))),
+  ];
+  return urls.map((url) => ({ url, changeFrequency: "weekly", priority: url.endsWith("/en/") || url.endsWith("/zh/") ? 1 : 0.6 }));
 }

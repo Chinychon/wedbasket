@@ -2,160 +2,164 @@
   "reviewer": "initial-extraction",
   "note": "Signed after the extractor matched each amount to a literal in the saved source. This is an extraction check, not the hotel confirming a quote. A changed file hash drops the approval.",
   "items": {
-    "cee2bbeb3b6e5f26990385993163525ac0414f46c32ab89d8af715a5ae27263d": {
-      "approvedAt": "2026-12-06",
+    "86c319b4da302538f93caceff0a8b67afe16f95719d301e23244173a83087ee3": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "4579c576573bc8505471536b64a008db0ad2522cc1615a9067c616e58c720663": {
-      "approvedAt": "2026-12-06",
+    "b88699f81eae8ea51e66acfe08826008c6eceda1e8d925ee0694636de3f9ec6f": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "98fa926b881318aa999a7aab2102a20e11772bd8f8b74f45847840f3fe5ca66c": {
-      "approvedAt": "2026-12-06",
+    "c856c7a21bdf6021146a0f907d1bd357ecbf421ebe7bfa035e5f976147d28721": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "cf15e78e31f80566e0a213bc3d051ad0738d60250cf8efae9abc7f7d88881d3b": {
-      "approvedAt": "2026-12-06",
+    "dce7819f99e78148212165aa0f321f0d8693f7ab9817c846df8bda3e1ebeb825": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "94deaa2d75b1500f88befacfd4a079467ebf670b166aa591b72a82146407aff5": {
-      "approvedAt": "2026-12-06",
+    "b26e070844009c7f8d253bfda4a5f17b5441006f6ece0fc9a6663d797727e38c": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "9f33692ff7dcfae558fe241f682e9766c039e42903e0e504660c3d18957be36d": {
-      "approvedAt": "2026-12-06",
+    "a1fbe90728a917484fa757f40680f65ab1e9b769c42ba06395999aa3b7c98c6d": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "8bad606d4ae427478f85c5010415a0dd6f34f0f14ec78e83674fb17c8d7b965f": {
-      "approvedAt": "2026-12-06",
+    "5f9e162b811ee07c4fde123877938629ba09fc590b1cf3a28dcd08f6e2d52c10": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "a614a5f3f09b6d30c1aef1eeadfd13f5b36cd8bba8c891a32c7538672b352180": {
-      "approvedAt": "2026-12-06",
+    "8eab811bd9d4ec2299022070c64c9ad5f46e4e2499d8796b89538aae1582f015": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "db26a660c30fbe6589ad5d2fcd273e7b1c1d947bdd305bcdead35ae2f6b840c0": {
-      "approvedAt": "2026-12-06",
+    "d582ce48a4ace2918105b98b762b7bd8b336271654297a4f35d2bd3e54d0e45f": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "708afab4afb59efcb37977e55f1e7b74ccaf2fe4483e3b090ac9651bb1a29704": {
-      "approvedAt": "2026-12-06",
+    "3f094b2bbc46c62244f28fcf3774c49c91f8b44c25c7123afdc9a6423b9bf681": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "7164ffcefb4f84da2469ff62d57066704e170a8eec31e3888ef73c5b33dc69d0": {
-      "approvedAt": "2026-12-06",
+    "d68800c4a179b9d9d9289bf116cc476a966fb2eaa80613d9f774f33c5af3aeb5": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "2dd1959ce3537f50af7892a9194eeced5c179a390cf49a275c1ecec845fc8e5e": {
-      "approvedAt": "2026-12-06",
+    "d7b95a1835226b44e18988b4058bebdeeaabd29c7d636d9f7687375a048ea583": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "21582d8c57dbb6f19420e4586818dd473efc8b0fedf616787c8bd7d20c191970": {
-      "approvedAt": "2026-12-06",
+    "b45bf02e1db34409e7670aa07941ec3147b5ce52f49f0e3f302ec2499670e0fb": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "d9a6b96b490d1f0af0e5211fd18e5f07fe2e4a3508bab1b88695fae3cbd0b8b4": {
-      "approvedAt": "2026-12-06",
+    "ebadf04214decb63e059bb11cdb06d0c73b167259fa128680b03813099aa8e74": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "4e3b2626b4d894755d2c1f5780ff031a7a752b230d3180645cfd0a622290b76f": {
-      "approvedAt": "2026-12-06",
+    "4be2e832110b443cd78a736ea46a9dacc552e70da28eaed025e4423ebebd7b33": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "761f528ba4d404f785ad68849a282a3a9bdfc720d182fa642b05e40c851cfaff": {
-      "approvedAt": "2026-12-06",
+    "f67d69ed2fbcc5da3e600b6ef1a425c735e336a7bd797aa1d4bd446ee5e819bc": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "5c81b606bbb09d9d764c68e23ac83023eb559f1cb247a005771aeefbc905e647": {
-      "approvedAt": "2026-12-06",
+    "78dcbb0992c48b3c1ff732aff050195fe7c1826e58f0f1b2e70c6df27f6ee351": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "4b6118dcc18015444f11ab0f0a1f2518b3e294cad2ce03791b83c42b2b79fbe5": {
-      "approvedAt": "2026-12-06",
+    "77ead292d6c5877c59206e3c2be85dfaaacf190080c53d279ae944bc26f45877": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "b5d521aba0824b29276ee3e24a9b45f7421a7083e5838c9af5c996b5239a3d63": {
-      "approvedAt": "2026-12-06",
+    "01f37d8db7510e99f12efcf45d6f0a3e8b6a642a3694ed3bf08231ec62bbf8c5": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "3ff86bf0455a677f2fb5e9d05d57a48bf1387f9259ab44e6650faef5826e07f5": {
-      "approvedAt": "2026-12-06",
+    "e729aa687b53c7b69fd3e0fb682a0191aa4ba8a22b0ec9e96a3d4108e3e0b7f0": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "2c2fef36e848922c04ca7ee06660138dab20ce8986c8f82840ff2f8f2311f653": {
-      "approvedAt": "2026-12-06",
+    "3cb789ab2e0bde23f336714959a2908bdbd82512ccba2cc3ab962465f4bbde89": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "6ba9e87a88626aa8584290755a15d7a0c1523586a911a75288f76b9afdc65d28": {
-      "approvedAt": "2026-12-06",
+    "bf7a70469a6c44732d0a4814503744e6c2c184556b16a74ece63fb3d9d9315fd": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "8093c1aa1b90be2df6d72c37a2157e338fecdfea4fb6e8cb216dd094aa85ce89": {
-      "approvedAt": "2026-12-06",
+    "bc4b4585a6e621adc717fd8703342b0a446e608191f14b2f95fe2417227dcaed": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "2f99668c80a7dde5e819b4e62be0d238029caf86c15ef587cb60e5f017a90b76": {
-      "approvedAt": "2026-12-06",
+    "f30cb380f6e6e3529477f378ff109bf03f48cd15fddc3448c3a35e0a2a89f1bb": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "eefd1842141f6de452a58e1c57871affaf39a4eb3b753de7c70f938c15edb829": {
-      "approvedAt": "2026-12-06",
+    "551bc881e6f5787214b8feb55350203e84fc3abd3e03fb88f3be85420349f24f": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "2b0d711d52218b867cd9b0354bd8a3ca06059658297b6285554c1dc9d9cde183": {
-      "approvedAt": "2026-12-06",
+    "2329cc542faa0147bb784bac8cd77b348ff14547c2a9dfe0ae5fe78cbbebc1bc": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "b32d6ccbd91f556a62fdb5059dd6a955466678494880c9f76d2a352e9a23e8d7": {
-      "approvedAt": "2026-12-06",
+    "762299ca3fbf540551c5d953e43004d84e5b3f0ac6f7f3de4c633c58790cafd6": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "e25ce60c69f91108f797ef3b131d690cacfc248d5331df4517294e5efb0ac76a": {
-      "approvedAt": "2026-12-06",
+    "69d3f4d524e6ec5329cac30a1b4d22160a7369608fdc027f096e76b5963421eb": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "27ee676bcb42016cbc1b1ba7aaa6fdedddbd63aadab3bdb9dddfc955d884c68f": {
-      "approvedAt": "2026-12-06",
+    "1b6cd6882ba996ca36129eb4a6c1323613638cd0ff73ddd90030f524d98e59c0": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "1f1691e419f6e0bdd53aec252b3ac2eb469a23b61e41e408bf5a23d181f1c3a0": {
-      "approvedAt": "2026-12-06",
+    "4f4c64f58198fea25108819717ffb411643eae4f3f000275e2b531d71fc139c7": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "00b7c4703d060821340c0844a7095a9a7ebbe7e7392821ceac48560efd6874e8": {
-      "approvedAt": "2026-12-06",
+    "eed33b756068834f3bb82f16bbd4359e772c4b996f47e5f544309868fed07e0f": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "8ed50daee0d388d456d303f8761b9397fc000f0a6167c8552ab249588c10db1c": {
-      "approvedAt": "2026-12-06",
+    "5148a1584801f7602973b974ccc154d1740c60e05cc15e3f5e4d25f013c9a381": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "95a458d1adc2838d618c6ee336f7008b9c98da3f87156389b95dd01bf0258fbe": {
-      "approvedAt": "2026-12-06",
+    "de85fc64e92961a1f2183dbbd571a363a92c3971fdee9fbf6e2657bb956c668c": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "dfa467e10ae68e5698d4f55a710e5ac8075aa4c02d14084fb9b0ff71328381ec": {
-      "approvedAt": "2026-12-06",
+    "efb9709d0f335b0ba8e14e5f34fa4ea9e4ae28c8301fa070299ca12874b4d59a": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "cc0eae373c0a76fe82e21b8361e1d8025c0cd5561c957e4cbd369047cf535708": {
-      "approvedAt": "2026-12-06",
+    "2ed67f59756d7f68147b4201632644c7055131579b58926d978de0eb04d2419e": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "f49550fc3d8f8e54d8cf15fd4c1beb5c036756f8ec5857022cf7c439e56a7bdd": {
-      "approvedAt": "2026-12-06",
+    "348d84bacd564f24cc7ad2d259d5fc6c85f082bdfc069c3eb9d6244459225236": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "ee0ff3b6e2bc7de93887c403c8990963b1da0d9e9ab80506be08c20051693ada": {
-      "approvedAt": "2026-12-06",
+    "33c30cf4d9f1ba7ec6f4a4152fef20865254b23d663c68ab976e9f93e5135136": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "b6489378a1da7bc1449f3dbb965ae9d01115c6f2a17fd0952e7a7f09b0d11349": {
-      "approvedAt": "2026-12-06",
+    "5161c379790377918876f762ebbe8ed2527d7dfd0f31b7fb3749aa3df4a2ef87": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     },
-    "19bc32fe15dc6c1ace5de7211d7644fc2b8adbabd5748f6c74cfb86a64a10d1e": {
-      "approvedAt": "2026-12-06",
+    "b62cce43891391e5e0483b3dd1be77af5132ac897143824fa049b0301eb9cd63": {
+      "approvedAt": "2026-12-22",
+      "note": "Matches the literal amount in the saved source file."
+    },
+    "8131e9943b46b3e86ef9954398abc4143f157d406b04a28f0b47a7af1b804b40": {
+      "approvedAt": "2026-12-22",
       "note": "Matches the literal amount in the saved source file."
     }
   }
