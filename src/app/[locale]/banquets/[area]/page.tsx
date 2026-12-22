@@ -3,7 +3,7 @@ import { ListingBrowser } from "@/components/filters";
 import { Essay } from "@/components/site";
 import { essay } from "@/content/essays";
 import { AREAS, areaName } from "@/lib/areas";
-import { catalog } from "@/lib/catalog";
+import { catalog, isBanquetVenue } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
@@ -52,7 +52,7 @@ export default async function AreaBanquets({ params }: { params: Promise<{ local
       <ListingBrowser
         locale={locale}
         areaLocked={area}
-        rows={listingRows((vendor) => vendor.category === "banquet" && vendor.areaSlug === area)}
+        rows={listingRows((vendor) => isBanquetVenue(vendor) && vendor.areaSlug === area)}
       />
       <p className="note">{t.basisNote}</p>
     </div>

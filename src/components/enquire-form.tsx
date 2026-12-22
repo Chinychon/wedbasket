@@ -45,18 +45,24 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [banner, setBanner] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
-  const [siteKey, setSiteKey] = useState("");
+  const siteKey = useRef("");
   const token = useRef("");
   const widgetId = useRef("");
   const widget = useRef<HTMLDivElement>(null);
   const sending = useRef(false);
   const enquiryId = useRef("");
+  const notes = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     enquiryId.current = crypto.randomUUID();
     readAttribution();
+    // A venue page links here with #referrer=vendor:slug&venue=Name. Start the note with the venue.
+    const asked = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("venue");
+    if (asked && notes.current && !notes.current.value) {
+      notes.current.value = locale === "zh" ? `想询问：${asked}。` : `I'd like to ask about ${asked}. `;
+    }
     const key = window.__WEDBASKET_TURNSTILE__ || "";
-    setSiteKey(key);
+    siteKey.current = key;
     if (!key) return;
     const render = () => {
       if (!widget.current || !window.turnstile || widgetId.current) return;
@@ -75,7 +81,7 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
       script.onload = render;
       document.body.appendChild(script);
     }
-  }, []);
+  }, [locale]);
 
   if (status === "sent") {
     return (
@@ -107,7 +113,7 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
           track("form_validation_failed", { fields: nextErrors, locale });
           return;
         }
-        if (siteKey && !token.current) {
+        if (siteKey.current && !token.current) {
           setBanner(t.verifyError);
           track("inquiry_submit_failed", { reason: "no_verification_token", locale });
           return;
@@ -183,7 +189,7 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
       }}
     >
       {venue ? <p className="note">{venue}</p> : null}
-      <p className="preview-banner">{t.previewNote}</p>
+      <p className="preview-banner preview-only">{t.previewNote}</p>
       <p className="note">{t.privacyLine}</p>
       {banner ? (
         <p className="stale" role="alert">
@@ -226,13 +232,13 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
       </label>
       <label className="field">
         {t.notes}
-        <textarea name="notes" rows={4} maxLength={2000} />
+        <textarea ref={notes} name="notes" rows={4} maxLength={2000} />
       </label>
       <label className="hp" aria-hidden="true">
         Company website
         <input name="company_website" tabIndex={-1} autoComplete="off" />
       </label>
-      {siteKey ? <div ref={widget} /> : null}
+      <div ref={widget} />
       <button className="btn seal" type="submit" disabled={status === "sending"}>
         {status === "sending" ? t.sending : t.send}
       </button>

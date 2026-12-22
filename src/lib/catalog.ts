@@ -105,6 +105,12 @@ export function sourceFor(pkg: PackagePrice) {
   };
 }
 
+/** Hotel ballrooms and restaurant banquet rooms with at least one price from the venue itself. */
+export function isBanquetVenue(vendor: Vendor): boolean {
+  const kind = venueKind(vendor);
+  return (kind === "hotel" || kind === "restaurant") && !vendor.secondary;
+}
+
 export function venueKind(vendor: Vendor): "hotel" | "restaurant" | "studio" | "car" | "gift" | "tea" {
   if (vendor.venueKind) return vendor.venueKind;
   if (vendor.category === "bridal") return "studio";

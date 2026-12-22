@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T15:16:49.249Z",
+  "generatedAt": "2026-12-22T16:40:37.532Z",
   "asOf": "2026-12-22",
   "staleAfterMonths": 6,
   "vendors": [
@@ -406,7 +406,7 @@
         "Two bottles of sparkling wine for toasting ceremony",
         "Fresh floral arrangements for the registration table, main table, and guest tables",
         "One function room for the bride and groom as a tea ceremony, changing or crew room",
-        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the Club InterContinental lounge",
         "Corkage waiver for one bottle of wine or hard liquor per table",
         "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
       ],
@@ -441,7 +441,7 @@
         "Two bottles of sparkling wine for toasting ceremony",
         "Fresh floral arrangements for the registration table, main table, and guest tables",
         "One function room for the bride and groom as a tea ceremony, changing or crew room",
-        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the Club InterContinental lounge",
         "Corkage waiver for one bottle of wine or hard liquor per table",
         "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
       ],
@@ -476,7 +476,7 @@
         "Two bottles of sparkling wine for toasting ceremony",
         "Fresh floral arrangements for the registration table, main table, and guest tables",
         "One function room for the bride and groom as a tea ceremony, changing or crew room",
-        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+        "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the Club InterContinental lounge",
         "Corkage waiver for one bottle of wine or hard liquor per table",
         "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours"
       ],
@@ -523,7 +523,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": false,
-      "notes": "This figure is printed before the named menus. The text layer does not put a separate menu title on this line. Inclusions above are printed once for Intimate Weddings at Tao.",
+      "notes": "The opening price for Intimate Weddings at Tao, printed ahead of the named menus. The inclusions are printed once for all Tao menus.",
       "tags": [
         "chinese-banquet",
         "dinner",
@@ -740,7 +740,7 @@
         "Floral arrangements for reception, bridal table and all guest tables",
         "A specially designed PARKROYAL COLLECTION wedding guest book",
         "Usage of basic in-house PA system",
-        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the",
+        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the COLLECTION Club Lounge",
         "One (1) complimentary parking on wedding day"
       ],
       "validUntil": "2027-12-31",
@@ -782,8 +782,8 @@
         "Floral arrangements for reception, bridal table and all guest tables",
         "A specially designed PARKROYAL COLLECTION wedding guest book",
         "Usage of basic in-house PA system",
-        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the",
-        "Two (2) complimentary one (1) night stay in Lifestyle Premier room with breakfast for",
+        "One (1) complimantary night stay for the newlyweds in a Bridal Suite with breakfast at the COLLECTION Club Lounge",
+        "Two (2) complimentary one (1) night stay in Lifestyle Premier room with breakfast for parents and in-laws",
         "Two (2) complimentary parking on wedding day"
       ],
       "validUntil": "2027-12-31",
@@ -828,7 +828,7 @@
         "Floral arrangements for reception, bridal table and all guest tables",
         "A specially designed PARKROYAL COLLECTION wedding guest book",
         "Usage of built-in LED video wall and in-house PA system",
-        "Two (2) complimentary nights stay for the newlyweds in a Bridal Suite with breakfast at the",
+        "Two (2) complimentary nights stay for the newlyweds in a Bridal Suite with breakfast at the COLLECTION Club Lounge",
         "Two (2) complimentary one (1) night stay in Lifestyle Premier room with breakfast for two",
         "Three (3) complimentary parking on wedding day"
       ],
@@ -867,7 +867,7 @@
         "Waiver of corkage fee for two (2) bottles of hard liquor or wine per table",
         "An elegant 3 tiers champagne fountain with two (2) bottles of sparkling",
         "Decorative wedding fairy light backdrop",
-        "Complimentary usage of 3 units of motorized LCD projectors and",
+        "Complimentary usage of 3 units of motorized LCD projectors and screens",
         "Beautifully designed wedding dummy cake for cake cutting ceremony",
         "Wedding favours for all your guests",
         "Complimentary usage of bridal changing room",
@@ -876,7 +876,7 @@
         "Special floral arrangement for all guest tables",
         "Flower arrangements for reception table",
         "Four (4) walkway pedestals along the red carpet",
-        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "One (1) night stay in the luxurious bridal suite inclusive of breakfast buffet at Sedap Restaurant",
         "One (1) complimentary valet parking",
         "Two (2) rooms for one (1) night stay in our Deluxe room",
         "Special room rates for Deluxe room inclusive of breakfast"
@@ -928,7 +928,7 @@
         "Special floral arrangement for all guest tables",
         "Flower arrangements for reception table",
         "Four (4) walkway pedestals along the red carpet",
-        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "One (1) night stay in the luxurious bridal suite inclusive of breakfast buffet at Sedap Restaurant",
         "One (1) complimentary valet parking",
         "Two (2) rooms for one (1) night stay in our Deluxe room",
         "Special room rates for Deluxe room inclusive of breakfast"
@@ -981,7 +981,7 @@
         "Special floral arrangement for all guest tables",
         "Flower arrangements for reception table",
         "Four (4) walkway pedestals along the red carpet",
-        "One (1) night stay in the luxurious bridal suite inclusive of",
+        "One (1) night stay in the luxurious bridal suite inclusive of breakfast buffet at Sedap Restaurant",
         "Three (3) complimentary valet parking",
         "Two (2) rooms for one (1) night stay in our Deluxe room",
         "Special room rates for Deluxe room inclusive of breakfast"
@@ -1269,8 +1269,7 @@
         "Complimentary usage of LED Screen (17 x 7 metres).",
         "Designated professional audio & visual technician support on the event day.",
         "Complimentary porte cochère parking for the wedding couple.",
-        "Complimentary food tasting for ten (10) persons upon confirmation of reservation and deposit received. Available from Mondays to",
-        "Fridays, except on the eve of public holidays and on public holidays.",
+        "Complimentary food tasting for ten (10) persons upon confirmation of reservation and deposit received. Available from Mondays to Fridays, except on the eve of public holidays and on public holidays.",
         "Complimentary one (1) 2D/1N Club Deluxe Room for an anniversary stay at EQ inclusive of breakfast and club lounge access.",
         "Complimentary access to EQ signature hotspots for the pre-wedding photo shoot."
       ],

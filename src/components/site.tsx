@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale, PackagePrice } from "@/lib/types";
 import { copy } from "@/lib/i18n";
-import { basisLabel, money, unitLabel, unsourcedLabel } from "@/lib/money";
+import { headlineAmount, printedAs, termsLine, unsourcedLabel } from "@/lib/money";
 import { sourceFor } from "@/lib/catalog";
 import { SourceLink } from "./source-link";
 import { Wordmark } from "./brand";
@@ -29,7 +29,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div>
-          <p>{t.previewNote}</p>
+          <p className="preview-only">{t.previewNote}</p>
         </div>
       </div>
     </footer>
@@ -41,47 +41,30 @@ export function Citation({ pkg, locale }: { pkg: PackagePrice; locale: Locale })
   const source = sourceFor(pkg);
   return (
     <p className="cite">
-      {t.source}: {source.name}.{" "}
-      <SourceLink url={source.url} />
-      . {t.retrieved} {source.retrievedAt}.
+      {t.source}: <SourceLink url={source.url} /> · {t.retrieved} {source.retrievedAt}
     </p>
   );
 }
 
-function unitAlreadyShown(pkg: PackagePrice): boolean {
-  const published = (pkg.priceAsPublished || "").toLowerCase();
-  const unit = (pkg.unitAsPublished || "").toLowerCase();
-  if (!published) return false;
-  if (unit && published.includes(unit.replace(/\s+/g, " "))) return true;
-  return /per table|per person|per pax|每席|每位/.test(published);
-}
 
 export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale }) {
   const t = copy(locale);
-  if (pkg.priceAsPublished) {
-    return (
-      <div className="price-block">
-        <p className={pkg.priceAsPublished.length > 28 ? "price price-long" : "price"}>
-          <strong>{pkg.priceAsPublished}</strong>
-          <em>
-            {unitAlreadyShown(pkg) ? "" : pkg.unitAsPublished || unitLabel(pkg.unit, locale)}
-            {pkg.provisional ? (locale === "zh" ? " · 暂定" : " · provisional") : ""}
-            {pkg.secondary ? (locale === "zh" ? " · 二手指南" : " · secondary guide") : ""}
-            {pkg.brochureYear ? ` · ${locale === "zh" ? "手册年份" : "brochure"} ${pkg.brochureYear}` : ""}
-            {pkg.currencyPrinted === false ? (locale === "zh" ? " · 页面未印货币符号" : " · currency not printed") : ""}
-          </em>
-        </p>
-        {pkg.taxNote ? <p className="note">{pkg.taxNote}</p> : null}
-        <Citation pkg={pkg} locale={locale} />
-      </div>
-    );
-  }
-  if (pkg.amount == null) {
+  const headline = headlineAmount(pkg);
+  const flags = [
+    pkg.provisional ? (locale === "zh" ? "暂定" : "provisional") : "",
+    pkg.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : "",
+    pkg.brochureYear ? `${locale === "zh" ? "手册年份" : "brochure"} ${pkg.brochureYear}` : "",
+    pkg.currencyPrinted === false ? (locale === "zh" ? "页面未印货币符号" : "currency not printed") : "",
+  ].filter(Boolean);
+  const printed = printedAs(pkg);
+  if (!headline) {
     return (
       <div className="price-block">
         <p className="price">
-          <strong>{unsourcedLabel(locale)}</strong>
+          <strong className={printed ? "price-text" : undefined}>{printed ?? unsourcedLabel(locale)}</strong>
+          {flags.length ? <em>{flags.join(" · ")}</em> : null}
         </p>
+        {showTaxNote(pkg.taxNote) ? <p className="note">{pkg.taxNote}</p> : null}
         <Citation pkg={pkg} locale={locale} />
       </div>
     );
@@ -90,16 +73,29 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
     <div className="price-block">
       <p className="price">
         {pkg.fromPrice ? <span className="from">{t.from}</span> : null}
-        <strong>{money(pkg.amount)}</strong>
+        <strong>{headline}</strong>
         <em>
-          {basisLabel(pkg.basis, locale)} · {unitLabel(pkg.unit, locale)}
+          {termsLine(pkg, locale)}
           {pkg.paxPerTable ? ` · ${t.tablesOf}` : ""}
+          {flags.length ? ` · ${flags.join(" · ")}` : ""}
         </em>
         {pkg.stale ? <span className="stale">{t.stale}</span> : null}
       </p>
+      {printed ? (
+        <p className="printed">
+          {locale === "zh" ? "原文：" : "Printed: "}
+          <q>{printed}</q>
+        </p>
+      ) : null}
+      {showTaxNote(pkg.taxNote) ? <p className="note">{pkg.taxNote}</p> : null}
       <Citation pkg={pkg} locale={locale} />
     </div>
   );
+}
+
+// The pipeline's own "published as 'NETT'" note repeats the terms line and the printed text.
+function showTaxNote(note?: string | null) {
+  return Boolean(note) && !/published as\s+['"]/i.test(note ?? "");
 }
 
 export function Essay({ paragraphs }: { paragraphs: string[] }) {
