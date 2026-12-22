@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AREAS, areaName } from "@/lib/areas";
+import { AREAS, areaName, liveAreas } from "@/lib/areas";
 import { catalog } from "@/lib/catalog";
 import { copy } from "@/lib/i18n";
-import type { Locale, PackagePrice, Vendor } from "@/lib/types";
+import { basisLabel } from "@/lib/money";
+import type { Basis, Locale, PackagePrice, Vendor } from "@/lib/types";
 import { VendorCard } from "./site";
 
 export type Query = {
@@ -36,7 +37,8 @@ export function rows(locale: Locale, category: "banquet" | "bridal", fixedArea: 
       const tables = packages.filter((pkg) => pkg.unit === "per_table");
       const pool = category === "banquet" && tables.length ? tables : packages;
       pool.sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0));
-      return { vendor, lead: pool[0] ?? null, hidden: restrictive && packages.length === 0 };
+      const count = data.packages.filter((pkg) => pkg.vendorSlug === vendor.slug && pkg.amount != null).length;
+      return { vendor, lead: pool[0] ?? null, count, hidden: restrictive && packages.length === 0 };
     })
     .filter((row) => !row.hidden);
 
@@ -53,76 +55,104 @@ export function rows(locale: Locale, category: "banquet" | "bridal", fixedArea: 
   return { items, locale };
 }
 
+const FILTER_KEYS = ["area", "max", "minTables", "basis", "fresh"] as const;
+
+export function activeFilters(query: Query, areaLocked?: string): number {
+  return FILTER_KEYS.filter((key) => (key === "area" && areaLocked ? false : Boolean(query[key]))).length;
+}
+
 export function Filters({ locale, action, query, areaLocked }: { locale: Locale; action: string; query: Query; areaLocked?: string }) {
   const t = copy(locale);
+  const active = activeFilters(query, areaLocked);
   return (
-    <form className="filters glass" action={action} method="get">
-      {areaLocked ? null : (
+    <details className="filters-wrap" open={active > 0 ? true : undefined}>
+      <summary className="filters-toggle">
+        <span>{t.filters}</span>
+        {active ? (
+          <span className="pill">
+            {active} {t.filtersActive}
+          </span>
+        ) : null}
+      </summary>
+      <form className="filters glass" action={action} method="get">
+        {areaLocked ? null : (
+          <label>
+            {t.filterArea}
+            <select name="area" defaultValue={query.area ?? ""}>
+              <option value="">{t.any}</option>
+              {Object.keys(AREAS).map((slug) => (
+                <option key={slug} value={slug}>
+                  {areaName(slug, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
-          {t.filterArea}
-          <select name="area" defaultValue={query.area ?? ""}>
+          {t.filterMax}
+          <input name="max" type="number" inputMode="numeric" min={0} step={100} placeholder="5000" defaultValue={query.max ?? ""} />
+        </label>
+        <label>
+          {t.filterMin}
+          <input name="minTables" type="number" inputMode="numeric" min={0} placeholder="20" defaultValue={query.minTables ?? ""} />
+        </label>
+        <label>
+          {t.filterBasis}
+          <select name="basis" defaultValue={query.basis ?? ""}>
             <option value="">{t.any}</option>
-            {Object.keys(AREAS).map((slug) => (
-              <option key={slug} value={slug}>
-                {areaName(slug, locale)}
+            {(["nett", "plus_plus", "plus", "before_tax", "as_printed"] as Basis[]).map((basis) => (
+              <option key={basis} value={basis}>
+                {basisLabel(basis, locale)}
               </option>
             ))}
           </select>
         </label>
-      )}
-      <label>
-        {t.filterMax}
-        <input name="max" type="number" min={0} defaultValue={query.max ?? ""} />
-      </label>
-      <label>
-        {t.filterMin}
-        <input name="minTables" type="number" min={0} defaultValue={query.minTables ?? ""} />
-      </label>
-      <label>
-        {t.filterBasis}
-        <select name="basis" defaultValue={query.basis ?? ""}>
-          <option value="">{t.any}</option>
-          <option value="nett">nett</option>
-          <option value="plus_plus">++</option>
-          <option value="plus">+</option>
-          <option value="before_tax">{locale === "zh" ? "另加服务税" : "before tax"}</option>
-          <option value="as_printed">{locale === "zh" ? "原文" : "as printed"}</option>
-        </select>
-      </label>
-      <label>
-        {t.filterSort}
-        <select name="sort" defaultValue={query.sort ?? "asc"}>
-          <option value="asc">{t.low}</option>
-          <option value="desc">{t.high}</option>
-        </select>
-      </label>
-      <label className="check">
-        <input type="checkbox" name="fresh" value="1" defaultChecked={query.fresh === "1"} />
-        {t.filterFresh}
-      </label>
-      <button className="btn seal" type="submit">
-        {t.apply}
-      </button>
-    </form>
+        <label>
+          {t.filterSort}
+          <select name="sort" defaultValue={query.sort ?? "asc"}>
+            <option value="asc">{t.low}</option>
+            <option value="desc">{t.high}</option>
+          </select>
+        </label>
+        <label className="check">
+          <input type="checkbox" name="fresh" value="1" defaultChecked={query.fresh === "1"} />
+          {t.filterFresh}
+        </label>
+        <div className="filter-actions">
+          <button className="btn seal" type="submit">
+            {t.apply}
+          </button>
+          {active ? (
+            <Link className="btn line" href={action}>
+              {t.clear}
+            </Link>
+          ) : null}
+        </div>
+      </form>
+    </details>
   );
 }
 
-export function ResultGrid({ locale, items }: { locale: Locale; items: { vendor: Vendor; lead: PackagePrice | null }[] }) {
+export function ResultGrid({ locale, items }: { locale: Locale; items: { vendor: Vendor; lead: PackagePrice | null; count?: number }[] }) {
   const t = copy(locale);
-  if (!items.length) return <p>{t.empty}</p>;
+  if (!items.length) return <p className="empty-note">{t.empty}</p>;
   return (
     <>
-      <p className="note">
-        {items.length} {t.results}. {t.basisNote}
+      <p className="note result-count">
+        <strong>
+          {items.length} {t.results}
+        </strong>
+        <span>{t.basisNote}</span>
       </p>
       <div className="cards">
-        {items.map(({ vendor, lead }) => (
+        {items.map(({ vendor, lead, count }) => (
           <VendorCard
             key={vendor.slug}
             locale={locale}
             name={vendor.name}
             area={vendor.areaSlug}
             pkg={lead}
+            count={count}
             href={`/${locale}/vendors/${vendor.slug}`}
           />
         ))}
@@ -157,7 +187,8 @@ export function insightGroups() {
 }
 
 export function JsonLd({ data }: { data: unknown }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  // Escape "<" so a value can never close the script tag.
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
 export function Crumb({ href, children }: { href: string; children: React.ReactNode }) {
@@ -167,3 +198,19 @@ export function Crumb({ href, children }: { href: string; children: React.ReactN
     </p>
   );
 }
+
+export function AreaLinks({ locale, current }: { locale: Locale; current?: string }) {
+  return (
+    <nav className="chips" aria-label={copy(locale).filterArea}>
+      <Link href={`/${locale}/banquets`} aria-current={current ? undefined : "page"}>
+        {locale === "zh" ? "全部地区" : "All areas"}
+      </Link>
+      {liveAreas().map((slug) => (
+        <Link key={slug} href={`/${locale}/banquets/${slug}`} aria-current={current === slug ? "page" : undefined}>
+          {areaName(slug, locale)}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+

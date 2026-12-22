@@ -13,21 +13,35 @@
     "review": "node --experimental-strip-types pipeline/run.ts --review",
     "predev": "node --experimental-strip-types pipeline/run.ts",
     "prebuild": "node --experimental-strip-types pipeline/run.ts",
-    "test": "node --experimental-strip-types --test pipeline/extract.test.ts"
+    "test": "node --experimental-strip-types --test pipeline/*.test.ts tests/*.test.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "images": "python3 scripts/optimise-images.py",
+    "cf:build": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:migrate:local": "wrangler d1 migrations apply wedbasket --local",
+    "db:migrate:remote": "wrangler d1 migrations apply wedbasket --remote",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
-    "next": "16.5.0",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.5"
   }
 }

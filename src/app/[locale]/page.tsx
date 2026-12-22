@@ -1,28 +1,31 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { catalog } from "@/lib/catalog";
-import { copy, isLocale } from "@/lib/i18n";
+import { copy, formatDate, isLocale } from "@/lib/i18n";
 import { areaName } from "@/lib/areas";
 import { notFound } from "next/navigation";
-import { PriceBlock, VendorCard } from "@/components/site";
-import { insightGroups, JsonLd } from "@/components/directory";
-import { money } from "@/lib/money";
-import type { Locale } from "@/lib/types";
+import { Photo, PriceBlock, VendorCard } from "@/components/site";
+import { insightGroups } from "@/components/directory";
+import { basisLabel, money } from "@/lib/money";
+import { pageMetadata } from "@/lib/seo";
+import type { Basis, Locale } from "@/lib/types";
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-  const zh = locale === "zh";
-  return {
-    title: zh ? "婚篮 WedBasket — 吉隆坡婚宴价格" : "WedBasket — wedding banquet prices per table in KL",
-    description: zh
-      ? "吉隆坡与巴生谷中式婚宴每席公开价格，附观察日期与出处。建议中文名：婚篮。"
-      : "Dated, sourced Chinese wedding banquet prices per table in Kuala Lumpur and the Klang Valley.",
-    alternates: { languages: { en: "/en", "zh-Hans": "/zh" } },
-  };
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale: Locale = raw === "zh" ? "zh" : "en";
+  return pageMetadata({
+    locale,
+    path: "",
+    absoluteTitle: true,
+    title: locale === "zh" ? "吉隆坡婚宴价格一桌 · WedBasket" : "WedBasket · Wedding banquet prices per table in KL",
+    description:
+      locale === "zh"
+        ? "吉隆坡与巴生谷中式婚宴每席公开价格，附观察日期与出处。净价与 ++ 分开列出。"
+        : "Dated, sourced Chinese wedding banquet prices per table in Kuala Lumpur and the Klang Valley, in each hotel’s own terms.",
+  });
 }
 
-export default async function Home({ params }: LayoutProps<"/[locale]">) {
+export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
@@ -42,27 +45,37 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
   const leadVendor = data.vendors.find((vendor) => vendor.slug === lead?.vendorSlug);
   const groups = insightGroups().slice(0, 4);
   const top = groups[0]?.high || 1;
-  const ticker = data.packages.filter((pkg) => pkg.unit === "per_table" && pkg.amount != null).slice(0, 12);
+  // One line per venue: its lowest current per-table price.
+  const tickerSeen = new Set<string>();
+  const ticker = data.packages
+    .filter((pkg) => pkg.unit === "per_table" && pkg.amount != null && !pkg.stale)
+    .sort((a, b) => a.amount! - b.amount!)
+    .filter((pkg) => (tickerSeen.has(pkg.vendorSlug) ? false : (tickerSeen.add(pkg.vendorSlug), true)));
+  const pricedVenues = new Set(data.packages.filter((pkg) => pkg.amount != null).map((pkg) => pkg.vendorSlug)).size;
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "WedBasket",
-          alternateName: "婚篮",
-          description: t.heroLede,
-          inLanguage: locale === "zh" ? "zh-Hans" : "en",
-        }}
-      />
       <section className="hero">
-        <Image className="hero-photo" src="/editorial/venue.jpg" alt="" fill priority sizes="100vw" />
+        <Photo className="hero-photo" name="venue" sizes="100vw" priority />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow">{t.eyebrow}</p>
           <h1>{t.heroTitle}</h1>
           <p className="lede">{t.heroLede}</p>
+          <dl className="hero-stats">
+            <div>
+              <dt>{t.venues}</dt>
+              <dd>{pricedVenues}</dd>
+            </div>
+            <div>
+              <dt>{t.priced}</dt>
+              <dd>{data.packages.filter((pkg) => pkg.amount != null).length}</dd>
+            </div>
+            <div>
+              <dt>{t.updated}</dt>
+              <dd>{formatDate(data.asOf, locale)}</dd>
+            </div>
+          </dl>
           <div className="hero-actions">
             <Link className="btn solid" href={`/${locale}/banquets`}>
               {t.compare}
@@ -78,9 +91,11 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
             <h2>{leadVendor.name}</h2>
             <PriceBlock pkg={lead} locale={locale} />
             <p className="meta">
-              {t.observed} {lead.observedAt}
+              {t.observed} {formatDate(lead.observedAt, locale)}
             </p>
-            <Link href={`/${locale}/vendors/${leadVendor.slug}`}>{t.view}</Link>
+            <Link className="arrow-link" href={`/${locale}/vendors/${leadVendor.slug}`}>
+              {t.view}
+            </Link>
           </aside>
         ) : null}
       </section>
@@ -90,7 +105,7 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
             const vendor = data.vendors.find((item) => item.slug === pkg.vendorSlug);
             return (
               <span key={`${pkg.id}-${index}`}>
-                {vendor?.name} · <b>{money(pkg.amount ?? 0)}</b>
+                {vendor?.name} <b>{money(pkg.amount ?? 0)}</b> <i>{basisLabel(pkg.basis, locale)}</i>
               </span>
             );
           })}
@@ -104,21 +119,21 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
           </div>
           <div className="mosaic">
             <Link className="tile lead" href={`/${locale}/banquets`}>
-              <Image src="/editorial/venue.jpg" alt="" fill sizes="(min-width: 760px) 60vw, 100vw" />
+              <Photo name="venue" sizes="(min-width: 760px) 60vw, 100vw" />
               <span>
                 <strong>{t.banquetTitle}</strong>
                 <small>{t.banquetLede}</small>
               </span>
             </Link>
             <Link className="tile" href={`/${locale}/bridal`}>
-              <Image src="/editorial/gown.jpg" alt="" fill sizes="40vw" />
+              <Photo name="gown" sizes="(min-width: 760px) 40vw, 100vw" />
               <span>
                 <strong>{t.bridalTitle}</strong>
                 <small>{locale === "zh" ? "摄影室自己的价目" : "Studio prices, in their words"}</small>
               </span>
             </Link>
             <Link className="tile" href={`/${locale}/categories/church`}>
-              <Image src="/editorial/church.jpg" alt="" fill sizes="40vw" />
+              <Photo name="church" sizes="(min-width: 760px) 40vw, 100vw" />
               <span>
                 <strong>{locale === "zh" ? "教堂与仪式" : "Churches and rites"}</strong>
                 <small>{locale === "zh" ? "费用核实前先空着" : "Fees stay blank until a source is filed"}</small>
@@ -168,8 +183,10 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
               );
             })}
           </div>
-          <p>
-            <Link href={`/${locale}/banquets`}>{t.allBanquets}</Link>
+          <p className="section-foot">
+            <Link className="btn line" href={`/${locale}/banquets`}>
+              {t.allBanquets}
+            </Link>
           </p>
         </div>
       </section>
@@ -187,29 +204,34 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
             {groups.map((group) => (
               <div className="bar-row" key={`${group.area}-${group.basis}`}>
                 <strong>
-                  {areaName(group.area, locale)} · {group.basis} · {money(group.median)}
+                  {areaName(group.area, locale)} · {basisLabel(group.basis as Basis, locale)}
+                  <span className="bar-value">{money(group.median)}</span>
                 </strong>
                 <div className="bar">
                   <i style={{ width: `${Math.max(8, (group.median / top) * 100)}%` }} />
                 </div>
                 <span className="meta">
-                  n={group.count} · {money(group.low)}–{money(group.high)}
+                  {t.medianLabel} · n={group.count} · {money(group.low)}–{money(group.high)}
                 </span>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="wrap split">
-          <figure className="figure">
-            <Image src="/editorial/couple.jpg" alt="" width={1400} height={900} />
-            <figcaption>Unsplash. {t.footerNote}</figcaption>
-          </figure>
-          <figure className="figure">
-            <Image src="/editorial/floral.jpg" alt="" width={1400} height={900} />
-            <figcaption>Unsplash. {t.footerNote}</figcaption>
-          </figure>
+      <section className="closing">
+        <Photo className="closing-photo" name="couple" sizes="100vw" />
+        <div className="closing-shade" />
+        <div className="wrap closing-copy">
+          <p className="eyebrow">{t.enquireTitle}</p>
+          <h2 className="section-title">{t.enquireLede}</h2>
+          <div className="hero-actions">
+            <Link className="btn solid" href={`/${locale}/enquire`}>
+              {t.leaveEnquiry}
+            </Link>
+            <Link className="btn ghost" href={`/${locale}/banquets`}>
+              {t.compare}
+            </Link>
+          </div>
         </div>
       </section>
     </>

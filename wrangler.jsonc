@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // WedBasket on Cloudflare Workers via OpenNext (same platform as medbay-web).
+  // Build + deploy: `npm run deploy`, or connect the repo in Workers Builds with
+  // build command `npx opennextjs-cloudflare build` and deploy command
+  // `npx opennextjs-cloudflare deploy`. See docs/DEPLOY.md.
+  "name": "wedbasket",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference, required by OpenNext for caching. Must match "name".
+    { "binding": "WORKER_SELF_REFERENCE", "service": "wedbasket" }
+  ],
+  // Enquiries. Create once with `npx wrangler d1 create wedbasket`, paste the
+  // returned id below, then `npm run db:migrate:remote`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wedbasket",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // NEXT_PUBLIC_* values are inlined at build time, so set them as build
+  // variables (Workers Builds → Settings → Build), not here. See docs/DEPLOY.md.
+}

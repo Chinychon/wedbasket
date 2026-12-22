@@ -42,3 +42,9 @@ test("robots.txt disallow is respected", () => {
   const open = decideRobots("User-agent: *\nDisallow:\n", 200, "https://example.com/weddings");
   assert.equal(open.allowed, true);
 });
+
+test("a bullet wrapped onto an indented line is joined back", async () => {
+  const { bulletLines } = await import("./util.ts");
+  const lines = bulletLines("• One night stay with breakfast at the\n  COLLECTION Club Lounge\n• Parking\n  Ballroom heading");
+  assert.deepEqual(lines, ["One night stay with breakfast at the COLLECTION Club Lounge", "Parking"]);
+});

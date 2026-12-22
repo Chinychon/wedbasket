@@ -2,21 +2,21 @@
 
 Published wedding prices for Chinese and Christian weddings, starting with the Klang Valley. Couples find a dated per-table price. Vendors pay for the enquiry.
 
-The suggested Chinese name is **婚篮**, with the line **价格写在明处**. That pairing is a suggestion for the owner to confirm. It is marked as such in the Chinese interface.
+The suggested Chinese name is **婚篮**, with the line **价格写在明处**. The name is not confirmed, so the Chinese site uses WedBasket until `ZH_NAME_CONFIRMED` in `src/lib/brand.ts` is set to `true`.
 
 ## Run the site
 
 ```bash
 npm install
-npm run pipeline
+npm run db:migrate:local   # once: creates the local D1 enquiries table
 npm run dev
 ```
 
 `npm run dev` and `npm run build` run the pipeline first. It reads the saved snapshots in `data/snapshots`, checks every price against a literal in that file, and writes `data/published.json` plus `data/catalog.sqlite`.
 
-Open http://localhost:3000. English is `/en`, Simplified Chinese is `/zh`.
+Open http://localhost:3000. `/` redirects to English (`/en`); Simplified Chinese is `/zh`.
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_E164` when the desk has a number. The enquiry form saves to `data/enquiries.sqlite` either way. No secrets belong in the repo.
+Copy `.env.example` to `.env.local` for local settings. Enquiries are stored in Cloudflare D1 (emulated locally by wrangler). No secrets belong in the repo. Read [CLAUDE.md](CLAUDE.md) for conventions and [docs/DEPLOY.md](docs/DEPLOY.md) to go live.
 
 ## The pipeline
 
@@ -50,15 +50,15 @@ If a venue publishes no price, list it with `price on request`. Do not estimate.
 
 ## Pages
 
-Home, banquet listing with filters, area pages, bridal studios, one page per vendor, a price guide with medians, English and Chinese keyword pages (`wedding banquet price per table KL`, `吉隆坡婚宴价格一桌`), enquiry, and an about page for vendors. Church, tea ceremony, guo da li, cars, gowns and planners are real routes with an empty state until a source exists. Le Méridien’s printed ROM price is the one solemnisation figure on file.
+Home, banquet listing with filters, area pages, bridal studios, one page per vendor, a price guide with medians, English and Chinese keyword pages (`wedding banquet price per table KL`, `吉隆坡婚宴价格一桌`), enquiry, an about page for vendors, and a privacy notice. Church, tea ceremony, guo da li, cars, gowns and planners are real routes with an empty state until a source exists; they stay out of search results and the sitemap until something is priced. Le Méridien’s printed ROM price is the one solemnisation figure on file.
 
 ## Stack
 
-Next.js, TypeScript, SQLite via Node’s `node:sqlite`. Pages read `data/published.json`, so rendering does not need a database server. Enquiries use a separate SQLite file. The app runs on Node and can be deployed to Vercel or any Node host. Set `NEXT_PUBLIC_SITE_URL` there. Do not point the WhatsApp variable at a guessed number.
+Next.js 16 and TypeScript on Cloudflare Workers via OpenNext. Pages import `data/published.json` at build time; catalogue pages are prerendered. Enquiries go to Cloudflare D1 (`migrations/`), with validation, a honeypot and a per-number rate limit. PostHog analytics switch on when `NEXT_PUBLIC_POSTHOG_KEY` is set. CI (`.github/workflows/ci.yml`) runs lint, types, tests and the Worker build on every pull request.
 
 ## Photographs
 
-Editorial photos in `public/editorial` are Unsplash images, credited in the footer. They are atmosphere, not photographs of the venues.
+Editorial photos in `public/editorial` are Unsplash images, credited in the footer. They are atmosphere, not photographs of the venues. The site serves WebP sizes made with `npm run images`.
 
 ## Sources
 

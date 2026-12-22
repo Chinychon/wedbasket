@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      WRANGLER_SEND_METRICS: false
+      NEXT_PUBLIC_SITE_URL: https://example.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # Builds the Next.js app and the Cloudflare Worker bundle (runs the price pipeline first).
+      - run: npx opennextjs-cloudflare build
+      - name: Catalogue unchanged by the build
+        run: git diff --exit-code -I '"(generatedAt|asOf)"' -I '"staleReason"' -- data/published.json

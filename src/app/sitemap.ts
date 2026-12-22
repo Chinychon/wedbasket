@@ -1,17 +1,39 @@
 import type { MetadataRoute } from "next";
-import { AREAS } from "@/lib/areas";
+import { KEYWORD_PATH } from "@/components/keyword-guide";
+import { liveAreas } from "@/lib/areas";
+import { siteUrl } from "@/lib/brand";
+import { CATEGORY_SLUGS, categoryIndexable } from "@/lib/categories";
 import { catalog } from "@/lib/catalog";
 
+type Pair = { en: string; zh: string; priority: number };
+
+const same = (path: string, priority: number): Pair => ({ en: path, zh: path, priority });
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const locales = ["en", "zh"];
-  const paths = ["", "/banquets", "/bridal", "/guides/prices", "/guides/wedding-banquet-price-per-table-kl", "/guides/jilongpo-hunyan-jiage", "/enquire", "/about"];
-  const categories = ["church", "rom", "tea-ceremony", "guo-da-li", "cars", "gowns", "planners"];
-  const urls = [
-    ...locales.flatMap((locale) => paths.map((path) => `${base}/${locale}${path}`)),
-    ...locales.flatMap((locale) => Object.keys(AREAS).map((area) => `${base}/${locale}/banquets/${area}`)),
-    ...locales.flatMap((locale) => catalog().vendors.map((vendor) => `${base}/${locale}/vendors/${vendor.slug}`)),
-    ...locales.flatMap((locale) => categories.map((slug) => `${base}/${locale}/categories/${slug}`)),
+  const base = siteUrl();
+  const data = catalog();
+  const lastModified = new Date(data.generatedAt);
+  const pairs: Pair[] = [
+    same("", 1),
+    same("/banquets", 0.9),
+    same("/bridal", 0.7),
+    same("/guides/prices", 0.8),
+    same("/enquire", 0.5),
+    same("/about", 0.4),
+    same("/privacy", 0.2),
+    ...liveAreas().map((area) => same(`/banquets/${area}`, 0.8)),
+    ...data.vendors.map((vendor) => same(`/vendors/${vendor.slug}`, 0.7)),
+    ...CATEGORY_SLUGS.filter(categoryIndexable).map((slug) => same(`/categories/${slug}`, 0.5)),
   ];
-  return urls.map((url) => ({ url, changeFrequency: "weekly", priority: url.endsWith("/en") || url.endsWith("/zh") ? 1 : 0.7 }));
+  const entries: MetadataRoute.Sitemap = [];
+  for (const pair of pairs) {
+    const languages = { en: `${base}/en${pair.en}`, "zh-Hans": `${base}/zh${pair.zh}` };
+    entries.push({ url: languages.en, lastModified, priority: pair.priority, alternates: { languages } });
+    entries.push({ url: languages["zh-Hans"], lastModified, priority: pair.priority, alternates: { languages } });
+  }
+  // The keyword guides exist once per language, under different paths.
+  const guide = { en: `${base}/en${KEYWORD_PATH.en}`, "zh-Hans": `${base}/zh${KEYWORD_PATH.zh}` };
+  entries.push({ url: guide.en, lastModified, priority: 0.9, alternates: { languages: guide } });
+  entries.push({ url: guide["zh-Hans"], lastModified, priority: 0.9, alternates: { languages: guide } });
+  return entries;
 }
