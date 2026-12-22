@@ -5,7 +5,7 @@ import { SourceLink } from "./source-link";
 import type { Locale } from "@/lib/types";
 import { copy } from "@/lib/i18n";
 import { areaName } from "@/lib/areas";
-import { basisLabel, money, unitLabel, unsourcedLabel } from "@/lib/money";
+import { basisLabel, unitLabel, unsourcedLabel } from "@/lib/money";
 
 export type CardPrice = {
   amount: number | null;
@@ -29,6 +29,30 @@ function splitPublished(text: string): { amount: string; unit: string } {
   return { amount: match[1].trim(), unit: match[2].trim() };
 }
 
+function displayPrice(text: string): string {
+  return text.replace(/\b(RM|MYR)\s*(?=\d)/gi, "$1 ");
+}
+
+function cardMoney(amount: number): string {
+  const digits = new Intl.NumberFormat("en-MY", {
+    maximumFractionDigits: amount % 1 ? 2 : 0,
+    minimumFractionDigits: amount % 1 ? 2 : 0,
+  }).format(amount);
+  return `RM ${digits}`;
+}
+
+function CardName({ name }: { name: string }) {
+  return name.split(/(\s+)/).map((part, index) =>
+    part.includes("-") ? (
+      <span className="nowrap" key={`${part}-${index}`}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function VendorCard({
   locale,
   name,
@@ -46,13 +70,15 @@ export function VendorCard({
   return (
     <Link className="vendor-card" href={href}>
       <header>
-        <h2>{name}</h2>
+        <h2>
+          <CardName name={name} />
+        </h2>
         <span className="meta">{areaName(area, locale)}</span>
       </header>
       {price?.priceAsPublished ? (
         <p className="price">
           <span className="from">{"\u00a0"}</span>
-          <strong>{splitPublished(price.priceAsPublished).amount}</strong>
+          <strong>{displayPrice(splitPublished(price.priceAsPublished).amount)}</strong>
           {splitPublished(price.priceAsPublished).unit ? <em>{splitPublished(price.priceAsPublished).unit}</em> : null}
           <em>
             {price.provisional ? (locale === "zh" ? "暂定" : "provisional") : ""}
@@ -69,7 +95,7 @@ export function VendorCard({
         <p className="price">
           <span className="from">{price.fromPrice ? t.from : "\u00a0"}</span>
           <strong>
-            {money(price.amount)}
+            {cardMoney(price.amount)}
             {price.basis === "plus" ? "+" : ""}
             {price.basis === "plus_plus" ? "++" : ""}
           </strong>
