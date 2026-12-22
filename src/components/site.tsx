@@ -51,6 +51,24 @@ export function Citation({ pkg, locale }: { pkg: PackagePrice; locale: Locale })
 
 export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale }) {
   const t = copy(locale);
+  if (pkg.priceAsPublished) {
+    return (
+      <div className="price-block">
+        <p className="price">
+          <strong>{pkg.priceAsPublished}</strong>
+          <em>
+            {pkg.unitAsPublished || unitLabel(pkg.unit, locale)}
+            {pkg.provisional ? (locale === "zh" ? " · 暂定" : " · provisional") : ""}
+            {pkg.secondary ? (locale === "zh" ? " · 二手指南" : " · secondary guide") : ""}
+            {pkg.brochureYear ? ` · ${locale === "zh" ? "手册年份" : "brochure"} ${pkg.brochureYear}` : ""}
+            {pkg.currencyPrinted === false ? (locale === "zh" ? " · 页面未印货币符号" : " · currency not printed") : ""}
+          </em>
+        </p>
+        {pkg.taxNote ? <p className="note">{pkg.taxNote}</p> : null}
+        <Citation pkg={pkg} locale={locale} />
+      </div>
+    );
+  }
   if (pkg.amount == null) {
     return (
       <div className="price-block">

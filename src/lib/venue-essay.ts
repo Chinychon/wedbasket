@@ -4,7 +4,7 @@ import { basisLabel, money, unitLabel, unsourcedLabel } from "./money";
 import type { Locale, PackagePrice, Vendor } from "./types";
 
 function priced(packages: PackagePrice[]) {
-  return packages.filter((pkg) => pkg.amount != null);
+  return packages.filter((pkg) => pkg.amount != null || Boolean(pkg.priceAsPublished));
 }
 
 export function venueEssay(vendor: Vendor, locale: Locale): string[] {
@@ -48,7 +48,7 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
   } else {
     const lines = pricedPkgs.map((pkg) => {
       const name = zh && pkg.nameZh ? pkg.nameZh : pkg.name;
-      const amount = `${pkg.fromPrice ? (zh ? "起 " : "from ") : ""}${money(pkg.amount!)}`;
+      const amount = pkg.priceAsPublished || `${pkg.fromPrice ? (zh ? "起 " : "from ") : ""}${money(pkg.amount!)}`;
       return zh
         ? `${name}：${amount}，${basisLabel(pkg.basis, locale)}，${unitLabel(pkg.unit, locale)}${pkg.stale ? "，已过印刷日期" : ""}`
         : `${name}: ${amount}, ${basisLabel(pkg.basis, locale)}, ${unitLabel(pkg.unit, locale)}${pkg.stale ? ", past the printed date" : ""}`;
@@ -74,13 +74,13 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
       paragraphs.push(
         `${name} 这一条来自已保存的价目。${bits.length ? bits.join("；") + "。" : "价目没有另印最低席数或有效期。"}${
           inclusions.length ? `印出的包含项目包括：${inclusions.join("；")}。` : "这一条没有另列包含项目。"
-        }${pkg.amount == null ? "价格尚未找到出处。" : ""}`,
+        }${pkg.amount == null && !pkg.priceAsPublished ? "价格尚未找到出处。" : ""}`,
       );
     } else {
       paragraphs.push(
         `${name} is taken from the saved sheet. ${bits.length ? bits.join("; ") + "." : "The sheet does not print a minimum or an end date for this line."} ${
           inclusions.length ? `Printed inclusions include: ${inclusions.join("; ")}.` : "This line does not list separate inclusions."
-        }${pkg.amount == null ? " Price not yet sourced." : ""}`,
+        }${pkg.amount == null && !pkg.priceAsPublished ? " Price not yet sourced." : ""}`,
       );
     }
   }
@@ -111,14 +111,27 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
       : `This page is not a quote and not a review. It is a reading note on saved public files. A price for a particular date still has to come from the venue’s own current sheet.`,
   );
 
-  const extra = readingNotes(vendor, packages, locale);
-  paragraphs.push(...extra);
+  if (!packages.some((pkg) => pkg.id.startsWith("compiled-"))) {
+    paragraphs.push(...readingNotes(vendor, packages, locale));
+  } else {
+    const published = packages.map((pkg) => pkg.priceAsPublished || "").filter(Boolean);
+    paragraphs.push(
+      zh
+        ? `${vendor.name} 这一页收录了 ${packages.length} 条公开价目。原文价格包括：${published.slice(0, 8).join("；")}。区间保持区间，没有货币符号的数字不改写成令吉。`
+        : `${vendor.name} is filed here with ${packages.length} published lines. The wording on those lines includes: ${published.slice(0, 8).join("; ")}. A range stays a range. A figure with no currency symbol is not rewritten as ringgit.`,
+    );
+    paragraphs.push(
+      zh
+        ? `比较 ${vendor.name} 时，先读计价单位和税项原文，再读金额。这一页不把二手区间和场地自己的配套价混成一个数字，也不把每位价格乘成每席价格。城市写作 ${vendor.city}。出处网址和读取日期写在每一条价格下面。若手册年份、暂定标记或二手来源适用于这一页，页面上方会单独写明。没有印出的包含项目，不会按常见做法补上。`
+        : `When reading ${vendor.name}, check the unit and the tax wording before the amount. This page does not mix a secondary range with a venue’s own package price, and it does not multiply a per-person price into a table price. The city on file is ${vendor.city}. The source URL and the retrieval date sit under each price. A brochure year, a provisional mark, or a secondary-source label is written on the page when it applies. An inclusion the sheet does not print is not added from common practice.`,
+    );
+  }
   return paragraphs;
 }
 
 function readingNotes(vendor: Vendor, packages: PackagePrice[], locale: Locale): string[] {
   const zh = locale === "zh";
-  const pricedCount = packages.filter((pkg) => pkg.amount != null).length;
+  const pricedCount = packages.filter((pkg) => pkg.amount != null || Boolean(pkg.priceAsPublished)).length;
   const units = [...new Set(packages.map((pkg) => pkg.unit))];
   const bases = [...new Set(packages.map((pkg) => pkg.basis))];
   if (zh) {
@@ -145,9 +158,11 @@ export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale):
   if (zh) {
     paragraphs.push(
       `${name} 是 ${vendor.name} 价目上的单独一条。${
-        pkg.amount == null
-          ? "这一条没有印出价格，因此写价格尚未找到出处。"
-          : `印出的金额是 ${pkg.fromPrice ? "起 " : ""}${money(pkg.amount)}，${basisLabel(pkg.basis, locale)}，${unitLabel(pkg.unit, locale)}。`
+        pkg.priceAsPublished
+          ? `印出的原文是 ${pkg.priceAsPublished}。`
+          : pkg.amount == null
+            ? "这一条没有印出价格，因此写价格尚未找到出处。"
+            : `印出的金额是 ${pkg.fromPrice ? "起 " : ""}${money(pkg.amount)}，${basisLabel(pkg.basis, locale)}，${unitLabel(pkg.unit, locale)}。`
       }${pkg.taxNote ? `税项原文：${pkg.taxNote}。` : ""}${pkg.notes ? pkg.notes : ""}`,
     );
     paragraphs.push(
@@ -156,9 +171,11 @@ export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale):
   } else {
     paragraphs.push(
       `${name} is a single line on the ${vendor.name} sheet. ${
-        pkg.amount == null
-          ? "This line does not print a price, so the page says Price not yet sourced."
-          : `The printed amount is ${pkg.fromPrice ? "from " : ""}${money(pkg.amount)}, ${basisLabel(pkg.basis, locale)}, ${unitLabel(pkg.unit, locale)}.`
+        pkg.priceAsPublished
+          ? `The published wording is ${pkg.priceAsPublished}.`
+          : pkg.amount == null
+            ? "This line does not print a price, so the page says Price not yet sourced."
+            : `The printed amount is ${pkg.fromPrice ? "from " : ""}${money(pkg.amount)}, ${basisLabel(pkg.basis, locale)}, ${unitLabel(pkg.unit, locale)}.`
       }${pkg.taxNote ? ` Tax wording: ${pkg.taxNote}.` : ""} ${pkg.notes ?? ""}`,
     );
     paragraphs.push(

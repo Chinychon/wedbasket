@@ -3,6 +3,7 @@ import { ListingBrowser } from "@/components/filters";
 import { Essay } from "@/components/site";
 import { essay } from "@/content/essays";
 import { copy, isLocale } from "@/lib/i18n";
+import { venueKind } from "@/lib/catalog";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
@@ -27,7 +28,7 @@ export default async function Bridal({ params }: LayoutProps<"/[locale]">) {
       <h1>{t.bridalTitle}</h1>
       <p>{t.bridalLede}</p>
       <Essay paragraphs={essay("bridal", locale)} />
-      <ListingBrowser locale={locale} rows={listingRows((vendor) => vendor.category === "bridal")} />
+      <ListingBrowser locale={locale} rows={listingRows((vendor) => venueKind(vendor) === "studio")} />
     </div>
   );
 }

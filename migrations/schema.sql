@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS vendors (
   summary_zh TEXT,
   capacity_note_en TEXT,
   capacity_note_zh TEXT,
-  venue_kind TEXT
+  venue_kind TEXT,
+  secondary INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS packages (
@@ -60,8 +61,38 @@ CREATE TABLE IF NOT EXISTS packages (
   source_name TEXT NOT NULL,
   retrieved_at TEXT NOT NULL,
   snapshot_sha TEXT,
+  price_as_published TEXT,
+  provisional INTEGER NOT NULL DEFAULT 0,
+  secondary INTEGER NOT NULL DEFAULT 0,
+  brochure_year TEXT,
   FOREIGN KEY (vendor_slug) REFERENCES vendors(slug),
   FOREIGN KEY (source_id) REFERENCES sources(id)
+);
+
+CREATE TABLE IF NOT EXISTS church_fees (
+  id TEXT PRIMARY KEY,
+  authority TEXT NOT NULL,
+  item TEXT NOT NULL,
+  price_as_published TEXT NOT NULL,
+  applies_to TEXT,
+  tax_note TEXT,
+  source_url TEXT NOT NULL,
+  source_name TEXT NOT NULL,
+  retrieved_at TEXT NOT NULL,
+  notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS capacities (
+  id TEXT PRIMARY KEY,
+  venue TEXT NOT NULL,
+  space TEXT NOT NULL,
+  location TEXT,
+  capacity_as_published TEXT NOT NULL,
+  setup TEXT,
+  source_url TEXT NOT NULL,
+  source_name TEXT NOT NULL,
+  retrieved_at TEXT NOT NULL,
+  notes TEXT
 );
 
 CREATE TABLE IF NOT EXISTS photos (

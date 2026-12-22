@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { CompiledList } from "@/components/compiled-list";
 import { CreditLine, Essay } from "@/components/site";
 import { essay } from "@/content/essays";
+import { compiledPackages } from "@/lib/catalog";
 import { isLocale } from "@/lib/i18n";
-import { unsourcedLabel } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return pageMeta({
     locale: locale === "zh" ? "zh" : "en",
@@ -15,23 +16,22 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
     title: locale === "zh" ? "华人婚礼敬茶" : "Tea ceremony at a Chinese wedding",
     description:
       locale === "zh"
-        ? "敬茶是常见做法，不是规定。独立敬茶费用尚未找到出处。"
-        : "The tea ceremony is common practice, not a rule. A standalone tea-ceremony fee is not yet sourced.",
+        ? "敬茶是常见做法，不是规定。已公布的茶点与配套价格附出处。"
+        : "The tea ceremony is common practice, not a rule. Published tea-set and refreshment prices are listed with sources.",
     image: "/editorial/tea.jpg",
   });
 }
 
-export default async function TeaPage({ params }: LayoutProps<"/[locale]">) {
+export default async function TeaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
+  const packages = compiledPackages("compiled").filter((pkg) => /tea/i.test(pkg.tags.join(" ")) || /tea ceremony/i.test(pkg.name));
   return (
     <div className="wrap ruled page-hero">
       <h1>{locale === "zh" ? "敬茶" : "Tea ceremony"}</h1>
-      <p className="price">
-        <strong>{unsourcedLabel(locale)}</strong>
-      </p>
       <Essay paragraphs={essay("tea", locale)} />
+      <CompiledList packages={packages} locale={locale} />
       <figure className="figure">
         <Image src="/editorial/tea.jpg" alt="" width={1600} height={1000} />
         <figcaption>

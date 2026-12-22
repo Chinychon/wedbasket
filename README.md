@@ -14,7 +14,7 @@ npx serve out -l 4173
 
 `npm run pipeline` reads the snapshots in `data/snapshots`. If a fingerprint is unsigned, that price stays off the public catalog. `npm run pipeline:sign` is the gate. Do not hand-edit `data/review/approvals.json` to fake a signature.
 
-`npm run sync` writes `migrations/seed.sql` from the signed catalog. The sync is safe to re-run: rows upsert by source id, vendor slug, package id and photo id. If teammate files appear in `/cursor/stores/bot/wedbasket-data/`, the sync reads JSON rows that already carry `source_url`, `source_name` and `retrieved_at`.
+`npm run sync` imports the compiled CSVs in `data/compiled/` and writes `migrations/seed.sql`. The sync is safe to re-run: rows upsert by source id, vendor slug, package id and photo id. Compiled rows keep `source_url`, `source_name` and `retrieved_at` in separate columns. They are marked `imported`. Snapshot prices still have to pass `npm run pipeline:sign`.
 
 ## What is on the site
 

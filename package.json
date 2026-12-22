@@ -11,7 +11,8 @@
     "pipeline:refresh": "node --experimental-strip-types pipeline/run.ts --live",
     "pipeline:sign": "node --experimental-strip-types pipeline/run.ts --sign",
     "review": "node --experimental-strip-types pipeline/run.ts --review",
-    "sync": "node scripts/sync-data.mjs",
+    "import:compiled": "node scripts/import-compiled.mjs",
+    "sync": "node scripts/import-compiled.mjs && node scripts/sync-data.mjs",
     "predev": "npm run pipeline && npm run sync",
     "test": "node --experimental-strip-types --test pipeline/extract.test.ts"
   },

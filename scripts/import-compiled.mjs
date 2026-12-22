@@ -1,0 +1,406 @@
+#!/usr/bin/env node
+/**
+ * Idempotent import of compiled CSV rows.
+ * Keeps source_url, source name and retrieved_date. Does not sign pipeline prices.
+ * A single published figure is stored as an amount. A range stays a range.
+ * A price with no currency symbol is kept as published text and is not turned into MYR.
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const compiledDir = join(root, "data", "compiled");
+const storeDir = "/cursor/stores/bot/wedbasket-data";
+
+const FILES = [
+  "01_hotel_ballroom_wedding_packages.csv",
+  "02_chinese_restaurant_banquet_packages.csv",
+  "03_church_wedding_fees.csv",
+  "04_bridal_studio_photographer_packages.csv",
+  "05_wedding_car_rental.csv",
+  "06_tea_ceremony_guo_da_li.csv",
+  "07_venue_capacities.csv",
+];
+
+const KNOWN_SLUGS = {
+  "InterContinental Kuala Lumpur": "intercontinental-kuala-lumpur",
+  "Pullman Kuala Lumpur City Centre": "pullman-kuala-lumpur-city-centre",
+  "One World Hotel": "one-world-hotel",
+  "Renaissance Kuala Lumpur Hotel & Convention Centre": "renaissance-kuala-lumpur",
+  "Hao Xiang Chi": "hao-xiang-chi-pudu",
+};
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i += 1;
+      } else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (ch === "\n") {
+      row.push(cell);
+      if (row.some((value) => value !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else if (ch !== "\r") cell += ch;
+  }
+  if (cell || row.length) {
+    row.push(cell);
+    if (row.some((value) => value !== "")) rows.push(row);
+  }
+  const header = rows.shift();
+  return rows.map((values) => Object.fromEntries(header.map((key, index) => [key, values[index] ?? ""])));
+}
+
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 80);
+}
+
+function stableId(parts) {
+  return createHash("sha256").update(parts.join("|")).digest("hex").slice(0, 16);
+}
+
+function readCompiled(name) {
+  const local = join(compiledDir, name);
+  const store = join(storeDir, name);
+  const path = existsSync(store) ? store : local;
+  if (!existsSync(path)) throw new Error(`missing ${name}`);
+  return parseCsv(readFileSync(path, "utf8"));
+}
+
+function numbersIn(text) {
+  return [...text.matchAll(/(?:RM|MYR)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/gi)].map((match) => Number(match[1].replace(/,/g, "")));
+}
+
+function parsePrice(text) {
+  const published = (text || "").trim();
+  const currencyPrinted = /(?:RM|MYR)/i.test(published);
+  const range = published.match(/(?:RM|MYR)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*[–-]\s*(?:RM|MYR)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i);
+  const found = numbersIn(published);
+  const fromPrice = /\b(from|starting at|starts from|ranging from)\b/i.test(published);
+  let basis = "as_printed";
+  if (/\bnett\b/i.test(published)) basis = "nett";
+  else if (/\+\+/.test(published)) basis = "plus_plus";
+  else if (/\+/.test(published)) basis = "plus";
+  if (range && currencyPrinted) {
+    return {
+      priceAsPublished: published,
+      amount: null,
+      amountHigh: null,
+      rangeLow: Number(range[1].replace(/,/g, "")),
+      rangeHigh: Number(range[2].replace(/,/g, "")),
+      currency: "MYR",
+      fromPrice,
+      basis,
+    };
+  }
+  if (currencyPrinted && found.length === 1) {
+    return { priceAsPublished: published, amount: found[0], amountHigh: null, rangeLow: null, rangeHigh: null, currency: "MYR", fromPrice, basis };
+  }
+  return {
+    priceAsPublished: published,
+    amount: null,
+    amountHigh: null,
+    rangeLow: null,
+    rangeHigh: null,
+    currency: currencyPrinted ? "MYR" : null,
+    fromPrice,
+    basis,
+  };
+}
+
+function unitOf(text) {
+  const value = (text || "").toLowerCase();
+  if (value.includes("per person") || value.includes("per pax")) return "per_person";
+  if (value.includes("per table")) return "per_table";
+  if (value.includes("per hour")) return "package";
+  if (value.includes("per day")) return "package";
+  return "package";
+}
+
+function areaOf(text) {
+  const value = (text || "").toLowerCase();
+  if (value.includes("petaling") || value.includes("puchong") || value.includes("selangor") || value.includes("subang") || value.includes("shah alam") || value.includes("klang")) {
+    if (value.includes("puchong")) return "puchong";
+    if (value.includes("petaling")) return "petaling-jaya";
+    return "selangor";
+  }
+  if (value.includes("putrajaya")) return "putrajaya";
+  if (!value || value.includes("not stated") || value.includes("malaysia")) return "klang-valley";
+  return "kuala-lumpur";
+}
+
+function provisional(venue, notes) {
+  const blob = `${venue} ${notes}`.toLowerCase();
+  return blob.includes("shangri-la") || blob.includes("four seasons") || blob.includes("pavilion hotel") || blob.includes("http 403");
+}
+
+function sourceName(url, fallback) {
+  try {
+    return `${fallback} · ${new URL(url).hostname}`;
+  } catch {
+    return fallback;
+  }
+}
+
+function vendorRecord(name, category, kind, areaText, website, summary) {
+  const slug = KNOWN_SLUGS[name] || slugify(name);
+  return {
+    slug,
+    name,
+    category,
+    areaSlug: areaOf(areaText),
+    city: areaText || "Kuala Lumpur",
+    website: website || "",
+    summaryEn: summary,
+    summaryZh: `${name} 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。`,
+    sourceIds: [],
+    venueKind: kind,
+  };
+}
+
+function packageRecord(row, vendorSlug, name, priceText, unitText, sourceLabel, extra) {
+  const price = parsePrice(priceText);
+  const id = `compiled-${stableId([vendorSlug, name, priceText, row.source_url, row.retrieved_date])}`;
+  return {
+    id,
+    vendorSlug,
+    key: slugify(name) || id,
+    name,
+    amount: price.amount,
+    amountHigh: price.rangeHigh,
+    rangeLow: price.rangeLow,
+    rangeHigh: price.rangeHigh,
+    priceAsPublished: price.priceAsPublished,
+    currency: price.currency || "MYR",
+    currencyPrinted: Boolean(price.currency),
+    unit: unitOf(unitText),
+    unitAsPublished: unitText || "",
+    basis: price.basis,
+    fromPrice: price.fromPrice,
+    inclusions: extra.inclusions ? extra.inclusions.split(";").map((item) => item.trim()).filter(Boolean) : [],
+    observedAt: row.retrieved_date,
+    sourceId: `compiled-${stableId([row.source_url])}`,
+    sourceUrl: row.source_url,
+    sourceName: sourceName(row.source_url, sourceLabel),
+    snapshotSha: "",
+    reviewStatus: "approved",
+    stale: false,
+    taxNote: row.tax_service_charge_note || "",
+    notes: extra.notes || row.notes || "",
+    tags: extra.tags || [],
+    provisional: Boolean(extra.provisional),
+    secondary: Boolean(extra.secondary),
+    brochureYear: extra.brochureYear || "",
+  };
+}
+
+function main() {
+  const vendors = new Map();
+  const packages = [];
+  const sources = new Map();
+  const capacities = [];
+  const churchFees = [];
+
+  function addSource(url, retrieved, label) {
+    const id = `compiled-${stableId([url])}`;
+    if (!sources.has(id)) {
+      sources.set(id, { id, name: sourceName(url, label), url, fetchedAt: `${retrieved}T00:00:00Z`, sha256: "", bytes: 0, status: 0, robotsNotes: "Compiled row. Source URL and retrieval date supplied with the row." });
+    }
+    return id;
+  }
+
+  function addVendor(record) {
+    if (!vendors.has(record.slug)) vendors.set(record.slug, record);
+    return vendors.get(record.slug);
+  }
+
+  for (const row of readCompiled(FILES[0])) {
+    const provisionalRow = provisional(row.venue, row.notes);
+    const vendor = addVendor(
+      vendorRecord(
+        row.venue,
+        "banquet",
+        "hotel",
+        row.area,
+        row.source_url,
+        `${row.venue} wedding packages compiled from the venue’s published sheet. Prices are copied as published.`,
+      ),
+    );
+    const sourceId = addSource(row.source_url, row.retrieved_date, row.venue);
+    vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
+    const brochureYear = /One World/i.test(row.venue) ? "2025" : "";
+    packages.push(
+      packageRecord(row, vendor.slug, row.package_name, row.price_as_published, row.price_unit, row.venue, {
+        inclusions: row.inclusions,
+        notes: [row.notes, row.valid_dates && row.valid_dates !== "not stated" ? row.valid_dates : "", row.minimum_booking, brochureYear ? "Brochure year 2025." : "", provisionalRow ? "Provisional: the brochure blocked direct download and was read through a fetch tool." : ""].filter(Boolean).join(" "),
+        tags: ["compiled", row.wedding_type, provisionalRow ? "provisional" : "", brochureYear ? "brochure-2025" : ""].filter(Boolean),
+        provisional: provisionalRow,
+        brochureYear,
+      }),
+    );
+  }
+
+  for (const row of readCompiled(FILES[1])) {
+    const secondary = /secondary/i.test(row.source_type);
+    const vendorName = row.outlet_or_location ? `${row.venue} · ${row.outlet_or_location}` : row.venue;
+    const vendor = addVendor(
+      vendorRecord(
+        vendorName,
+        "banquet",
+        "restaurant",
+        row.outlet_or_location || "Kuala Lumpur",
+        row.source_url,
+        secondary
+          ? `${row.venue} appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.`
+          : `${row.venue} banquet packages compiled from the restaurant’s own published brochure.`,
+      ),
+    );
+    vendor.secondary = secondary;
+    const sourceId = addSource(row.source_url, row.retrieved_date, secondary ? "The Wedding Notebook" : row.venue);
+    vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
+    packages.push(
+      packageRecord(row, vendor.slug, row.package_name || row.venue, row.price_as_published, row.price_unit, secondary ? "The Wedding Notebook secondary guide" : row.venue, {
+        inclusions: row.inclusions,
+        notes: [row.notes, row.source_type, secondary ? "Secondary source. Kept separate from the venue’s own published prices." : ""].filter(Boolean).join(" "),
+        tags: ["compiled", "restaurant", secondary ? "secondary" : "own-brochure"],
+        secondary,
+      }),
+    );
+  }
+
+  for (const row of readCompiled(FILES[2])) {
+    addSource(row.source_url, row.retrieved_date, row.authority_or_venue);
+    churchFees.push({
+      id: `church-${stableId([row.fee_item, row.source_url])}`,
+      authority: row.authority_or_venue,
+      location: row.location,
+      item: row.fee_item,
+      priceAsPublished: row.fee_as_published,
+      appliesTo: row.applies_to,
+      taxNote: row.tax_service_charge_note,
+      sourceUrl: row.source_url,
+      sourceName: sourceName(row.source_url, row.authority_or_venue),
+      retrievedAt: row.retrieved_date,
+      notes: row.notes,
+    });
+  }
+
+  for (const row of readCompiled(FILES[3])) {
+    const vendor = addVendor(
+      vendorRecord(row.vendor, "bridal", "studio", row.location, row.source_url, `${row.vendor} packages compiled from the vendor’s own published page.`),
+    );
+    const sourceId = addSource(row.source_url, row.retrieved_date, row.vendor);
+    vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
+    const currencyMissing = !/(?:RM|MYR)/i.test(row.price_as_published);
+    packages.push(
+      packageRecord(row, vendor.slug, row.package_or_item, row.price_as_published, "package", row.vendor, {
+        inclusions: row.inclusions,
+        notes: [row.notes, row.original_or_other_price_as_published, currencyMissing ? "Currency symbol not printed on the source page." : ""].filter(Boolean).join(" "),
+        tags: ["compiled", row.category, currencyMissing ? "currency-not-printed" : ""].filter(Boolean),
+      }),
+    );
+  }
+
+  for (const row of readCompiled(FILES[4])) {
+    const vendor = addVendor(vendorRecord(row.provider, "bridal", "car", row.base, row.source_url, `${row.provider} wedding and family car rates compiled from the provider’s published page.`));
+    vendor.category = "banquet";
+    vendor.venueKind = "car";
+    const sourceId = addSource(row.source_url, row.retrieved_date, row.provider);
+    vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
+    packages.push(
+      packageRecord(row, vendor.slug, `${row.car} · ${row.service_type}`, row.price_as_published, row.price_unit, row.provider, {
+        inclusions: row.minimum_or_conditions,
+        notes: [row.notes, row.seats ? `${row.seats} seats` : ""].filter(Boolean).join(" "),
+        tags: ["compiled", "car", row.price_unit],
+      }),
+    );
+  }
+
+  for (const row of readCompiled(FILES[5])) {
+    const vendor = addVendor(vendorRecord(row.vendor, "bridal", "gift", row.location, row.source_url, `${row.vendor} published prices for guo da li, hui li or tea-ceremony items.`));
+    vendor.venueKind = /tea/i.test(row.category) ? "tea" : "gift";
+    const sourceId = addSource(row.source_url, row.retrieved_date, row.vendor);
+    vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
+    packages.push(
+      packageRecord(row, vendor.slug, row.item, row.price_as_published, "package", row.vendor, {
+        inclusions: row.contents_or_inclusions,
+        notes: [row.notes, row.other_price_as_published, row.minimum_order, row.category].filter(Boolean).join(" "),
+        tags: ["compiled", row.category],
+      }),
+    );
+  }
+
+  for (const row of readCompiled(FILES[6])) {
+    addSource(row.source_url, row.retrieved_date, row.venue);
+    capacities.push({
+      id: `cap-${stableId([row.venue, row.space, row.source_url, row.capacity_as_published])}`,
+      venue: row.venue,
+      space: row.space,
+      location: row.location,
+      capacityTables: row.capacity_tables,
+      capacityPax: row.capacity_pax,
+      capacityAsPublished: row.capacity_as_published,
+      setup: row.setup,
+      sourceUrl: row.source_url,
+      sourceName: sourceName(row.source_url, row.venue),
+      retrievedAt: row.retrieved_date,
+      notes: row.notes,
+    });
+  }
+
+  const grandHyatt = capacities.find((row) => /Grand Hyatt/i.test(row.venue));
+  if (grandHyatt) {
+    addVendor(
+      vendorRecord(
+        "Grand Hyatt Kuala Lumpur",
+        "banquet",
+        "hotel",
+        grandHyatt.location,
+        grandHyatt.sourceUrl,
+        "Grand Hyatt Kuala Lumpur has a published capacity figure. No package price was collected.",
+      ),
+    );
+  }
+
+  const payload = {
+    importedAt: new Date().toISOString(),
+    rowCounts: {
+      hotels: readCompiled(FILES[0]).length,
+      restaurants: readCompiled(FILES[1]).length,
+      church: churchFees.length,
+      bridal: readCompiled(FILES[3]).length,
+      cars: readCompiled(FILES[4]).length,
+      teaAndGifts: readCompiled(FILES[5]).length,
+      capacities: capacities.length,
+    },
+    vendors: [...vendors.values()],
+    packages,
+    sources: [...sources.values()],
+    churchFees,
+    capacities,
+  };
+  writeFileSync(join(root, "data", "compiled.json"), JSON.stringify(payload, null, 2));
+  console.log(
+    `imported hotels ${payload.rowCounts.hotels} restaurants ${payload.rowCounts.restaurants} church ${payload.rowCounts.church} bridal ${payload.rowCounts.bridal} cars ${payload.rowCounts.cars} tea ${payload.rowCounts.teaAndGifts} capacities ${payload.rowCounts.capacities} vendors ${payload.vendors.length} packages ${payload.packages.length}`,
+  );
+}
+
+main();

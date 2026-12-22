@@ -1,5 +1,5 @@
 export function siteUrl(): string {
-  const raw = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:4173";
+  const raw = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://wedbasket-preview.chin-gabriel.workers.dev";
   return raw.replace(/\/$/, "");
 }
 

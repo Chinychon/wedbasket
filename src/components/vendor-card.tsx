@@ -8,6 +8,10 @@ import { basisLabel, money, unitLabel, unsourcedLabel } from "@/lib/money";
 
 export type CardPrice = {
   amount: number | null;
+  priceAsPublished?: string;
+  provisional?: boolean;
+  secondary?: boolean;
+  brochureYear?: string;
   basis: "nett" | "plus_plus" | "plus" | "before_tax" | "as_printed";
   unit: "per_table" | "per_person" | "package";
   fromPrice: boolean;
@@ -38,7 +42,16 @@ export function VendorCard({
         <h2>{name}</h2>
         <span className="meta">{areaName(area, locale)}</span>
       </header>
-      {!price || price.amount == null ? (
+      {price?.priceAsPublished ? (
+        <p className="price">
+          <strong>{price.priceAsPublished}</strong>
+          <em>
+            {price.provisional ? (locale === "zh" ? "暂定" : "provisional") : ""}
+            {price.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : ""}
+            {price.brochureYear ? ` ${locale === "zh" ? "手册" : "brochure"} ${price.brochureYear}` : ""}
+          </em>
+        </p>
+      ) : !price || price.amount == null ? (
         <p className="price">
           <strong>{unsourcedLabel(locale)}</strong>
         </p>

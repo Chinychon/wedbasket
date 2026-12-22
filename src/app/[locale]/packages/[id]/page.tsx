@@ -8,10 +8,12 @@ import { packageEssay } from "@/lib/venue-essay";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() {
-  return catalog().packages.flatMap((pkg) => [
-    { locale: "en", id: pkg.id },
-    { locale: "zh", id: pkg.id },
-  ]);
+  return catalog()
+    .packages.filter((pkg) => !pkg.id.startsWith("compiled-"))
+    .flatMap((pkg) => [
+      { locale: "en", id: pkg.id },
+      { locale: "zh", id: pkg.id },
+    ]);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {

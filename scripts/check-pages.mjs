@@ -101,7 +101,7 @@ try {
   writeFileSync(sitemapPath, sitemap);
   writeFileSync(
     join(root, "sitemap-index.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>/sitemap.xml</loc></sitemap></sitemapindex>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${(process.env.SITE_URL || "https://wedbasket-preview.chin-gabriel.workers.dev").replace(/\/$/, "")}/sitemap.xml</loc></sitemap></sitemapindex>\n`,
   );
 } catch {
   // sitemap is optional during a partial build

@@ -37,7 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...locales.flatMap((locale) => areas.map((area) => canonical(`/${locale}/banquets/${area}/`))),
     ...locales.flatMap((locale) => bands.map((band) => canonical(`/${locale}/prices/${band}/`))),
     ...locales.flatMap((locale) => catalog().vendors.map((vendor) => canonical(`/${locale}/vendors/${vendor.slug}/`))),
-    ...locales.flatMap((locale) => catalog().packages.map((pkg) => canonical(`/${locale}/packages/${pkg.id}/`))),
+    ...locales.flatMap((locale) =>
+      catalog()
+        .packages.filter((pkg) => !pkg.id.startsWith("compiled-"))
+        .map((pkg) => canonical(`/${locale}/packages/${pkg.id}/`)),
+    ),
   ];
   return urls.map((url) => ({ url, changeFrequency: "weekly", priority: url.endsWith("/en/") || url.endsWith("/zh/") ? 1 : 0.6 }));
 }

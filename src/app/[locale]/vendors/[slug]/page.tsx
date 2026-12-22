@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/directory";
 import { CreditLine, Essay, PriceBlock } from "@/components/site";
 import { areaName } from "@/lib/areas";
-import { catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
+import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { venueEssay } from "@/lib/venue-essay";
@@ -56,6 +56,36 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       <h1>{vendor.name}</h1>
       <p className="note">{t.notAQuote}</p>
       <Essay paragraphs={venueEssay(vendor, locale)} />
+      {vendor.secondary ? (
+        <p className="note">
+          {locale === "zh"
+            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价。"
+            : "The figures on this page come from The Wedding Notebook, a secondary guide. They are price ranges, not the restaurant’s own package prices."}
+        </p>
+      ) : null}
+      {locale === "zh" ? (
+        <p>
+          {vendor.name} 的中文页与英文页读同一份公开文件。价格按原文显示，税项不改写。若这一页标了暂定、手册年份或二手来源，那些标记优先于金额。没有印出的费用保持空白。这一页不是报价，也不是评价。
+        </p>
+      ) : null}
+      {packages.some((pkg) => pkg.provisional) ? (
+        <p className="note">
+          {locale === "zh"
+            ? "暂定：手册无法直接下载，内容经读取工具取得。价格仍按原文显示，并附出处。"
+            : "Provisional: the brochure blocked a direct download and was read through a fetch tool. The price is still shown as published, with its source."}
+        </p>
+      ) : null}
+      {packages.some((pkg) => pkg.brochureYear) ? (
+        <p className="note">{locale === "zh" ? "手册年份：2025。这份手册可能已被取代。" : "Brochure year: 2025. This brochure may have been superseded."}</p>
+      ) : null}
+      {capacities()
+        .filter((row) => vendor.name.startsWith(row.venue) || row.venue.startsWith(vendor.name.split(" · ")[0]))
+        .map((row) => (
+          <p className="note" key={row.id}>
+            {row.space}: {row.capacityAsPublished}. {locale === "zh" ? "出处" : "Source"}: {row.sourceName}. {row.sourceUrl}.{" "}
+            {locale === "zh" ? "读取于" : "Retrieved"} {row.retrievedAt}.
+          </p>
+        ))}
       <div className="inline-actions">
         <Link className="btn seal" href={`/${locale}/enquire/`}>
           {t.enquire}
@@ -70,7 +100,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
             <div className="split">
               <div>
                 <h3>
-                  <Link href={`/${locale}/packages/${pkg.id}/`}>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</Link>
+                  {pkg.id.startsWith("compiled-") ? (
+                    locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name
+                  ) : (
+                    <Link href={`/${locale}/packages/${pkg.id}/`}>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</Link>
+                  )}
                 </h3>
                 <PriceBlock pkg={pkg} locale={locale} />
               </div>

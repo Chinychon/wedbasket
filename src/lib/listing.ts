@@ -4,8 +4,14 @@ import type { CardPrice } from "@/components/vendor-card";
 
 export function leadFor(vendor: Vendor): PackagePrice | null {
   const packages = catalog()
-    .packages.filter((pkg) => pkg.vendorSlug === vendor.slug && pkg.amount != null && !pkg.tags.includes("outstation"))
-    .sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0));
+    .packages.filter(
+      (pkg) =>
+        pkg.vendorSlug === vendor.slug &&
+        (pkg.amount != null || Boolean(pkg.priceAsPublished)) &&
+        !pkg.tags.includes("outstation") &&
+        !pkg.secondary,
+    )
+    .sort((a, b) => (a.amount ?? a.rangeLow ?? Number.MAX_SAFE_INTEGER) - (b.amount ?? b.rangeLow ?? Number.MAX_SAFE_INTEGER));
   const tables = packages.filter((pkg) => pkg.unit === "per_table");
   return (vendor.category === "banquet" && tables.length ? tables : packages)[0] ?? null;
 }
@@ -15,6 +21,10 @@ export function cardFor(pkg: PackagePrice | null): CardPrice {
   const source = sourceFor(pkg);
   return {
     amount: pkg.amount,
+    priceAsPublished: pkg.priceAsPublished,
+    provisional: pkg.provisional,
+    secondary: pkg.secondary,
+    brochureYear: pkg.brochureYear,
     basis: pkg.basis,
     unit: pkg.unit,
     fromPrice: pkg.fromPrice,
