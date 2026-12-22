@@ -25,6 +25,18 @@ export type CardPrice = {
   retrievedAt: string;
 } | null;
 
+function CardName({ name }: { name: string }) {
+  return name.split(/(\s+)/).map((part, index) =>
+    part.includes("-") ? (
+      <span className="nowrap" key={`${part}-${index}`}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function VendorCard({
   locale,
   name,
@@ -43,7 +55,9 @@ export function VendorCard({
     <Link className="vendor-card" href={href}>
       <header>
         <span className="meta">{areaName(area, locale)}</span>
-        <h2>{name}</h2>
+        <h2>
+          <CardName name={name} />
+        </h2>
       </header>
       <CardPriceLine price={price} locale={locale} />
       {price ? (

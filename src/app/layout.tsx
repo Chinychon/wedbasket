@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Noto_Sans_SC, Noto_Serif_SC, Outfit } from "next/font/google";
+import { HtmlLang } from "@/components/html-lang";
 import { allowIndex, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -36,8 +37,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${serifZh.variable} ${sansZh.variable}`}>
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${serifZh.variable} ${sansZh.variable}`}>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.lang=(location.pathname==='/zh'||location.pathname.indexOf('/zh/')===0)?'zh-Hans':'en';",
+          }}
+        />
+        <HtmlLang />
+        {children}
+      </body>
     </html>
   );
 }
