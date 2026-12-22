@@ -20,7 +20,7 @@ const en = {
   how: "How a price is filed",
   howLede: "A figure appears only after the saved file contains it and the extraction is signed.",
   steps: [
-    ["File the sheet", "The pipeline saves the vendor’s own page or PDF, the URL, and the date. A number that is not in the file is not published."],
+    ["File the sheet", "We save the vendor’s own page or PDF, the URL, and the date. A number that is not in the file is not published."],
     ["Compare like for like", "Nett is not ++. A per-person menu is not a table price. The printed minimum sits beside the figure."],
     ["Read the source", "Every priced row shows the source name, the URL, and the retrieval date. Unsourced venues say Price not yet sourced."],
   ] as [string, string][],
@@ -106,7 +106,7 @@ const zh = {
   how: "价格如何入档",
   howLede: "只有保存的文件里有这个数字，并且提取结果已经签署，价格才会出现。",
   steps: [
-    ["存下原件", "流程保存商家自己的网页或 PDF、网址和日期。文件里没有的数字不会公布。"],
+    ["存下原件", "我们保存商家自己的网页或 PDF、网址和日期。文件里没有的数字不会公布。"],
     ["按同样口径比较", "净价不是 ++。每位菜单不是每席价格。印出的最低席数写在数字旁边。"],
     ["阅读出处", "每一条已标价记录都写出出处名称、网址和读取日期。没有出处的场地写「价格尚未找到出处」。"],
   ],

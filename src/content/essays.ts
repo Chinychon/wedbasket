@@ -9,14 +9,14 @@ export const ESSAYS: Record<string, Essay> = {
       "The useful comparison is rarely the headline ringgit. A nett figure already includes the tax the hotel chose to fold in. A plus or plus-plus figure does not. Pullman’s dinner sheets print a table price and then say an extra 8% service tax applies. EQ’s Conservatory menus are priced per person, with a minimum of 100 persons, while the same hotel’s Diamond Ballroom menus are priced per table of ten. Those are different units. WedBasket does not convert one into the other, and it does not invent a nett equivalent for a ++ price.",
       "Dates matter as much as the amount. Marriott’s Malaysia weddings showcase printed several from-prices beside a two-day event in April 2026. That event date has passed, so those showcase figures stay on the site and are marked as past the printed date. Le Méridien’s ROM package is a different line on the same showcase: a per-person solemnisation price with a printed end date in 2027. A dinner discount on that page is not turned into a dinner price, because the original dinner price is not printed.",
       "Bridal studios are a separate list. Sorot Studio, Ketvondee Studio and Unplanned Moments each print pre-wedding packages on their own pages. Destination work that the studio says is quoted separately stays unsourced. Church fees, tea-ceremony sets, guo da li gift baskets and wedding cars are real parts of a Malaysian wedding, and they have their own pages. Those pages explain common practice in ordinary language. They do not invent a parish donation, a tea-set hire fee, or a car rate.",
-      "Every priced row on this site carries the source name, the source URL, and the date the file was read. The pipeline keeps the raw file. A later change to that file drops the earlier approval until a person signs the new extraction. That is slower than copying a figure from a search snippet, and it is the point of the index.",
+      "Every priced row on this site carries the source name, the source URL, and the date the file was read. We keep the saved page. If that page later changes, the earlier figure stays off the index until someone checks the new page. That is slower than copying a figure from a search snippet, and it is the point of the index.",
     ],
     zh: [
       "婚篮 WedBasket 是巴生谷婚礼价格索引。第一批档案是中式婚宴：酒店宴会厅，以及一家印出每席价格的中餐厅。数字只在商家自己的网页或 PDF 里出现时才写上本站。如果酒店介绍了配套却没有印价格，场地仍列出，价格一行写「价格尚未找到出处」。",
       "真正能比较的，往往不是标题上的令吉。净价已经把酒店选择计入的税算进去。加号或双加号还没有。Pullman 的晚宴价目印了每席价格，并写明另加 8% 服务税。EQ 的 Conservatory 按位计价，最低 100 人；同一酒店的 Diamond 宴会厅按十人一席计价。这是两种单位。婚篮不做换算，也不会替 ++ 价格编一个净价。",
       "日期和金额一样重要。万豪马来西亚婚宴展示页把若干起价印在 2026 年 4 月一场两日活动旁边。活动日期已过，这些展示价仍留在站上，并标明已过印刷日期。同一页上 Le Méridien 的注册婚礼是另一行：每人价格，有效期印到 2027 年。晚宴折扣不会被写成晚宴价格，因为原价没有印出。",
       "婚纱摄影是另一份名单。Sorot Studio、Ketvondee Studio 与 Unplanned Moments 都在自己的页面印了婚纱配套。摄影室写明另行报价的外地拍摄，保持未找到出处。教堂费用、敬茶配套、过大礼礼篮和婚车都是马来西亚婚礼里真实的部分，各有自己的页面。这些页面用平常的话说明常见做法，不会编造堂区奉献、茶具租金或车资。",
-      "本站每一条已标价记录都带着出处名称、网址和读取日期。流程保存原文。文件一变，原先的核对就失效，直到有人重新签署。这比从搜索摘要抄一个数字慢，而这正是这份索引要做的事。",
+      "本站每一条已标价记录都带着出处名称、网址和读取日期。我们保存商家原来的页面。页面若后来改了，原先的数字先不继续当作现行价格，直到有人重新核对新页面。这比从搜索摘要抄一个数字慢，而这正是这份索引要做的事。",
     ],
   },
   banquets: {
@@ -65,13 +65,13 @@ export const ESSAYS: Record<string, Essay> = {
     en: [
       "Pre-wedding photography in Kuala Lumpur is sold as a session package more often than as an hourly studio rate. The three studios on this list each publish a page with a starting price or a fixed package price. Sorot Studio prints a single-location from-price and a dual-location from-price, and says destination sessions are quoted separately. Ketvondee Studio prints an indoor from-price and an outdoor from-price. Unplanned Moments prints three 2026 packages and two Malaysia outstation fees.",
       "Those packages are not interchangeable. A from-price is a floor the studio printed, not a promise that every location, outfit count, or hour is included. Unplanned Moments names wardrobe arrangements, including packages that use gowns from That White Dress. That is a printed inclusion, not a separate gown-shop price. Standalone gown hire is a later category and has no sourced fee yet.",
-      "Photographers who work only through Instagram, or who publish a gallery without a price, are not on this list. WedBasket does not estimate a session fee from a portfolio. If a studio later prints a price, the pipeline can file that page. Until then the honest line is that the price is not yet sourced.",
+      "Photographers who work only through Instagram, or who publish a gallery without a price, are not on this list. WedBasket does not estimate a session fee from a portfolio. If a studio later prints a price, we save that page and show the figure with its source. Until then the honest line is that the price is not yet sourced.",
       "The bridal list is also the photographer list. There is no second directory of the same three studios under another heading. A couple looking for a photographer and a couple looking for a pre-wedding package are reading the same sourced sheets.",
     ],
     zh: [
       "吉隆坡的婚纱摄影，更常按拍摄配套出售，而不是按摄影棚钟点。名单上的三家摄影室都在自己的页面公布了起价或固定配套价。Sorot Studio 印了单场景起价和双场景起价，并写外地拍摄另行报价。Ketvondee Studio 印了室内起价和室外起价。Unplanned Moments 印了三款 2026 年配套，以及两项马来西亚境内的外地费用。",
       "这些配套不能互换。起价是摄影室印出的下限，不是保证每个场景、每套衣服或每个小时都包括在内。Unplanned Moments 写了服装安排，其中有使用 That White Dress 礼服的配套。那是印出的包含项目，不是独立礼服店的价格。单独租礼服是后面的类别，目前还没有找到出处的费用。",
-      "只在 Instagram 接洽、或只放作品集而不印价格的摄影师，不在这份名单上。婚篮不会从作品集估计拍摄费。若摄影室日后印出价格，流程可以收录该页。在那之前，老实的写法是价格尚未找到出处。",
+      "只在 Instagram 接洽、或只放作品集而不印价格的摄影师，不在这份名单上。婚篮不会从作品集估计拍摄费。若摄影室日后印出价格，我们会保存该页，并连同出处一起列出。在那之前，老实的写法是价格尚未找到出处。",
       "婚纱名单也是摄影师名单。同样三家摄影室不会在另一个标题下再做一份名录。找摄影师的新人和找婚纱配套的新人，读的是同一批已找到出处的价目。",
       "后来入档的还有 ME Studio、Stories、Mon Cheri Signature Bridal、Zest Studio 和 Amlicia Makeup Hair。这些价格按各家页面原文列出。Amlicia 的页面没有印货币符号，因此本站不把那些数字改写成令吉。Zest Studio 的价目页没有写地点。原价和现价若同时印出，两行都保留，不把折扣自行算成另一个价格。",
     ],

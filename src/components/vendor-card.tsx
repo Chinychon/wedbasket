@@ -23,6 +23,12 @@ export type CardPrice = {
   retrievedAt: string;
 } | null;
 
+function splitPublished(text: string): { amount: string; unit: string } {
+  const match = text.match(/^(.*?)(\s+(?:(?:nett|NETT)\s+)?(?:per\s+(?:person|table|pax|box|hour)|PER TABLE\b.*|an hour))$/i);
+  if (!match || !match[1].trim()) return { amount: text, unit: "" };
+  return { amount: match[1].trim(), unit: match[2].trim() };
+}
+
 export function VendorCard({
   locale,
   name,
@@ -44,8 +50,10 @@ export function VendorCard({
         <span className="meta">{areaName(area, locale)}</span>
       </header>
       {price?.priceAsPublished ? (
-        <p className={price.priceAsPublished.length > 28 ? "price price-long" : "price"}>
-          <strong>{price.priceAsPublished}</strong>
+        <p className="price">
+          <span className="from">{"\u00a0"}</span>
+          <strong>{splitPublished(price.priceAsPublished).amount}</strong>
+          {splitPublished(price.priceAsPublished).unit ? <em>{splitPublished(price.priceAsPublished).unit}</em> : null}
           <em>
             {price.provisional ? (locale === "zh" ? "暂定" : "provisional") : ""}
             {price.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : ""}
@@ -54,28 +62,30 @@ export function VendorCard({
         </p>
       ) : !price || price.amount == null ? (
         <p className="price">
+          <span className="from">{"\u00a0"}</span>
           <strong>{unsourcedLabel(locale)}</strong>
         </p>
       ) : (
         <p className="price">
-          {price.fromPrice ? <span className="from">{t.from}</span> : null}
-          <strong>{money(price.amount)}</strong>
-          <em>
-            {basisLabel(price.basis, locale)} · {unitLabel(price.unit, locale)}
-          </em>
+          <span className="from">{price.fromPrice ? t.from : "\u00a0"}</span>
+          <strong>
+            {money(price.amount)}
+            {price.basis === "plus" ? "+" : ""}
+            {price.basis === "plus_plus" ? "++" : ""}
+          </strong>
+          {price.basis === "plus" || price.basis === "plus_plus" ? null : <em>{basisLabel(price.basis, locale)}</em>}
+          <em>{unitLabel(price.unit, locale)}</em>
           {price.stale ? <span className="stale">{t.stale}</span> : null}
         </p>
       )}
-      {price ? (
-        <p className="cite">
-          {t.source}: {price.sourceName}. {price.sourceUrl ? <SourceLink url={price.sourceUrl} /> : null}. {t.retrieved} {price.retrievedAt}.
-        </p>
-      ) : null}
-      {price?.minTables ? (
-        <p className="meta">
-          {t.minTables}: {price.minTables}
-        </p>
-      ) : null}
+      <p className="cite">
+        {price ? (
+          <>
+            {t.source}: {price.sourceName}. {price.sourceUrl ? <SourceLink url={price.sourceUrl} /> : null}. {t.retrieved} {price.retrievedAt}.
+          </>
+        ) : null}
+      </p>
+      <p className="meta">{price?.minTables ? `${t.minTables}: ${price.minTables}` : ""}</p>
     </Link>
   );
 }
