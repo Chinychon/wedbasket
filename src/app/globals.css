@@ -211,11 +211,12 @@ h1, h2, h3, .price strong { font-variant-numeric: lining-nums; }
 
 /* "nett or ++" statement */
 .statement { padding: 5rem 0 4.5rem; background: var(--petal); }
-.statement-grid { display: grid; gap: 2.5rem; align-items: center; }
-.statement-lead { font-family: var(--serif); font-weight: 500; font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.25; margin: 0 0 1.2rem; max-width: 34rem; letter-spacing: -0.01em; }
-.statement-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.45em; margin: 0.4rem 0 1.6rem; font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: 1; color: var(--seal); }
-.statement-words .or { font-style: italic; font-size: 0.45em; color: var(--muted); }
-.meet { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.03em; margin: 0; color: var(--seal-deep); }
+.statement-head { max-width: 52rem; margin: 0 auto 2.6rem; text-align: center; }
+.statement-head .lede { margin: 0 auto; color: var(--muted); }
+.compare-pair { display: grid; gap: 1rem; max-width: 56rem; margin: 0 auto; }
+.compare-pair .hero-card { display: flex; flex-direction: column; }
+.compare-pair .text-link { margin-top: auto; padding-top: 0.6rem; }
+.compare-pair .hero-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.15; margin: 0.2rem 0 0.5rem; }
 .hero-card {
   padding: 1.4rem 1.4rem 1.5rem;
   background: var(--paper);
@@ -487,7 +488,7 @@ img, table, svg { max-width: 100%; }
   .hw3 { grid-column: 2 / 9; grid-row: 3; }
   .hero-lede { grid-column: 9 / 13; grid-row: 3; align-self: center; }
   .hero .hero-actions { grid-column: 9 / 13; grid-row: 4; }
-  .statement-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 4rem; }
+  .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
   .big-steps li { grid-template-columns: 5rem minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; padding: 2.2rem 0; }
   .mosaic { grid-template-columns: 1.4fr 1fr; }
   .tile.lead { grid-row: span 2; min-height: 29rem; }
@@ -558,7 +559,6 @@ img, table, svg { max-width: 100%; }
 .unsourced { color: var(--muted); font-weight: 500; }
 .source-host { color: var(--muted); }
 .essay-after { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-[lang="zh-Hans"] .statement-words .or { font-style: normal; }
 .inline-actions { margin-bottom: 1.4rem; }
 body > main.chooser { width: auto; margin: 0; padding-inline: max(var(--inset), calc((100% - var(--max)) / 2)); }
 .chooser h1 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -0.03em; }

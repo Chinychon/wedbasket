@@ -46,8 +46,22 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
       return true;
     })
     .slice(0, 6);
-  const lead = featured[0];
-  const leadVendor = data.vendors.find((vendor) => vendor.slug === lead?.vendorSlug);
+  // One current nett and one current ++ table price, set side by side.
+  const example = (basis: Basis, label: string) => {
+    const pkg = data.packages
+      .filter((item) => {
+        if (item.unit !== "per_table" || item.basis !== basis || item.amount == null) return false;
+        if (item.stale || item.secondary || item.provisional) return false;
+        const vendor = data.vendors.find((entry) => entry.slug === item.vendorSlug);
+        return Boolean(vendor && isBanquetVenue(vendor));
+      })
+      .sort((a, b) => a.amount! - b.amount!)[0];
+    const vendor = pkg && data.vendors.find((entry) => entry.slug === pkg.vendorSlug);
+    return pkg && vendor ? { pkg, vendor, label } : null;
+  };
+  const examples = [example("nett", t.nettCard), example("plus_plus", t.plusCard)].filter(
+    (item): item is NonNullable<typeof item> => item !== null,
+  );
   const groups = insightGroups().slice(0, 4);
   const top = groups[0]?.high || 1;
 
@@ -81,29 +95,24 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
         </span>
       </section>
       <section className="statement">
-        <div className="wrap statement-grid">
-          <div>
-            <p className="statement-lead reveal">{t.statement}</p>
-            <p className="statement-words reveal" aria-label={t.statementWords.join(" ")}>
-              {t.statementWords.map((word, index) => (
-                <span key={word} className={index === 1 ? "or" : undefined}>
-                  {word}
-                </span>
-              ))}
-            </p>
-            <p className="statement-lead reveal">{t.statementAsk}</p>
-            <h2 className="meet reveal">{t.meet}</h2>
+        <div className="wrap">
+          <div className="statement-head reveal">
+            <p className="kicker">{t.statementKicker}</p>
+            <h2 className="section-title">{t.statementTitle}</h2>
+            <p className="lede">{t.statementBody}</p>
           </div>
-          {lead && leadVendor ? (
-            <aside className="hero-card reveal">
-              <p className="kicker">{t.sampleKicker}</p>
-              <h2>{leadVendor.name}</h2>
-              <PriceBlock pkg={lead} locale={locale} />
-              <Link className="text-link" href={`/${locale}/vendors/${leadVendor.slug}/`}>
-                {t.view}
-              </Link>
-            </aside>
-          ) : null}
+          <div className="compare-pair">
+            {examples.map(({ pkg, vendor, label }) => (
+              <aside className="hero-card reveal" key={pkg.id}>
+                <p className="kicker">{label}</p>
+                <h3>{vendor.name}</h3>
+                <PriceBlock pkg={pkg} locale={locale} />
+                <Link className="text-link" href={`/${locale}/vendors/${vendor.slug}/`}>
+                  {t.view}
+                </Link>
+              </aside>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section">

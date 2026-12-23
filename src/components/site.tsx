@@ -95,7 +95,7 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
 
 // The pipeline's own "published as 'NETT'" note repeats the terms line and the printed text.
 function showTaxNote(note?: string | null) {
-  return Boolean(note) && !/published as\s+['"]/i.test(note ?? "");
+  return Boolean(note) && !/published as\s+['"]|suffix published/i.test(note ?? "");
 }
 
 export function Essay({ paragraphs }: { paragraphs: string[] }) {
