@@ -6,12 +6,12 @@ import { VendorCard } from "@/components/vendor-card";
 import { cardFor } from "@/lib/listing";
 import { insightGroups } from "@/components/directory";
 import { essay } from "@/content/essays";
-import { catalog } from "@/lib/catalog";
+import { catalog, isBanquetVenue } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { areaName } from "@/lib/areas";
-import { money } from "@/lib/money";
+import { basisLabel, money } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
-import type { Locale } from "@/lib/types";
+import type { Basis, Locale } from "@/lib/types";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -34,7 +34,11 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
   const data = catalog();
   const seen = new Set<string>();
   const featured = data.packages
-    .filter((pkg) => pkg.unit === "per_table" && pkg.amount != null && !pkg.stale)
+    .filter((pkg) => {
+      if (pkg.unit !== "per_table" || pkg.amount == null || pkg.stale || pkg.secondary || pkg.provisional) return false;
+      const vendor = data.vendors.find((item) => item.slug === pkg.vendorSlug);
+      return Boolean(vendor && isBanquetVenue(vendor));
+    })
     .sort((a, b) => a.amount! - b.amount!)
     .filter((pkg) => {
       if (seen.has(pkg.vendorSlug)) return false;
@@ -49,29 +53,58 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" aria-labelledby="hero-title">
         <Image className="hero-photo" src="/editorial/venue.jpg" alt="" fill priority sizes="100vw" />
         <div className="hero-shade" />
-        <div className="hero-copy">
-          <h1>{t.heroTitle}</h1>
-          <p className="lede">{t.heroLede}</p>
-          <div className="hero-actions">
-            <Link className="btn solid" href={`/${locale}/banquets/`}>
-              {t.compare}
-            </Link>
-            <Link className="btn ghost" href={`/${locale}/guides/prices/`}>
-              {t.guide}
-            </Link>
-          </div>
+        <h1 id="hero-title" className="hero-words">
+          {t.heroWords.map((word, index) => (
+            <span key={word} className={`hw hw${index + 1}`} style={{ animationDelay: `${120 + index * 140}ms` }}>
+              {word}{" "}
+            </span>
+          ))}
+        </h1>
+        <Link className="hero-media" href={`/${locale}/banquets/`}>
+          <Image src="/editorial/hands.jpg" alt="" fill sizes="(min-width: 760px) 36vw, 90vw" priority />
+          <span className="hero-media-label">{t.compare} ▸</span>
+        </Link>
+        <p className="hero-lede">{t.heroLede}</p>
+        <div className="hero-actions">
+          <Link className="btn solid" href={`/${locale}/banquets/`}>
+            {t.compare}
+          </Link>
+          <Link className="btn ghost" href={`/${locale}/guides/prices/`}>
+            {t.guide}
+          </Link>
         </div>
-        {lead && leadVendor ? (
-          <aside className="hero-card">
-            <p className="meta">{t.sampleKicker}</p>
-            <h2>{leadVendor.name}</h2>
-            <PriceBlock pkg={lead} locale={locale} />
-            <Link href={`/${locale}/vendors/${leadVendor.slug}/`}>{t.view}</Link>
-          </aside>
-        ) : null}
+        <span className="scroll-cue" aria-hidden="true">
+          {t.scroll}
+        </span>
+      </section>
+      <section className="statement">
+        <div className="wrap statement-grid">
+          <div>
+            <p className="statement-lead reveal">{t.statement}</p>
+            <p className="statement-words reveal" aria-label={t.statementWords.join(" ")}>
+              {t.statementWords.map((word, index) => (
+                <span key={word} className={index === 1 ? "or" : undefined}>
+                  {word}
+                </span>
+              ))}
+            </p>
+            <p className="statement-lead reveal">{t.statementAsk}</p>
+            <h2 className="meet reveal">{t.meet}</h2>
+          </div>
+          {lead && leadVendor ? (
+            <aside className="hero-card reveal">
+              <p className="kicker">{t.sampleKicker}</p>
+              <h2>{leadVendor.name}</h2>
+              <PriceBlock pkg={lead} locale={locale} />
+              <Link className="text-link" href={`/${locale}/vendors/${leadVendor.slug}/`}>
+                {t.view}
+              </Link>
+            </aside>
+          ) : null}
+        </div>
       </section>
       <section className="section">
         <div className="wrap ruled">
@@ -103,21 +136,21 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="wrap ruled">
+      <section className="section how">
+        <div className="wrap">
           <div className="section-head">
-            <h2 className="section-title">{t.how}</h2>
-            <p>{t.howLede}</p>
+            <p className="kicker">{t.how}</p>
+            <h2 className="section-title">{t.howLede}</h2>
           </div>
-          <div className="steps">
-            {t.steps.map(([title, body]) => (
-              <article className="step" key={title}>
+          <ol className="big-steps">
+            {t.steps.map(([title, body], index) => (
+              <li className="reveal" key={title}>
+                <span className="step-no">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </article>
+              </li>
             ))}
-          </div>
-          <Essay paragraphs={essay("home", locale)} />
+          </ol>
         </div>
       </section>
       <section className="section">
@@ -160,17 +193,36 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
             {groups.map((group) => (
               <div className="bar-row" key={`${group.area}-${group.basis}`}>
                 <strong>
-                  {areaName(group.area, locale)} · {group.basis} · {money(group.median)}
+                  {areaName(group.area, locale)} · {basisLabel(group.basis as Basis, locale)} · {money(group.median)}
                 </strong>
                 <div className="bar">
                   <i style={{ width: `${Math.max(8, (group.median / top) * 100)}%` }} />
                 </div>
                 <span className="meta">
-                  n={group.count} · {money(group.low)}–{money(group.high)}
+                  {group.count} {locale === "zh" ? "家" : group.count === 1 ? "venue" : "venues"} · {money(group.low)}–{money(group.high)}
                 </span>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="closing">
+        <Image className="closing-photo" src="/editorial/tables.jpg" alt="" fill sizes="100vw" />
+        <div className="closing-shade" />
+        <div className="closing-copy">
+          <p className="closing-words">
+            {t.closing.map((word) => (
+              <span key={word}>{word}</span>
+            ))}
+          </p>
+          <Link className="btn solid" href={`/${locale}/banquets/`}>
+            {t.compare}
+          </Link>
+        </div>
+      </section>
+      <section className="section home-notes">
+        <div className="wrap">
+          <Essay paragraphs={essay("home", locale)} />
         </div>
       </section>
     </>

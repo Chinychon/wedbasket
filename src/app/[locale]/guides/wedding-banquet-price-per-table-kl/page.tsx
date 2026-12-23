@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isBanquetVenue } from "@/lib/catalog";
 import { ListingBrowser } from "@/components/filters";
 import { Essay } from "@/components/site";
 import { essay } from "@/content/essays";
@@ -25,15 +26,17 @@ export default async function KeywordEn({ params }: LayoutProps<"/[locale]">) {
   return (
     <div className="page-hero">
       <h1>{locale === "zh" ? "吉隆坡婚宴每席价格" : "Wedding banquet price per table in KL"}</h1>
-      <Essay paragraphs={essay("banquets", locale)} />
       <p>
         <Link href="/zh/guides/jilongpo-hunyan-jiage/">吉隆坡婚宴价格一桌</Link>
       </p>
       <ListingBrowser
         locale={locale}
         areaLocked="kuala-lumpur"
-        rows={listingRows((vendor) => vendor.category === "banquet" && vendor.areaSlug === "kuala-lumpur")}
+        rows={listingRows((vendor) => isBanquetVenue(vendor) && vendor.areaSlug === "kuala-lumpur")}
       />
+      <section className="essay-after">
+        <Essay paragraphs={essay("banquets", locale)} />
+      </section>
     </div>
   );
 }

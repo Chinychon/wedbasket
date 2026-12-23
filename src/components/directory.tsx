@@ -1,4 +1,4 @@
-import { catalog } from "@/lib/catalog";
+import { catalog, isBanquetVenue } from "@/lib/catalog";
 
 export function median(values: number[]): number | null {
   if (!values.length) return null;
@@ -11,9 +11,9 @@ export function insightGroups() {
   const data = catalog();
   const groups = new Map<string, number[]>();
   for (const pkg of data.packages) {
-    if (pkg.amount == null || pkg.stale || pkg.unit !== "per_table") continue;
+    if (pkg.amount == null || pkg.stale || pkg.unit !== "per_table" || pkg.secondary || pkg.provisional) continue;
     const vendor = data.vendors.find((item) => item.slug === pkg.vendorSlug);
-    if (!vendor || vendor.category !== "banquet") continue;
+    if (!vendor || !isBanquetVenue(vendor)) continue;
     const key = `${vendor.areaSlug}|${pkg.basis}`;
     groups.set(key, [...(groups.get(key) ?? []), pkg.amount]);
   }
@@ -26,5 +26,6 @@ export function insightGroups() {
 }
 
 export function JsonLd({ data }: { data: unknown }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  // Escape "<" so a value can never close the script tag.
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }

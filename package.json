@@ -14,7 +14,7 @@
     "import:compiled": "node scripts/import-compiled.mjs",
     "sync": "node scripts/import-compiled.mjs && node scripts/sync-data.mjs",
     "predev": "npm run pipeline && npm run sync",
-    "test": "node --experimental-strip-types --test pipeline/extract.test.ts worker/enquiry.test.mjs"
+    "test": "node --experimental-strip-types --test pipeline/extract.test.ts worker/enquiry.test.mjs tests/*.test.ts tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

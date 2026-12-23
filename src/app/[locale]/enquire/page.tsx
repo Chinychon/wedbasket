@@ -11,8 +11,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   return pageMeta({
     locale: locale === "zh" ? "zh" : "en",
     path: "/enquire/",
-    title: locale === "zh" ? "预览查询表" : "Preview enquiry form",
-    description: locale === "zh" ? "预览用查询表，不会送出。" : "A preview enquiry form. Nothing is sent.",
+    title: locale === "zh" ? "婚宴场地查询" : "Enquire about a wedding venue",
+    description:
+      locale === "zh"
+        ? "向婚篮询问一家场地印出的婚宴配套价格。"
+        : "Ask the WedBasket desk about a venue’s printed wedding package price.",
   });
 }
 
@@ -23,8 +26,15 @@ export default async function Enquire({ params }: { params: Promise<{ locale: st
   return (
     <div className="page-hero">
       <h1>{locale === "zh" ? "查询" : "Enquire"}</h1>
-      <Essay paragraphs={essay("faq", locale)} />
+      <p className="lede">
+        {locale === "zh"
+          ? "留下名字和电话，说说日期和桌数。婚篮会就你问的场地跟进。"
+          : "Leave your name and phone, with the date and the number of tables. The WedBasket desk follows up about the venue you asked about."}
+      </p>
       <EnquireForm locale={locale} />
+      <section className="essay-after">
+        <Essay paragraphs={essay("faq", locale)} />
+      </section>
     </div>
   );
 }

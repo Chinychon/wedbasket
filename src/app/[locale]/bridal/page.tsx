@@ -27,8 +27,10 @@ export default async function Bridal({ params }: LayoutProps<"/[locale]">) {
     <div className="page-hero">
       <h1>{t.bridalTitle}</h1>
       <p>{t.bridalLede}</p>
-      <Essay paragraphs={essay("bridal", locale)} />
       <ListingBrowser locale={locale} rows={listingRows((vendor) => venueKind(vendor) === "studio")} />
+      <section className="essay-after">
+        <Essay paragraphs={essay("bridal", locale)} />
+      </section>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Essay } from "@/components/site";
 import { essay } from "@/content/essays";
-import { catalog } from "@/lib/catalog";
+import { catalog, isBanquetVenue } from "@/lib/catalog";
 import { cardFor } from "@/lib/listing";
 import { isLocale } from "@/lib/i18n";
 import { money } from "@/lib/money";
@@ -25,7 +25,7 @@ export function bandRows(slug: string) {
   if (!band) return [];
   const data = catalog();
   return data.vendors
-    .filter((vendor) => vendor.category === "banquet")
+    .filter((vendor) => isBanquetVenue(vendor))
     .map((vendor) => {
       const prices = data.packages.filter(
         (pkg) => pkg.vendorSlug === vendor.slug && pkg.unit === "per_table" && pkg.amount != null && !pkg.stale && !pkg.secondary,

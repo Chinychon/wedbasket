@@ -21,6 +21,8 @@ export function cardFor(pkg: PackagePrice | null): CardPrice {
   const source = sourceFor(pkg);
   return {
     amount: pkg.amount,
+    rangeLow: pkg.rangeLow,
+    rangeHigh: pkg.rangeHigh,
     priceAsPublished: pkg.priceAsPublished,
     provisional: pkg.provisional,
     secondary: pkg.secondary,

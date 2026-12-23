@@ -28,13 +28,15 @@ export default async function Hotels({ params }: LayoutProps<"/[locale]">) {
   return (
     <div className="page-hero">
       <h1>{locale === "zh" ? "酒店宴会厅" : "Hotel ballrooms"}</h1>
-      <Essay paragraphs={essay("hotels", locale)} />
       <p className="note">
         {locale === "zh"
           ? "Shangri-La、Four Seasons 和 Pavilion Hotel 的价格按公开手册原文列出，并附出处。One World Hotel 的手册年份是 2025。Grand Hyatt 只有容量，价格尚未找到出处。"
           : "Shangri-La, Four Seasons and Pavilion Hotel prices are shown as published, with their source. The One World Hotel brochure year is 2025. Grand Hyatt has a capacity figure and no package price."}
       </p>
       <ListingBrowser locale={locale} rows={listingRows((vendor) => venueKind(vendor) === "hotel")} />
+      <section className="essay-after">
+        <Essay paragraphs={essay("hotels", locale)} />
+      </section>
     </div>
   );
 }

@@ -5,7 +5,7 @@ const basisEn: Record<Basis, string> = {
   plus_plus: "++",
   plus: "+",
   before_tax: "before 8% service tax",
-  as_printed: "as printed",
+  as_printed: "tax terms not printed",
 };
 
 const basisZh: Record<Basis, string> = {
@@ -13,7 +13,7 @@ const basisZh: Record<Basis, string> = {
   plus_plus: "++",
   plus: "+",
   before_tax: "另加 8% 服务税",
-  as_printed: "页面原文",
+  as_printed: "未注明税费",
 };
 
 const unitEn: Record<PriceUnit, string> = {
@@ -52,4 +52,29 @@ export function priceLine(pkg: PackagePrice, locale: Locale): string {
   if (pkg.amount == null) return unsourcedLabel(locale);
   const prefix = pkg.fromPrice ? (locale === "zh" ? "起 " : "from ") : "";
   return `${prefix}${money(pkg.amount)} ${basisLabel(pkg.basis, locale)}`;
+}
+
+type Priced = Pick<PackagePrice, "amount" | "basis" | "unit" | "fromPrice"> & {
+  rangeLow?: number | null;
+  rangeHigh?: number | null;
+  priceAsPublished?: string;
+};
+
+/** "RM 1,688" or "RM 1,188–3,288", or null when the sheet gives no figure we could read. */
+export function headlineAmount(pkg: Priced): string | null {
+  if (pkg.amount != null) return money(pkg.amount);
+  if (pkg.rangeLow != null && pkg.rangeHigh != null) return `${money(pkg.rangeLow)}–${money(pkg.rangeHigh).replace(/^RM\s?/, "")}`;
+  return null;
+}
+
+/** The basis and unit line under a headline amount: "nett · per table". */
+export function termsLine(pkg: Priced, locale: Locale): string {
+  return `${basisLabel(pkg.basis, locale)} · ${unitLabel(pkg.unit, locale)}`;
+}
+
+/** The venue's own wording, shown under a normalised figure when it adds something. */
+export function printedAs(pkg: Priced): string | null {
+  const text = (pkg.priceAsPublished || "").trim();
+  if (!text) return null;
+  return text;
 }

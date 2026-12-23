@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { isBanquetVenue } from "@/lib/catalog";
 import { ListingBrowser } from "@/components/filters";
 import { Essay } from "@/components/site";
 import { essay } from "@/content/essays";
@@ -29,8 +30,10 @@ export default async function Banquets({ params }: LayoutProps<"/[locale]">) {
     <div className="page-hero">
       <h1>{t.banquetTitle}</h1>
       <p className="lede">{t.banquetLede}</p>
-      <Essay paragraphs={essay("banquets", locale)} />
-      <ListingBrowser locale={locale} rows={listingRows((vendor) => vendor.category === "banquet")} />
+      <ListingBrowser locale={locale} rows={listingRows((vendor) => isBanquetVenue(vendor))} />
+      <section className="essay-after">
+        <Essay paragraphs={essay("banquets", locale)} />
+      </section>
     </div>
   );
 }
