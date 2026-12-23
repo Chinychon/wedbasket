@@ -14,6 +14,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   "sofitel-damansara-html": "Sofitel Kuala Lumpur Damansara weddings page",
   "one-world-html": "One World Hotel weddings page",
   "sunway-resort-html": "Sunway Resort Hotel weddings page",
+  "grand-hyatt-kl-weddings-html": "Grand Hyatt Kuala Lumpur weddings page",
   "mandarin-oriental-kl-html": "Mandarin Oriental Kuala Lumpur celebrate page",
   "sorot-prewedding-html": "Sorot Studio pre-wedding and engagement photography page",
   "ketvondee-packages-html": "Ketvondee Studio packages page",

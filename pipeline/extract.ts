@@ -637,6 +637,8 @@ const EXTRACTORS: Record<string, (text: string) => Draft[]> = {
   "ketvondee-packages-html": ketvondee,
   "unplanned-prewedding-html": unplanned,
   "st-regis-kl-events-html": () => [],
+  // The page prints venues and services but no price; it backs vendor facts only.
+  "grand-hyatt-kl-weddings-html": () => [],
 };
 
 export function extractSource(sourceId: string, text: string): Draft[] {

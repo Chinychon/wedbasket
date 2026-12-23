@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:38:56.763Z",
+  "generatedAt": "2026-12-23T09:53:57.747Z",
   "asOf": "2026-12-23",
   "staleAfterMonths": 6,
   "vendors": [
@@ -749,6 +749,78 @@
       "summaryZh": "2026 年婚纱配套，部分含 That White Dress 礼服。页面上的外地费用限于马来西亚境内。没有印某个海外国家的价格。",
       "sourceIds": [
         "unplanned-prewedding-html"
+      ]
+    },
+    {
+      "slug": "grand-hyatt-kuala-lumpur",
+      "name": "Grand Hyatt Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+      "phone": "+60 3 2182 1234",
+      "venueKind": "hotel",
+      "summaryEn": "The hotel’s wedding page describes its venues and services and asks couples to request pricing. It does not print a package price.",
+      "summaryZh": "酒店婚宴页介绍了场地和服务，请新人另行询价，没有印出配套价格。",
+      "facts": [
+        {
+          "en": "The hotel says it has 13 wedding venues; its wedding page describes five of them.",
+          "zh": "酒店说它有 13 个婚礼场地，婚宴页介绍了其中五个。",
+          "quote": "with our 13 wedding venues"
+        },
+        {
+          "en": "Its ballrooms are oval and pillar-less, with crystal chandeliers.",
+          "zh": "它的宴会厅呈椭圆形、没有柱子，挂有水晶吊灯。",
+          "quote": "Our magnificent oval-shaped, pillar-less ballrooms are adorned with crystal chandeliers"
+        },
+        {
+          "en": "The Grand Ballroom is the largest space, at 11,248 sq ft.",
+          "zh": "大宴会厅是最大的场地，面积 11,248 平方英尺。",
+          "quote": "Largest Space 11,248 sq ft"
+        },
+        {
+          "en": "The Grand Salon is a smaller version of the Grand Ballroom: 620 square metres, with a 4.2-metre clear ceiling.",
+          "zh": "Grand Salon 是缩小版的大宴会厅，面积 620 平方米，净高 4.2 米。",
+          "quote": "Grand Salon is a smaller duplicate of the Grand Ballroom measuring at 620 square metres"
+        },
+        {
+          "en": "Poolside Residence is five private event rooms, 300 to 304, with floor-to-ceiling windows, over 765 square metres.",
+          "zh": "Poolside Residence 由 300 至 304 五间私人活动室组成，有落地窗，面积超过 765 平方米。",
+          "quote": "Poolside Residence is a collection of five private event rooms"
+        },
+        {
+          "en": "Poolhouse is a 150-square-metre glasshouse by the pool with an al fresco terrace, which the hotel suggests for small events such as after-parties.",
+          "zh": "Poolhouse 是泳池边 150 平方米的玻璃屋，附露天平台，酒店建议用来办婚宴后的派对等小型活动。",
+          "quote": "Measuring 150 square metres complete with an al fresco terrace"
+        },
+        {
+          "en": "Grand Residence is 535 square metres, panelled in walnut burl, and suited to cocktail receptions.",
+          "zh": "Grand Residence 面积 535 平方米，墙面是胡桃木瘤纹饰板，适合鸡尾酒会。",
+          "quote": "Grand Residence spans over 535 square metres"
+        },
+        {
+          "en": "The bridal room is included in the wedding packages, and wedding guests are offered preferred room rates.",
+          "zh": "婚宴配套包含新娘房，出席婚礼的宾客也可享优惠房价。",
+          "quote": "The bridal room is included in our wedding packages."
+        },
+        {
+          "en": "Each venue’s price is given only on request, through Hyatt’s enquiry form.",
+          "zh": "每个场地的价格都要通过凯悦的询价表另行索取。",
+          "quote": "Request Pricing"
+        },
+        {
+          "en": "Services listed: a wedding specialist, an on-site florist, custom cakes, ESSA Spa treatments and photographer recommendations.",
+          "zh": "页面列出的服务有：婚礼顾问、驻店花艺师、订制蛋糕、ESSA Spa 护理，以及推荐摄影师。",
+          "quote": "Our on-site florist will assist you"
+        },
+        {
+          "en": "World of Hyatt members who request offer code HMOON in their contract by 31 December 2028 earn bonus points.",
+          "zh": "World of Hyatt 会员若在 2028 年 12 月 31 日前于合约中申请优惠码 HMOON，可赚取奖励积分。",
+          "quote": "in your contract by December 31, 2028"
+        }
+      ],
+      "sourceIds": [
+        "grand-hyatt-kl-weddings-html"
       ]
     }
   ],
@@ -2335,6 +2407,15 @@
       "bytes": 581361,
       "status": 200,
       "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "grand-hyatt-kl-weddings-html",
+      "url": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+      "fetchedAt": "2026-12-23T09:54:00Z",
+      "sha256": "2c03f239008eab53fa0153949b9267572a70d799e39f2bf223a2ab2e5825866e",
+      "bytes": 6020,
+      "status": 200,
+      "robotsNotes": "no matching disallow for this path; www.hyatt.com refuses direct fetches from the build environment, so the page text was copied from a browser session"
     }
   ],
   "skipped": [

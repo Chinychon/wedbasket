@@ -1,0 +1,15 @@
+{
+  "sourceId": "grand-hyatt-kl-weddings-html",
+  "url": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+  "finalUrl": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+  "fetchedAt": "2026-12-23T09:54:00Z",
+  "status": 200,
+  "contentType": "text/plain; page text read in a browser",
+  "sha256": "2c03f239008eab53fa0153949b9267572a70d799e39f2bf223a2ab2e5825866e",
+  "bytes": 6020,
+  "robotsUrl": "https://www.hyatt.com/robots.txt",
+  "robotsAllowed": true,
+  "robotsNotes": "no matching disallow for this path; www.hyatt.com refuses direct fetches from the build environment, so the page text was copied from a browser session",
+  "userAgent": "browser session",
+  "extractedLinks": 0
+}
