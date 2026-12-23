@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T14:57:34.683Z",
-  "asOf": "2026-12-06",
+  "generatedAt": "2026-12-22T15:16:49.249Z",
+  "asOf": "2026-12-22",
   "staleAfterMonths": 6,
   "vendors": [
     {
@@ -1373,7 +1373,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-22.",
       "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1405,7 +1405,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-22.",
       "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1441,7 +1441,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-22.",
       "taxNote": "Printed as MYR 2,888+. The page does not define the plus.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1473,7 +1473,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-22.",
       "taxNote": "Printed as MYR 2,688++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Choose three of the printed benefits.",
       "tags": [
@@ -1505,7 +1505,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-06.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-22.",
       "taxNote": "Printed as MYR 2,788.00++.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Alternative to 70 tables: minimum spend of MYR 180,000++, as printed. That spend is not converted into a per-table price.",
       "tags": [

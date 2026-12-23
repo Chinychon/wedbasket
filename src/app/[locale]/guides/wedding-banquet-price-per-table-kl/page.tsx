@@ -1,39 +1,39 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ResultGrid, rows } from "@/components/directory";
+import { ListingBrowser } from "@/components/filters";
+import { Essay } from "@/components/site";
+import { essay } from "@/content/essays";
 import { isLocale } from "@/lib/i18n";
+import { listingRows } from "@/lib/listing";
+import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  return pageMeta({
+    locale: locale === "zh" ? "zh" : "en",
+    path: "/guides/wedding-banquet-price-per-table-kl/",
     title: "Wedding banquet price per table KL",
-    description: "Per-table Chinese wedding banquet prices printed by Kuala Lumpur hotels and restaurants, with the date each price was read.",
-    alternates: {
-      languages: {
-        en: "/en/guides/wedding-banquet-price-per-table-kl",
-        "zh-Hans": "/zh/guides/jilongpo-hunyan-jiage",
-      },
-    },
-  };
+    description: "Per-table Chinese wedding banquet prices printed by Kuala Lumpur venues, with the date each price was read.",
+  });
 }
 
 export default async function KeywordEn({ params }: LayoutProps<"/[locale]">) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
-  const { items } = rows(locale, "banquet", "kuala-lumpur", {});
   return (
-    <div className="wrap page-hero">
-      <p className="kicker">wedding banquet price per table KL</p>
+    <div className="page-hero">
       <h1>{locale === "zh" ? "吉隆坡婚宴每席价格" : "Wedding banquet price per table in KL"}</h1>
-      <p style={{ maxWidth: "40rem" }}>
-        {locale === "zh"
-          ? "下面只列出吉隆坡、并且印了价格的婚宴。净价、++ 和另加服务税分开，不做换算。中文关键词页在"
-          : "These are Kuala Lumpur venues with a price on file. Nett, ++ and before-tax figures stay in the form the venue printed. The Chinese keyword page is "}
-        <Link href={locale === "zh" ? "/zh/guides/jilongpo-hunyan-jiage" : "/zh/guides/jilongpo-hunyan-jiage"}>吉隆坡婚宴价格一桌</Link>.
+      <Essay paragraphs={essay("banquets", locale)} />
+      <p>
+        <Link href="/zh/guides/jilongpo-hunyan-jiage/">吉隆坡婚宴价格一桌</Link>
       </p>
-      <ResultGrid locale={locale} items={items} />
+      <ListingBrowser
+        locale={locale}
+        areaLocked="kuala-lumpur"
+        rows={listingRows((vendor) => vendor.category === "banquet" && vendor.areaSlug === "kuala-lumpur")}
+      />
     </div>
   );
 }

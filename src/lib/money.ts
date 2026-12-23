@@ -44,8 +44,12 @@ export function unitLabel(unit: PriceUnit, locale: Locale): string {
   return locale === "zh" ? unitZh[unit] : unitEn[unit];
 }
 
+export function unsourcedLabel(locale: Locale): string {
+  return locale === "zh" ? "价格尚未找到出处" : "Price not yet sourced";
+}
+
 export function priceLine(pkg: PackagePrice, locale: Locale): string {
-  if (pkg.amount == null) return locale === "zh" ? "价格洽询" : "Price on request";
+  if (pkg.amount == null) return unsourcedLabel(locale);
   const prefix = pkg.fromPrice ? (locale === "zh" ? "起 " : "from ") : "";
   return `${prefix}${money(pkg.amount)} ${basisLabel(pkg.basis, locale)}`;
 }

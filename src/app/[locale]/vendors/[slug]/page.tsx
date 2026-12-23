@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/directory";
-import { PriceBlock } from "@/components/site";
+import { CreditLine, Essay, PriceBlock } from "@/components/site";
 import { areaName } from "@/lib/areas";
-import { catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
+import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { venueEssay } from "@/lib/venue-essay";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -22,12 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!vendor) return {};
   const pkgs = packagesFor(slug).filter((pkg) => pkg.amount != null);
   const lead = pkgs[0];
-  const price = lead?.amount ? `MYR ${lead.amount}` : locale === "zh" ? "价格洽询" : "price on request";
-  return {
-    title: `${vendor.name} wedding price ${price}`,
+  const price = lead?.amount ? `MYR ${lead.amount}` : locale === "zh" ? "价格尚未找到出处" : "Price not yet sourced";
+  return pageMeta({
+    locale: locale === "zh" ? "zh" : "en",
+    path: `/vendors/${slug}/`,
+    title: `${vendor.name} · ${price}`,
     description: locale === "zh" ? vendor.summaryZh : vendor.summaryEn,
-    alternates: { languages: { en: `/en/vendors/${slug}`, "zh-Hans": `/zh/vendors/${slug}` } },
-  };
+  });
 }
 
 export default async function VendorPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -38,73 +41,81 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
   if (!vendor) notFound();
   const t = copy(locale);
   const packages = packagesFor(slug);
-  const summary = locale === "zh" ? vendor.summaryZh : vendor.summaryEn;
-  const capacity = locale === "zh" ? vendor.capacityNoteZh : vendor.capacityNoteEn;
-  const offers = packages
-    .filter((pkg) => pkg.amount != null)
-    .map((pkg) => ({
-      "@type": "Offer",
-      name: pkg.name,
-      price: pkg.amount,
-      priceCurrency: "MYR",
-      url: pkg.sourceUrl,
-      validThrough: pkg.validUntil,
-      description: pkg.taxNote,
-    }));
   return (
-    <article className="wrap page-hero">
+    <article className="page-hero">
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: vendor.name,
           url: vendor.website,
-          telephone: vendor.phone,
-          email: vendor.email,
           address: { "@type": "PostalAddress", addressLocality: vendor.city, addressCountry: "MY" },
-          makesOffer: offers,
         }}
       />
-      <p className="kicker">{areaName(vendor.areaSlug, locale)}</p>
+      <p className="meta">{areaName(vendor.areaSlug, locale)}</p>
       <h1>{vendor.name}</h1>
-      <p style={{ maxWidth: "40rem" }}>{summary}</p>
-      {capacity ? (
-        <p>
-          <strong>{t.capacity}. </strong>
-          {capacity}
+      <p className="note">{t.notAQuote}</p>
+      <Essay paragraphs={venueEssay(vendor, locale)} />
+      {vendor.secondary ? (
+        <p className="note">
+          {locale === "zh"
+            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价。"
+            : "The figures on this page come from The Wedding Notebook, a secondary guide. They are price ranges, not the restaurant’s own package prices."}
         </p>
       ) : null}
-      <p className="note">{t.notAQuote}</p>
+      {locale === "zh" ? (
+        <p>
+          {vendor.name} 的中文页与英文页读同一份公开文件。价格按原文显示，税项不改写。若这一页标了暂定、手册年份或二手来源，那些标记优先于金额。没有印出的费用保持空白。这一页不是报价，也不是评价。
+        </p>
+      ) : null}
+      {packages.some((pkg) => pkg.provisional) ? (
+        <p className="note">
+          {locale === "zh"
+            ? "这一页的价格按公开手册原文列出，并附出处和读取日期。"
+            : "Prices on this page are shown as published, with the source and the date read."}
+        </p>
+      ) : null}
+      {packages.some((pkg) => pkg.brochureYear) ? (
+        <p className="note">{locale === "zh" ? "手册年份：2025。这份手册可能已被取代。" : "Brochure year: 2025. This brochure may have been superseded."}</p>
+      ) : null}
+      {capacities()
+        .filter((row) => vendor.name.startsWith(row.venue) || row.venue.startsWith(vendor.name.split(" · ")[0]))
+        .map((row) => (
+          <p className="note" key={row.id}>
+            {row.space}: {row.capacityAsPublished}. {locale === "zh" ? "出处" : "Source"}: {row.sourceName}.{" "}
+            <a href={row.sourceUrl} title={row.sourceUrl} rel="noreferrer">
+              {row.sourceUrl.replace(/^https?:\/\//, "").split("/")[0]}
+            </a>
+            .{" "}
+            {locale === "zh" ? "读取于" : "Retrieved"} {row.retrievedAt}.
+          </p>
+        ))}
       <div className="inline-actions">
-        <Link className="btn seal" href={`/${locale}/enquire?vendor=${vendor.slug}`}>
+        <Link className="btn seal" href={`/${locale}/enquire/`}>
           {t.enquire}
         </Link>
         <a className="btn line" href={vendor.website} rel="noreferrer">
-          {vendor.website.replace(/^https?:\/\//, "").slice(0, 48)}
+          {vendor.website.replace(/^https?:\/\//, "").split("/")[0]}
         </a>
       </div>
-      {vendor.phone ? <p className="meta">{vendor.phone}</p> : null}
       <div>
         {packages.map((pkg) => (
           <section className="package" key={pkg.id}>
             <div className="split">
               <div>
-                <h3>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</h3>
+                <h3>
+                  {pkg.id.startsWith("compiled-") ? (
+                    locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name
+                  ) : (
+                    <Link href={`/${locale}/packages/${pkg.id}/`}>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</Link>
+                  )}
+                </h3>
                 <PriceBlock pkg={pkg} locale={locale} />
-                {pkg.minTables ? (
-                  <p className="meta">
-                    {t.minTables}: {pkg.minTables}
-                    {pkg.maxTables ? `–${pkg.maxTables}` : ""}
-                  </p>
-                ) : null}
-                {pkg.minPax ? <p className="meta">{pkg.minPax}{pkg.maxPax ? `–${pkg.maxPax}` : ""} pax</p> : null}
               </div>
               <div>
-                {pkg.taxNote ? <p>{pkg.taxNote}</p> : null}
-                {pkg.notes ? <p>{pkg.notes}</p> : null}
                 {pkg.inclusions.length ? (
                   <>
-                    <p className="kicker">{t.includes}</p>
+                    <p className="meta">{t.includes}</p>
                     <ul className="inclusions">
                       {pkg.inclusions.slice(0, 12).map((item) => (
                         <li key={item}>{item}</li>
@@ -112,26 +123,15 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
                     </ul>
                   </>
                 ) : null}
-                <p className="meta">
-                  {t.observed} {pkg.observedAt}
-                  {pkg.validUntil ? ` · ${pkg.validUntil}` : ""}
-                  {pkg.stale && pkg.staleReason ? ` · ${pkg.staleReason}` : ""}
-                </p>
-                <p>
-                  <a className="source-link" href={pkg.sourceUrl} rel="noreferrer">
-                    {t.source}
-                  </a>
-                </p>
               </div>
             </div>
           </section>
         ))}
-        {packages.length === 0 ? <p className="package">{t.onRequest}</p> : null}
       </div>
       <figure className="figure">
-        <Image src="/editorial/floral.jpg" alt="" width={1600} height={1000} />
+        <Image src="/editorial/tables.jpg" alt="" width={1600} height={1000} />
         <figcaption>
-          {t.footerNote} Unsplash.
+          <CreditLine locale={locale} />
         </figcaption>
       </figure>
     </article>

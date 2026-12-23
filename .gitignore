@@ -38,6 +38,11 @@ yarn-error.log*
 /data/catalog.sqlite
 /data/enquiries.sqlite
 /data/fetch-report.json
+/data/d1.json
+/data/page-check.json
+/dist
+/.wrangler
+/artifacts
 
 # vercel
 .vercel

@@ -1,37 +1,34 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Filters, ResultGrid, rows, type Query } from "@/components/directory";
+import { ListingBrowser } from "@/components/filters";
+import { Essay } from "@/components/site";
+import { essay } from "@/content/essays";
 import { copy, isLocale } from "@/lib/i18n";
+import { venueKind } from "@/lib/catalog";
+import { listingRows } from "@/lib/listing";
+import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
-export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
-  return {
+  return pageMeta({
+    locale: locale === "zh" ? "zh" : "en",
+    path: "/bridal/",
     title: locale === "zh" ? "吉隆坡婚纱摄影价格" : "Pre-wedding photography prices in KL",
-    description: locale === "zh" ? "摄影室官网公布的婚纱配套。" : "Pre-wedding packages printed on the studios’ own sites.",
-  };
+    description: locale === "zh" ? "摄影室官网公布的婚纱配套，附出处。" : "Pre-wedding packages printed on the studios’ own sites, with sources.",
+  });
 }
 
-export default async function Bridal({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<Query>;
-}) {
+export default async function Bridal({ params }: LayoutProps<"/[locale]">) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
-  const query = await searchParams;
   const t = copy(locale);
-  const { items } = rows(locale, "bridal", undefined, query);
   return (
-    <div className="wrap page-hero">
-      <p className="kicker">WedBasket</p>
+    <div className="page-hero">
       <h1>{t.bridalTitle}</h1>
-      <p style={{ color: "var(--muted)" }}>{t.bridalLede}</p>
-      <Filters locale={locale} action={`/${locale}/bridal`} query={query} />
-      <ResultGrid locale={locale} items={items} />
+      <p>{t.bridalLede}</p>
+      <Essay paragraphs={essay("bridal", locale)} />
+      <ListingBrowser locale={locale} rows={listingRows((vendor) => venueKind(vendor) === "studio")} />
     </div>
   );
 }

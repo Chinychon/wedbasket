@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
+import { EnquiryAnalytics } from "@/components/enquiry-analytics";
+import { PageFrame } from "@/components/page-frame";
 import { Footer } from "@/components/site";
 import { isLocale } from "@/lib/i18n";
 
@@ -16,8 +18,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         Skip
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main">
+        <PageFrame locale={locale}>{children}</PageFrame>
+      </main>
       <Footer locale={locale} />
+      <EnquiryAnalytics />
     </div>
   );
 }

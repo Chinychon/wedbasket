@@ -20,6 +20,8 @@ export type Vendor = {
   capacityNoteEn?: string;
   capacityNoteZh?: string;
   sourceIds: string[];
+  venueKind?: "hotel" | "restaurant" | "studio" | "car" | "gift" | "tea";
+  secondary?: boolean;
 };
 
 export type PackagePrice = {
@@ -52,6 +54,15 @@ export type PackagePrice = {
   taxNote?: string;
   notes?: string;
   tags: string[];
+  priceAsPublished?: string;
+  rangeLow?: number | null;
+  rangeHigh?: number | null;
+  currencyPrinted?: boolean;
+  unitAsPublished?: string;
+  sourceName?: string;
+  provisional?: boolean;
+  secondary?: boolean;
+  brochureYear?: string;
 };
 
 export type SourceRecord = {
