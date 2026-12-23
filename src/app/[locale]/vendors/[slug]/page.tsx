@@ -10,6 +10,7 @@ import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { venueEssay } from "@/lib/venue-essay";
+import { VendorFacts, VenueContextSections } from "@/components/venue-context";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -55,20 +56,24 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       />
       <p className="meta">{areaName(vendor.areaSlug, locale)}</p>
       <h1>{vendor.name}</h1>
-      <p className="note">{t.notAQuote}</p>
-      <p className="lede">{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
       {vendor.secondary ? (
         <p className="note">
           {locale === "zh"
-            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价。"
-            : "The figures on this page come from The Wedding Notebook, a secondary guide. They are price ranges, not the restaurant’s own package prices."}
+            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价，也不是婚篮发出的报价。"
+            : "Ranges from The Wedding Notebook, a secondary guide: not the restaurant’s own prices, and not a quote."}
         </p>
-      ) : null}
-      {locale === "zh" ? (
-        <p>
-          {vendor.name} 的中文页与英文页读同一份公开文件。价格按原文显示，税项不改写。若这一页标了暂定、手册年份或二手来源，那些标记优先于金额。没有印出的费用保持空白。这一页不是报价，也不是评价。
-        </p>
-      ) : null}
+      ) : (
+        <>
+          <p className="note">
+            {packages.some((pkg) => pkg.amount != null || pkg.rangeLow != null || pkg.priceAsPublished)
+              ? t.notAQuote
+              : locale === "zh"
+                ? "这一页列出场地自己公布的内容，不是婚篮发出的报价。"
+                : "This page lists what the venue itself publishes. It is not a quote from WedBasket."}
+          </p>
+          <p className="lede">{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
+        </>
+      )}
       {packages.some((pkg) => pkg.provisional) ? (
         <p className="note">
           {locale === "zh"
@@ -141,9 +146,14 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
           </section>
         ))}
       </div>
+      <VendorFacts vendor={vendor} locale={locale} />
+      {(() => {
+        const paragraphs = venueEssay(vendor, locale);
+        return paragraphs.length ? <Essay paragraphs={paragraphs} /> : null;
+      })()}
       <section className="essay-after">
-        <h2>{locale === "zh" ? "关于这些价格" : "About these figures"}</h2>
-        <Essay paragraphs={venueEssay(vendor, locale)} />
+        <h2>{locale === "zh" ? "放在名单里看" : "Against the rest of the index"}</h2>
+        <VenueContextSections vendor={vendor} locale={locale} />
       </section>
       <figure className="figure">
         <Image src="/editorial/tables.jpg" alt="" width={1600} height={1000} />

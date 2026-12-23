@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T03:10:47.939Z",
+  "generatedAt": "2026-12-23T09:53:57.747Z",
   "asOf": "2026-12-23",
   "staleAfterMonths": 6,
   "vendors": [
@@ -176,6 +176,31 @@
       "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
       "summaryEn": "The showcase prints a ROM package per person, valid through 2027. The Clarke Ballroom dinner is described only as a percentage off an unpublished original price, so that dinner stays on request.",
       "summaryZh": "展示页印有注册婚礼（ROM）每人价格，有效期至 2027 年。Clarke 宴会厅晚宴只写了在未公布原价上的折扣，因此晚宴价格仍为洽询。",
+      "facts": [
+        {
+          "en": "Two spaces are named: the Glasshouse, with glass walls, and the Clarke Ballroom, described as pillarless.",
+          "zh": "页面写了两处场地：玻璃墙的 Glasshouse，以及形容为无柱的 Clarke 宴会厅。",
+          "quote": "elegant Clarke Ballroom, a spacious, pillarless venue"
+        },
+        {
+          "en": "Showcase perk: 10% off the dinner package and 15% off the luncheon package. The original prices are not printed.",
+          "zh": "展示会礼遇：晚宴配套减 10%，午宴配套减 15%。原价没有印出。",
+          "quote": "Dinner with 10% savings and Luncheon with 15% savings from the original package price",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: one beer barrel with a minimum guarantee of 25 tables.",
+          "zh": "展示会礼遇：最低保证 25 席，送一桶啤酒。",
+          "quote": "Complimentary one (1) beer barrel with a minimum guarantee of 25 tables",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: one more night in the Bridal Suite, and free-flow Sjora juice through the event.",
+          "zh": "展示会礼遇：新娘套房加住一晚，整场婚宴无限量供应 Sjora 果汁。",
+          "quote": "Free flow of Sjora juice throughout the event.",
+          "showcase": true
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -189,6 +214,43 @@
       "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
       "summaryEn": "The showcase lists perks, including a minimum spend that unlocks one dining perk. It does not print a per-table package price. WedBasket does not turn that spend into a banquet price.",
       "summaryZh": "展示页列出礼遇，其中一项餐饮礼遇有最低消费门槛。页面没有印每席配套价格。WedBasket 不会把该消费额当成婚宴价格。",
+      "facts": [
+        {
+          "en": "With at least 250 confirmed adults, couples pick two perks; with 350, three.",
+          "zh": "确认的成人宾客满 250 位可选两项礼遇，满 350 位可选三项。",
+          "quote": "Select any 2 perks with a minimum of 250 confirmed adults",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: 10% off the Set The Stage wedding packages, whose price is not printed.",
+          "zh": "可选礼遇：Set The Stage 婚宴配套减 10%，配套价格没有印出。",
+          "quote": "10% off on Set The Stage wedding packages",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: one more bottle of wine for every 10 confirmed adults.",
+          "zh": "可选礼遇：每 10 位确认的成人宾客加送一瓶葡萄酒。",
+          "quote": "Additional one bottle of hand-picked wine for every 10 confirmed adults",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: one more night in the bridal suite, with breakfast.",
+          "zh": "可选礼遇：新娘套房加住一晚，含早餐。",
+          "quote": "Additional one-night stay in bridal suite with breakfast",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: a function room for two hours for the tea ceremony.",
+          "zh": "可选礼遇：免费使用宴会室两小时举行敬茶仪式。",
+          "quote": "Complimentary two-hour usage of function room for tea ceremony",
+          "showcase": true
+        },
+        {
+          "en": "The hotel lists ROM ceremonies, luncheons and dinners.",
+          "zh": "酒店列出注册婚礼、午宴和晚宴三种安排。",
+          "quote": "From ROM ceremonies to intimate luncheons and elegant dinners"
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -202,6 +264,43 @@
       "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
       "summaryEn": "Listed from Marriott’s showcase, which prints perks but not a per-table price. A separate events page prints meeting meal rates. Those are not wedding packages and are not shown as banquet prices.",
       "summaryZh": "收录自万豪展示页。该页有礼遇，没有每席价格。另一会议活动页印有会议餐标，那些不是婚宴配套，不会当成婚宴价格。",
+      "facts": [
+        {
+          "en": "The hotel’s showcase text describes crystal chandeliers and LED projections in the Grand Ballroom.",
+          "zh": "酒店在展示会的介绍里说，大宴会厅有水晶吊灯和 LED 投影。",
+          "quote": "beneath crystal chandeliers in our stunning Grand Ballroom, where seamless LED projections"
+        },
+        {
+          "en": "Showcase perk: two nights in the Bridal Suite, with breakfast for two brought to the suite by the butler.",
+          "zh": "展示会礼遇：新娘套房住两晚，管家把两人早餐送到房内。",
+          "quote": "Two (2) night stay in the Bridal Suite, in-suite breakfast for two (2) delivered by your Butler",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: four canapé selections by the chef during the reception.",
+          "zh": "展示会礼遇：迎宾时供应主厨准备的四款小点。",
+          "quote": "Four (4) canapés selections by our Chef to be served during the reception",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: use of The Salon, on the same floor as the Grand Ballroom, on the day.",
+          "zh": "展示会礼遇：婚礼当天可使用与大宴会厅同一层的 The Salon。",
+          "quote": "Complimentary usage of The Salon, located on the same floor as Grand Ballroom on the event day",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: use of the LED screen in the Astor Room.",
+          "zh": "展示会礼遇：可使用 Astor Room 的 LED 屏幕。",
+          "quote": "Complimentary use of the LED Screen in Astor Room",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: no corkage on wine, liquor and champagne.",
+          "zh": "展示会礼遇：葡萄酒、烈酒和香槟免开瓶费。",
+          "quote": "Complimentary corkage for wine, liquor and champagne only",
+          "showcase": true
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html",
         "st-regis-kl-events-html"
@@ -229,6 +328,25 @@
       "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
       "summaryEn": "The showcase offers a percentage off the wedding package and does not print the package price itself.",
       "summaryZh": "展示页写了婚宴配套折扣，没有印出配套本身的价格。",
+      "facts": [
+        {
+          "en": "Showcase perk: 10% off the wedding package. The package price itself is not printed.",
+          "zh": "展示会礼遇：婚宴配套减 10%。配套本身的价格没有印出。",
+          "quote": "10% off from the wedding package",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: the bridal room is upgraded to the Imperial Suite.",
+          "zh": "展示会礼遇：新娘房升级为 Imperial Suite。",
+          "quote": "bridal room upgarade to Imperial Suite",
+          "showcase": true
+        },
+        {
+          "en": "The hotel describes its Grand Ballroom as pillarless, with chandeliers.",
+          "zh": "酒店形容它的大宴会厅没有柱子，并挂有吊灯。",
+          "quote": "majestic pillarless Grand Ballroom with its stunning chandeliers"
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -244,6 +362,37 @@
       "summaryZh": "展示页提到最低 15 席可享配套折扣，没有印出配套价格。",
       "capacityNoteEn": "Discount wording refers to a minimum booking of 15 tables. The base price is not printed.",
       "capacityNoteZh": "折扣文字提到最低预订 15 席。底价没有印出。",
+      "facts": [
+        {
+          "en": "Showcase perk: up to 15% off wedding packages, for a minimum booking of 15 tables.",
+          "zh": "展示会礼遇：最低预订 15 席，婚宴配套最多减 15%。",
+          "quote": "Enjoy up to 15% off wedding packages with a minimum booking of 15 tables",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: a mocktail cart, with a bartender making two mocktails of your choice during a one-hour pre-function.",
+          "zh": "展示会礼遇：宴前一小时设无酒精饮品推车，由调酒师调制两款你选的饮品。",
+          "quote": "A curated mocktail cart experience with a bartender crafting your choice of two mocktails during a 1-hour pre-function",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: one night in the Bridal Suite, plus two more guest rooms for one night, each with breakfast for two.",
+          "zh": "展示会礼遇：新娘套房住一晚，另送两间客房住一晚，每间含两人早餐。",
+          "quote": "Complimentary 2D1N stay in the Bridal Suite",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: double Marriott Bonvoy points on the celebration.",
+          "zh": "展示会礼遇：婚宴消费可赚取双倍 Marriott Bonvoy 积分。",
+          "quote": "Earn double Marriott Bonvoy points on your celebration",
+          "showcase": true
+        },
+        {
+          "en": "Besides the ballroom, the hotel offers a rooftop ceremony with city views.",
+          "zh": "除了宴会厅，酒店也提供看得见城市景观的屋顶仪式。",
+          "quote": "rooftop ceremony with city views or a grand ballroom affair"
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -257,6 +406,20 @@
       "website": "https://www.marriott.com/marriott-brands/portfolio/my-marriott-bonvoy-weddings",
       "summaryEn": "Named beside Renaissance on the showcase. No per-table price is printed for this hotel.",
       "summaryZh": "与万丽酒店一起出现在展示页。没有印出这家酒店的每席价格。",
+      "facts": [
+        {
+          "en": "Showcase perk: two extra Deluxe Rooms for one night, each with breakfast for two.",
+          "zh": "展示会礼遇：另送两间豪华客房住一晚，每间含两人早餐。",
+          "quote": "Complimentary additional two Deluxe Rooms for one night's stay with breakfast for two persons each",
+          "showcase": true
+        },
+        {
+          "en": "Showcase perk: free-flow canapés for one hour, with coffee and tea, while guests arrive.",
+          "zh": "展示会礼遇：宾客抵达时供应一小时无限量小点，并附咖啡和茶。",
+          "quote": "Free flow serving of canapes for one hour with coffee and tea during pre-arrival",
+          "showcase": true
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -272,6 +435,25 @@
       "summaryZh": "展示页为最低 20 席列出礼遇，没有印每席价格。",
       "capacityNoteEn": "Perks require a minimum guarantee of 20 tables or 200 persons.",
       "capacityNoteZh": "礼遇要求最低保证 20 席或 200 人。",
+      "facts": [
+        {
+          "en": "Showcase perk: one free table of 10 for every 20 tables booked.",
+          "zh": "展示会礼遇：每订 20 席，送一席（10 位）。",
+          "quote": "Enjoy one (1) complimentary table for 10 persons with every booking of 20 tables",
+          "showcase": true
+        },
+        {
+          "en": "Couples then pick one more perk: a 360 or instant photo booth (the hotel decides which), a flower backdrop at the foyer, or double Marriott Bonvoy points.",
+          "zh": "新人可再选一项礼遇：360 度或即影即有拍照亭（由酒店决定）、前厅花墙，或双倍 Marriott Bonvoy 积分。",
+          "quote": "360 photo booth / Instant photo booth (hotel’s discretion)",
+          "showcase": true
+        },
+        {
+          "en": "The hotel describes its Grand Ballroom as having grand chandeliers.",
+          "zh": "酒店形容它的大宴会厅挂有大型吊灯。",
+          "quote": "majestic Grand Ballroom with its grand chandeliers"
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -287,6 +469,43 @@
       "summaryZh": "布城，在巴生谷核心区外缘。展示页为最低 300 人列出礼遇，没有每席价格。",
       "capacityNoteEn": "Perks require a minimum of 300 guests.",
       "capacityNoteZh": "礼遇要求最低 300 位宾客。",
+      "facts": [
+        {
+          "en": "With at least 300 guests, the showcase let couples choose two of four perks.",
+          "zh": "宾客满 300 位，展示会让新人从四项礼遇中选两项。",
+          "quote": "Book for a minimum of 300 guests and choose two of the following perks",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: one hour of free-flow canapés, three types, up to 250 pieces.",
+          "zh": "可选礼遇：一小时无限量小点，三款，最多 250 件。",
+          "quote": "One hour free-flow canapes (3 types) up to 250 pieces",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: the garden or courtyard for an ROM or Akad Nikah.",
+          "zh": "可选礼遇：免费使用花园或庭院举行注册婚礼（ROM）或 Akad Nikah。",
+          "quote": "Free Usage of the garden/ courtyard for ROM/Akad Nikah",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: one more bottle of corkage waived per table, up to 30 bottles.",
+          "zh": "可选礼遇：每席再免一瓶开瓶费，最多 30 瓶。",
+          "quote": "up to (30 bottles max)",
+          "showcase": true
+        },
+        {
+          "en": "Perk option: two hours of priority access to the poolside or garden for a pre-wedding shoot.",
+          "zh": "可选礼遇：两小时优先使用泳池边或花园拍婚纱照。",
+          "quote": "2 Hours free priority access to poolside/ garden for pre-wedding shoot",
+          "showcase": true
+        },
+        {
+          "en": "The hotel also offers a buyout of the whole hotel for a wedding.",
+          "zh": "酒店也提供包下整间酒店办婚礼的方案。",
+          "quote": "Discover our unique wedding buyout"
+        }
+      ],
       "sourceIds": [
         "marriott-my-showcase-html"
       ]
@@ -300,6 +519,33 @@
       "website": "https://www.sofitel-kualalumpur-damansara.com/weddings/",
       "summaryEn": "The hotel’s wedding page names the Wau Bulan Ballroom and Chinese wedding packages. It does not print a package price. A RM299+ line on the same page is a gym membership, not a banquet.",
       "summaryZh": "酒店婚宴页写了 Wau Bulan 宴会厅与中式婚宴配套，没有印配套价格。同一页的 RM299+ 是健身会籍，不是婚宴。",
+      "facts": [
+        {
+          "en": "The page says its ROM and wedding packages offer menus from Western to Asian cuisine.",
+          "zh": "页面说注册婚礼和婚宴配套的菜单从西式到亚洲菜都有。",
+          "quote": "Our ROM and wedding packages offers diverse menu options ranging from Western to Asian cuisine."
+        },
+        {
+          "en": "It says its venues have varying seating capacities, but gives no numbers.",
+          "zh": "页面说各场地的座位数不同，但没有写出数字。",
+          "quote": "splendorous venues with varying seating capacities"
+        },
+        {
+          "en": "The hotel is at No. 6 Jalan Damanlela, Bukit Damansara.",
+          "zh": "酒店地址是 Bukit Damansara 的 Jalan Damanlela 6 号。",
+          "quote": "No. 6 – Jalan Damanlela, Bukit Damansara"
+        },
+        {
+          "en": "The page credits its weddings to state-of-the-art amenities and “French savoir faire”.",
+          "zh": "页面说它的婚礼靠先进设施和“法式生活艺术”（French savoir faire）。",
+          "quote": "French savoir faire"
+        },
+        {
+          "en": "It says the Wau Bulan Ballroom measures “well over 1000 meters from one stylish end to the other”; the saved sentence is cut off after that.",
+          "zh": "页面说 Wau Bulan 宴会厅“从一端到另一端超过 1000 米”（原文为 meters）；已保存的句子在这之后被截断。",
+          "quote": "Measuring well over 1000 meters from one stylish end to the other"
+        }
+      ],
       "sourceIds": [
         "sofitel-damansara-html"
       ]
@@ -326,6 +572,48 @@
       "website": "https://www.sunwayhotels.com/sunway-resort/MeetingAndEvents/weddings",
       "summaryEn": "The resort’s wedding page invites couples to speak to a specialist. No package price is printed on the page we saved.",
       "summaryZh": "度假村婚宴页邀请新人联系婚礼顾问。我们保存的页面没有印配套价格。",
+      "facts": [
+        {
+          "en": "The ballroom holds up to 2,000 guests and has an elevated stage and five large LED screens.",
+          "zh": "宴会厅最多可容纳 2,000 位宾客，有升高的舞台和五面大型 LED 屏幕。",
+          "quote": "five (5) large LED screens and room for up to 2,000 guests"
+        },
+        {
+          "en": "The reception foyer looks out over the lagoon.",
+          "zh": "迎宾前厅看得见泻湖。",
+          "quote": "Breathtaking lagoon views from the reception foyer, an elevated stage"
+        },
+        {
+          "en": "For smaller weddings, column-free function rooms have views of Sunway City and built-in LED projection screens.",
+          "zh": "规模较小的婚礼可用无柱宴会室，看得见双威城，并有内置 LED 投影屏幕。",
+          "quote": "our column-free function rooms present a cosy atmosphere"
+        },
+        {
+          "en": "Gordon Ramsay Bar & Grill, which the hotel calls the country’s first, can be booked for a small ceremony or taken over for an after-party.",
+          "zh": "酒店称为全国第一家的 Gordon Ramsay Bar & Grill，可以订来办小型仪式，也可以整间包下办婚宴后的派对。",
+          "quote": "The country's first Gordon Ramsay Bar & Grill is ideal for intimate ceremonies"
+        },
+        {
+          "en": "Vows can be held outdoors by the pool, with gazebos.",
+          "zh": "也可以在泳池边的凉亭露天交换誓言。",
+          "quote": "Exchange your vows poolside with an array of elegant gazebos"
+        },
+        {
+          "en": "The page asks couples to speak to a wedding specialist to build a package.",
+          "zh": "页面请新人联系婚礼顾问，按需要订制配套。",
+          "quote": "speak to our wedding specialist"
+        },
+        {
+          "en": "The page promises thematic decor, experienced chefs, curated menus and wedding specialists to personalise the day.",
+          "zh": "页面写有主题布置、资深厨师、精选菜单，以及为新人订制婚礼的婚礼顾问。",
+          "quote": "thematic decor, striking venues, experienced chefs and curated menus"
+        },
+        {
+          "en": "It also suggests a honeymoon stay at the resort, for example in an Executive Suite with 20th Club Executive benefits.",
+          "zh": "页面也推荐在度假村度蜜月，例如入住带 20th Club Executive 礼遇的行政套房。",
+          "quote": "Elevate every stay in an Executive Suite"
+        }
+      ],
       "sourceIds": [
         "sunway-resort-html"
       ]
@@ -343,6 +631,33 @@
       "summaryZh": "庆典页介绍中式、马来与西式婚宴菜单和宴会厅容量，没有印价格。",
       "capacityNoteEn": "The page says the hotel can hold banquets of up to 1,100 guests, and a second ballroom for 300.",
       "capacityNoteZh": "页面写酒店宴会可容纳最多 1,100 人，另一宴会厅可容纳 300 人。",
+      "facts": [
+        {
+          "en": "The Grand Ballroom, described as pillar-less, can be split into two smaller rooms and has a foyer for the reception.",
+          "zh": "大宴会厅形容为无柱，可以分成两个较小的厅，并有前厅可作迎宾区。",
+          "quote": "The venue can also be split into two smaller rooms"
+        },
+        {
+          "en": "The Diamond Ballroom is on the ground floor with its own entrance and can be divided into two or three rooms.",
+          "zh": "Diamond 宴会厅在底层，有独立入口，可以分成两到三个厅。",
+          "quote": "the Diamond Ballroom can also be divided into two or three smaller rooms"
+        },
+        {
+          "en": "For larger weddings, the page includes a food tasting for up to ten guests.",
+          "zh": "规模较大的婚礼，页面写明包含最多十位的试菜。",
+          "quote": "a food tasting for up to ten guests is included"
+        },
+        {
+          "en": "It lists a complimentary five-tier decorative wedding cake, and individually wrapped macarons or pralines as favours.",
+          "zh": "页面列出免费的五层装饰婚礼蛋糕，以及独立包装的马卡龙或果仁糖作为回礼。",
+          "quote": "complimentary five-tier decorative wedding cake"
+        },
+        {
+          "en": "The hotel can put couples in touch with photographers, decorators and entertainers it recommends.",
+          "zh": "酒店可以介绍它推荐的摄影师、布置公司和表演者。",
+          "quote": "recommended photographers, decorators and entertainers"
+        }
+      ],
       "sourceIds": [
         "mandarin-oriental-kl-html"
       ]
@@ -356,6 +671,33 @@
       "website": "https://sorot.studio/services/engagement-pre-wedding-photography-kuala-lumpur/",
       "summaryEn": "Pre-wedding and engagement sessions in Kuala Lumpur. Local sessions have printed from-prices. Destination sessions are quoted separately on the same page, so they stay on request.",
       "summaryZh": "吉隆坡婚纱与订婚摄影。本地拍摄有公布起价。同一页写外地拍摄另行报价，因此外地价格为洽询。",
+      "facts": [
+        {
+          "en": "Sessions run two to three hours at one or two locations, with time for a wardrobe change between them.",
+          "zh": "每次拍摄两到三小时，在一到两个地点进行，两地之间留时间换装。",
+          "quote": "Wardrobe change between locations"
+        },
+        {
+          "en": "The studio delivers 40 to 80 retouched images, in print resolution and social-media formats, within 7 to 10 business days.",
+          "zh": "摄影室交付 40 到 80 张修图照片，有印刷分辨率和社交媒体两种格式，七到十个工作日内交付。",
+          "quote": "Turnaround: 7–10 business days"
+        },
+        {
+          "en": "It plans the location and timing with the couple, and recommends golden hour.",
+          "zh": "摄影室会和新人一起商量地点和拍摄时间，建议在日落前的黄金时段拍。",
+          "quote": "Location consultation and timing for best light (golden hour recommended)"
+        },
+        {
+          "en": "Popular KL locations it names include KLCC Park, Perdana Botanical Gardens, Thean Hou Temple, Merdeka Square and FRIM.",
+          "zh": "它列出的吉隆坡热门地点包括 KLCC 公园、Perdana 植物园、天后宫、独立广场和 FRIM 森林研究院。",
+          "quote": "Forest Research Institute Malaysia (FRIM) for lush greenery"
+        },
+        {
+          "en": "Destination sessions in Melaka, Cameron Highlands and Langkawi are quoted separately, depending on travel.",
+          "zh": "马六甲、金马仑高原和兰卡威的外地拍摄另行报价，视交通安排而定。",
+          "quote": "Destination sessions (Melaka, Cameron Highlands, Langkawi) quoted separately based on travel requirements."
+        }
+      ],
       "sourceIds": [
         "sorot-prewedding-html"
       ]
@@ -370,6 +712,28 @@
       "phone": "0179717889",
       "summaryEn": "Indoor and outdoor pre-wedding from-prices printed on the studio’s package page. Other services on that page are not wedding shoots and are omitted.",
       "summaryZh": "摄影室配套页上的室内与户外婚纱起价。同一页的其他服务不是婚纱拍摄，没有收录。",
+      "facts": [
+        {
+          "en": "Besides photography, the studio rents bridal gowns, bridesmaid dresses, evening dresses, men’s suits and Chinese kua.",
+          "zh": "除了摄影，摄影室也出租婚纱、伴娘服、晚礼服、男士西装和中式褂。",
+          "quote": "Chinese KUA"
+        },
+        {
+          "en": "Its galleries cover pre-wedding shoots in Kuala Lumpur and Johor Bahru, ROM photography, and wedding-day photography and video.",
+          "zh": "它的作品集包括吉隆坡和新山的婚纱照、注册婚礼摄影，以及婚礼当天的摄影和录像。",
+          "quote": "Gallery - Pre-Wedding (JB)"
+        },
+        {
+          "en": "Each package on the page asks couples to contact the studio for more details.",
+          "zh": "页面上每一款配套都请新人联系摄影室了解详情。",
+          "quote": "Contact us for more details"
+        },
+        {
+          "en": "The page is run by Ketvondee Wedding Studio Sdn. Bhd.",
+          "zh": "页面所属的公司是 Ketvondee Wedding Studio Sdn. Bhd.。",
+          "quote": "Ketvondee Wedding Studio Sdn. Bhd."
+        }
+      ],
       "sourceIds": [
         "ketvondee-packages-html"
       ]
@@ -385,6 +749,78 @@
       "summaryZh": "2026 年婚纱配套，部分含 That White Dress 礼服。页面上的外地费用限于马来西亚境内。没有印某个海外国家的价格。",
       "sourceIds": [
         "unplanned-prewedding-html"
+      ]
+    },
+    {
+      "slug": "grand-hyatt-kuala-lumpur",
+      "name": "Grand Hyatt Kuala Lumpur",
+      "category": "banquet",
+      "areaSlug": "kuala-lumpur",
+      "city": "Kuala Lumpur",
+      "website": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+      "phone": "+60 3 2182 1234",
+      "venueKind": "hotel",
+      "summaryEn": "The hotel’s wedding page describes its venues and services and asks couples to request pricing. It does not print a package price.",
+      "summaryZh": "酒店婚宴页介绍了场地和服务，请新人另行询价，没有印出配套价格。",
+      "facts": [
+        {
+          "en": "The hotel says it has 13 wedding venues; its wedding page describes five of them.",
+          "zh": "酒店说它有 13 个婚礼场地，婚宴页介绍了其中五个。",
+          "quote": "with our 13 wedding venues"
+        },
+        {
+          "en": "Its ballrooms are oval and pillar-less, with crystal chandeliers.",
+          "zh": "它的宴会厅呈椭圆形、没有柱子，挂有水晶吊灯。",
+          "quote": "Our magnificent oval-shaped, pillar-less ballrooms are adorned with crystal chandeliers"
+        },
+        {
+          "en": "The Grand Ballroom is the largest space, at 11,248 sq ft.",
+          "zh": "大宴会厅是最大的场地，面积 11,248 平方英尺。",
+          "quote": "Largest Space 11,248 sq ft"
+        },
+        {
+          "en": "The Grand Salon is a smaller version of the Grand Ballroom: 620 square metres, with a 4.2-metre clear ceiling.",
+          "zh": "Grand Salon 是缩小版的大宴会厅，面积 620 平方米，净高 4.2 米。",
+          "quote": "Grand Salon is a smaller duplicate of the Grand Ballroom measuring at 620 square metres"
+        },
+        {
+          "en": "Poolside Residence is five private event rooms, 300 to 304, with floor-to-ceiling windows, over 765 square metres.",
+          "zh": "Poolside Residence 由 300 至 304 五间私人活动室组成，有落地窗，面积超过 765 平方米。",
+          "quote": "Poolside Residence is a collection of five private event rooms"
+        },
+        {
+          "en": "Poolhouse is a 150-square-metre glasshouse by the pool with an al fresco terrace, which the hotel suggests for small events such as after-parties.",
+          "zh": "Poolhouse 是泳池边 150 平方米的玻璃屋，附露天平台，酒店建议用来办婚宴后的派对等小型活动。",
+          "quote": "Measuring 150 square metres complete with an al fresco terrace"
+        },
+        {
+          "en": "Grand Residence is 535 square metres, panelled in walnut burl, and suited to cocktail receptions.",
+          "zh": "Grand Residence 面积 535 平方米，墙面是胡桃木瘤纹饰板，适合鸡尾酒会。",
+          "quote": "Grand Residence spans over 535 square metres"
+        },
+        {
+          "en": "The bridal room is included in the wedding packages, and wedding guests are offered preferred room rates.",
+          "zh": "婚宴配套包含新娘房，出席婚礼的宾客也可享优惠房价。",
+          "quote": "The bridal room is included in our wedding packages."
+        },
+        {
+          "en": "Each venue’s price is given only on request, through Hyatt’s enquiry form.",
+          "zh": "每个场地的价格都要通过凯悦的询价表另行索取。",
+          "quote": "Request Pricing"
+        },
+        {
+          "en": "Services listed: a wedding specialist, an on-site florist, custom cakes, ESSA Spa treatments and photographer recommendations.",
+          "zh": "页面列出的服务有：婚礼顾问、驻店花艺师、订制蛋糕、ESSA Spa 护理，以及推荐摄影师。",
+          "quote": "Our on-site florist will assist you"
+        },
+        {
+          "en": "World of Hyatt members who request offer code HMOON in their contract by 31 December 2028 earn bonus points.",
+          "zh": "World of Hyatt 会员若在 2028 年 12 月 31 日前于合约中申请优惠码 HMOON，可赚取奖励积分。",
+          "quote": "in your contract by December 31, 2028"
+        }
+      ],
+      "sourceIds": [
+        "grand-hyatt-kl-weddings-html"
       ]
     }
   ],
@@ -1971,6 +2407,15 @@
       "bytes": 581361,
       "status": 200,
       "robotsNotes": "no matching disallow"
+    },
+    {
+      "id": "grand-hyatt-kl-weddings-html",
+      "url": "https://www.hyatt.com/grand-hyatt/en-US/kuagh-grand-hyatt-kuala-lumpur/weddings",
+      "fetchedAt": "2026-12-23T09:54:00Z",
+      "sha256": "2c03f239008eab53fa0153949b9267572a70d799e39f2bf223a2ab2e5825866e",
+      "bytes": 6020,
+      "status": 200,
+      "robotsNotes": "no matching disallow for this path; www.hyatt.com refuses direct fetches from the build environment, so the page text was copied from a browser session"
     }
   ],
   "skipped": [

@@ -164,6 +164,11 @@ async function main() {
     if (!corpus.includes(vendor.mustMention)) {
       issues.push({ level: "error", message: `${vendor.slug}: snapshot set does not contain ${JSON.stringify(vendor.mustMention)}` });
     }
+    for (const fact of vendor.facts ?? []) {
+      if (!corpus.includes(fact.quote)) {
+        issues.push({ level: "error", message: `${vendor.slug}: snapshot set does not contain fact quote ${JSON.stringify(fact.quote)}` });
+      }
+    }
   }
 
   const approvals = loadApprovals();

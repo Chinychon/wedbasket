@@ -32,3 +32,24 @@ test("no inclusion is cut off mid-sentence by a PDF line wrap", () => {
 test("vendor websites are https", () => {
   for (const vendor of data.vendors) assert.ok(/^https:\/\//.test(vendor.website), vendor.slug);
 });
+
+test("vendor facts quote their snapshot and carry no price", () => {
+  for (const vendor of data.vendors as { slug: string; sourceIds: string[]; facts?: { en: string; zh: string; quote: string }[] }[]) {
+    if (!vendor.facts) continue;
+    const corpus = vendor.sourceIds
+      .map((id) => {
+        try {
+          return readFileSync(`data/snapshots/${id}/text.txt`, "utf8");
+        } catch {
+          return "";
+        }
+      })
+      .join("\n");
+    for (const fact of vendor.facts) {
+      assert.ok(corpus.includes(fact.quote), `${vendor.slug}: ${fact.quote}`);
+      // Prices reach the site only through signed extractions, never through a fact line.
+      for (const text of [fact.en, fact.zh]) assert.ok(!/\b(RM|MYR)\s?\d/.test(text), `${vendor.slug}: ${text}`);
+      assert.ok(fact.zh.length > 0 && fact.en.length > 0, vendor.slug);
+    }
+  }
+});

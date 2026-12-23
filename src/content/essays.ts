@@ -63,16 +63,17 @@ export const ESSAYS: Record<string, Essay> = {
   },
   bridal: {
     en: [
-      "Pre-wedding photography in Kuala Lumpur is sold as a session package more often than as an hourly studio rate. The three studios on this list each publish a page with a starting price or a fixed package price. Sorot Studio prints a single-location from-price and a dual-location from-price, and says destination sessions are quoted separately. Ketvondee Studio prints an indoor from-price and an outdoor from-price. Unplanned Moments prints three 2026 packages and two Malaysia outstation fees.",
-      "Those packages are not interchangeable. A from-price is a floor the studio printed, not a promise that every location, outfit count, or hour is included. Unplanned Moments names wardrobe arrangements, including packages that use gowns from That White Dress. That is a printed inclusion, not a separate gown-shop price. Standalone gown hire is a later category and has no sourced fee yet.",
+      "Pre-wedding photography in Kuala Lumpur is sold as a session package more often than as an hourly studio rate. The first three studios filed, Sorot Studio, Ketvondee Studio and Unplanned Moments, each publish a page with a starting price or a fixed package price. Sorot Studio prints a single-location from-price and a dual-location from-price, and says destination sessions are quoted separately. Ketvondee Studio prints an indoor from-price and an outdoor from-price. Unplanned Moments prints three 2026 packages and two Malaysia outstation fees.",
+      "Those packages are not interchangeable. A from-price is a floor the studio printed, not a promise that every location, outfit count, or hour is included. Unplanned Moments names wardrobe arrangements, including packages that use gowns from That White Dress. That is a printed inclusion, not a separate gown-shop price. Standalone gown hire is filed only where a studio prints its own fee, as Mon Cheri Signature Bridal does.",
       "Photographers who work only through Instagram, or who publish a gallery without a price, are not on this list. WedBasket does not estimate a session fee from a portfolio. If a studio later prints a price, WedBasket can file that page. Until then the honest line is that the price is not yet sourced.",
-      "The bridal list is also the photographer list. There is no second directory of the same three studios under another heading. A couple looking for a photographer and a couple looking for a pre-wedding package are reading the same sourced sheets.",
+      "The bridal list is also the photographer list. The photographers page only lifts the photography and video lines out of the same sheets. A couple looking for a photographer and a couple looking for a pre-wedding package are reading the same sourced sheets.",
+      "Later entries include ME Studio, Stories, Mon Cheri Signature Bridal, Zest Studio and Amlicia Makeup Hair. Their prices are listed as each page prints them. Amlicia’s page prints no currency symbol, so the site does not rewrite those figures as ringgit. Zest Studio’s price page gives no location. Where an original price and a current price are both printed, both lines stay, and no discount is worked out from them.",
     ],
     zh: [
-      "吉隆坡的婚纱摄影，更常按拍摄配套出售，而不是按摄影棚钟点。名单上的三家摄影室都在自己的页面公布了起价或固定配套价。Sorot Studio 印了单场景起价和双场景起价，并写外地拍摄另行报价。Ketvondee Studio 印了室内起价和室外起价。Unplanned Moments 印了三款 2026 年配套，以及两项马来西亚境内的外地费用。",
-      "这些配套不能互换。起价是摄影室印出的下限，不是保证每个场景、每套衣服或每个小时都包括在内。Unplanned Moments 写了服装安排，其中有使用 That White Dress 礼服的配套。那是印出的包含项目，不是独立礼服店的价格。单独租礼服是后面的类别，目前还没有找到出处的费用。",
+      "吉隆坡的婚纱摄影，更常按拍摄配套出售，而不是按摄影棚钟点。最早入档的三家摄影室 Sorot Studio、Ketvondee Studio 和 Unplanned Moments，都在自己的页面公布了起价或固定配套价。Sorot Studio 印了单场景起价和双场景起价，并写外地拍摄另行报价。Ketvondee Studio 印了室内起价和室外起价。Unplanned Moments 印了三款 2026 年配套，以及两项马来西亚境内的外地费用。",
+      "这些配套不能互换。起价是摄影室印出的下限，不是保证每个场景、每套衣服或每个小时都包括在内。Unplanned Moments 写了服装安排，其中有使用 That White Dress 礼服的配套。那是印出的包含项目，不是独立礼服店的价格。单独租礼服的价格，只在摄影室自己印出时才入档，例如 Mon Cheri Signature Bridal。",
       "只在 Instagram 接洽、或只放作品集而不印价格的摄影师，不在这份名单上。婚篮不会从作品集估计拍摄费。若摄影室日后印出价格，婚篮可以收录该页。在那之前，老实的写法是价格尚未找到出处。",
-      "婚纱名单也是摄影师名单。同样三家摄影室不会在另一个标题下再做一份名录。找摄影师的新人和找婚纱配套的新人，读的是同一批已找到出处的价目。",
+      "婚纱名单也是摄影师名单。摄影师页只是把同一批价目里的摄影和录像条目单独列出。找摄影师的新人和找婚纱配套的新人，读的是同一批已找到出处的价目。",
       "后来入档的还有 ME Studio、Stories、Mon Cheri Signature Bridal、Zest Studio 和 Amlicia Makeup Hair。这些价格按各家页面原文列出。Amlicia 的页面没有印货币符号，因此本站不把那些数字改写成令吉。Zest Studio 的价目页没有写地点。原价和现价若同时印出，两行都保留，不把折扣自行算成另一个价格。",
     ],
   },
