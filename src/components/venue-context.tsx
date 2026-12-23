@@ -19,10 +19,11 @@ function vendorName(slug: string): string {
 }
 
 function figureText(figure: Figure | null, locale: Locale): string {
-  if (!figure) return locale === "zh" ? "价格尚未找到出处" : "price not yet sourced";
+  if (!figure) return locale === "zh" ? "没有每席价格" : "no per-table price on file";
+  const lapsed = figure.stale ? (locale === "zh" ? "，已过印刷日期" : ", past its printed date") : "";
   const amount = figure.high != null ? `${money(figure.low)}–${money(figure.high).replace(/^RM\s?/, "")}` : money(figure.low);
-  if (figure.secondary) return `${amount}${locale === "zh" ? "，指南区间" : ", guide range"}`;
-  return `${amount} ${basisLabel(figure.basis, locale)}${locale === "zh" ? "，场地价目" : ", own sheet"}`;
+  if (figure.secondary) return `${amount}${locale === "zh" ? "，指南区间" : ", guide range"}${lapsed}`;
+  return `${amount} ${basisLabel(figure.basis, locale)}${locale === "zh" ? "，场地价目" : ", own sheet"}${lapsed}`;
 }
 
 /** "RM 190 above this page’s starting figure" or the Chinese equivalent. */
@@ -46,11 +47,13 @@ function PeerList({
   peers,
   locale,
   target,
+  basis,
   showArea = true,
 }: {
   peers: Peer[];
   locale: Locale;
   target: number | null;
+  basis?: string;
   showArea?: boolean;
 }) {
   return (
@@ -61,7 +64,15 @@ function PeerList({
           {": "}
           {figureText(figure, locale)}
           {showArea ? (locale === "zh" ? `，${areaName(vendor.areaSlug, locale)}` : `, ${areaName(vendor.areaSlug, locale)}`) : ""}
-          {withDiff(diffText(figure?.low, target, locale), locale)}
+          {withDiff(
+            [
+              diffText(figure?.low, target, locale),
+              figure && basis && figure.basis !== basis ? (locale === "zh" ? "税项写法不同" : "different tax wording") : "",
+            ]
+              .filter(Boolean)
+              .join(locale === "zh" ? "；" : "; "),
+            locale,
+          )}
         </li>
       ))}
     </ul>
@@ -84,8 +95,9 @@ function standingText(standing: Standing, low: number, locale: Locale, selfInPoo
       ? `the ${standing.count}${selfInPool ? " other" : ""} guide ranges on file`
       : `the ${standing.count}${selfInPool ? " other" : ""} venues that publish their own per-table price`;
   const position = gap === 0 ? "matches" : `is ${money(Math.abs(gap))} ${gap > 0 ? "above" : "below"}`;
-  const same = standing.same ? `; ${standing.same} share this starting figure` : "";
-  return `${money(low)} ${position} the median start among ${pool} (${money(standing.medianLow)}). ${standing.lower} start lower and ${standing.higher} start higher${same}.`;
+  const same = standing.same ? `; ${standing.same} ${standing.same === 1 ? "shares" : "share"} this starting figure` : "";
+  const verb = (count: number) => (count === 1 ? "starts" : "start");
+  return `${money(low)} ${position} the median start among ${pool} (${money(standing.medianLow)}). ${standing.lower} ${verb(standing.lower)} lower and ${standing.higher} ${verb(standing.higher)} higher${same}.`;
 }
 
 type BudgetRow = { tables: number; low: number; high: number | null };
@@ -111,8 +123,8 @@ function Budget({
       <h3>{zh ? "按席数相乘的总额" : "The per-table figure, multiplied out"}</h3>
       <p className="note">
         {zh
-          ? `以下只是算术：本页的每席价格乘以席数。来源没有印出的费用一律不加，所以服务费、税项（${basis}）、开瓶费和其他加项都不在这些总数里。`
-          : `Arithmetic only: per-table figure × tables. Charges the source does not print are not added (tax wording: ${basis}).`}
+          ? `以下只是算术：本页的每席价格乘以席数，得出的是参考总额，不是场地的报价。来源没有印出的费用不另外加上（税项写法：${basis}），开瓶费、布置和其他加项要另向对方确认。`
+          : `Arithmetic only; unprinted charges are not added (tax wording: ${basis}).`}
       </p>
       <ul>
         {rows.map((row) => (
@@ -155,7 +167,7 @@ export function VendorFacts({ vendor, locale }: { vendor: Vendor; locale: Locale
   const showcase = facts.some((fact) => fact.showcase);
   return (
     <section className="context-block">
-      <h2>{zh ? "场地自己的页面写了什么" : "What the venue’s own page says"}</h2>
+      <h2>{zh ? "来源页面关于这家商家的内容" : "What the source page says about this vendor"}</h2>
       {showcase ? (
         <p className="note">
           {zh
@@ -215,34 +227,34 @@ export function VenueContextSections({ vendor, locale }: { vendor: Vendor; local
               ? "下面的条目与本页同名，价格来自场地自己的价目。若分店相同，以场地价目为准。"
               : "These entries share this page’s name and carry prices from the venue’s own sheet. Where the outlet is the same, the venue’s sheet is the better guide."}
           </p>
-          <PeerList peers={ctx.ownSheet} locale={locale} target={target} />
+          <PeerList peers={ctx.ownSheet} locale={locale} target={target} basis={ctx.figure?.basis} />
         </section>
       ) : null}
       {ctx.sameName.length ? (
         <section className="context-block">
           <h3>{zh ? "同名的其他条目" : "Other entries under the same name"}</h3>
-          <PeerList peers={ctx.sameName} locale={locale} target={target} />
+          <PeerList peers={ctx.sameName} locale={locale} target={target} basis={ctx.figure?.basis} />
         </section>
       ) : null}
       {ctx.samePlace.map(({ place, peers }) => (
         <section className="context-block" key={place}>
           <h3>{zh ? `同样写在 ${place} 的场地` : `Also filed at ${place}`}</h3>
-          <PeerList peers={peers} locale={locale} target={target} />
+          <PeerList peers={peers} locale={locale} target={target} basis={ctx.figure?.basis} />
         </section>
       ))}
       {ctx.nearest.length ? (
         <section className="context-block">
           <h3>{zh ? "起价最接近的场地" : "Closest starting prices on file"}</h3>
           {zh ? (
-            <p className="note">按最低每席价格与本页的差额排列。指南区间横跨多款菜单，场地价目是单一配套，两者不能直接当成同一种价格。</p>
+            <p className="note">按最低每席价格与本页的差额排列。指南区间横跨多款菜单，场地价目是单一配套；税项写法不同的价格也不能直接相比。</p>
           ) : null}
-          <PeerList peers={ctx.nearest} locale={locale} target={target} />
+          <PeerList peers={ctx.nearest} locale={locale} target={target} basis={ctx.figure?.basis} />
         </section>
       ) : null}
       {ctx.sameSource.length ? (
         <section className="context-block">
           <h3>{zh ? "同一份来源里印了价格的场地" : "Priced venues on the same source page"}</h3>
-          <PeerList peers={ctx.sameSource} locale={locale} target={target} />
+          <PeerList peers={ctx.sameSource} locale={locale} target={target} basis={ctx.figure?.basis} />
         </section>
       ) : null}
       {ctx.kindPeers.length ? (
@@ -267,6 +279,24 @@ export function VenueContextSections({ vendor, locale }: { vendor: Vendor; local
           </ul>
         </section>
       ) : null}
+      {ctx.tagPeers.length ? (
+        <section className="context-block">
+          <h3>{zh ? "其他商家同一类的条目" : "Lines of the same type at other vendors"}</h3>
+          <ul>
+            {ctx.tagPeers.map(({ pkg, tag }) => (
+              <li key={pkg.id}>
+                <Link href={`/${locale}/vendors/${pkg.vendorSlug}/`}>{vendorName(pkg.vendorSlug)}</Link>
+                {" · "}
+                {zh && pkg.nameZh ? pkg.nameZh : pkg.name}
+                {": "}
+                {packageLine(pkg, locale)}
+                {` (${tag})`}
+                {withDiff(diffText(lowOf(pkg), ctx.kindLow?.low, locale), locale)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {ctx.areaOwn.length ? (
         <section className="context-block">
           <h3>
@@ -278,7 +308,7 @@ export function VenueContextSections({ vendor, locale }: { vendor: Vendor; local
                 ? `${area}自己公布价目的场地`
                 : `Venues in ${area} with their own price sheet`}
           </h3>
-          <PeerList peers={ctx.areaOwn} locale={locale} target={target} showArea={false} />
+          <PeerList peers={ctx.areaOwn} locale={locale} target={target} basis={ctx.figure?.basis} showArea={false} />
         </section>
       ) : null}
       {ctx.figure ? (

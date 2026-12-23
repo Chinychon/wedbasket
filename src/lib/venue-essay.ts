@@ -119,7 +119,8 @@ function packageBits(pkg: PackagePrice, locale: Locale): string[] {
   } else if (note) {
     bits.push(note);
   }
-  return bits;
+  // Source notes end in their own stop; the caller adds one.
+  return bits.map((bit) => bit.trim().replace(/[.。;；]+$/, ""));
 }
 
 export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale): string[] {

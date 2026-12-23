@@ -66,13 +66,14 @@ export function sourceFacts(pkgs: PackagePrice[], locale: Locale, vendor?: Vendo
         : `Lines: ${pkgs.length} on file, ${priced.length === pkgs.length ? "all" : priced.length} with an amount.`,
     );
     const lows = priced.map(lowOf).filter((value): value is number => value != null);
-    const sameUnit = new Set(priced.map((pkg) => pkg.unit)).size === 1;
+    const sameUnit =
+      new Set(priced.map((pkg) => pkg.unit)).size === 1 && new Set(priced.map((pkg) => pkg.basis)).size === 1;
     if (lows.length > 1 && sameUnit) {
       const spread = Math.max(...lows) - Math.min(...lows);
       facts.push(
         zh
-          ? `最低一条与最高一条相差 RM ${spread.toLocaleString("en-MY")}（同一计价单位）。`
-          : `The cheapest and dearest lines are RM ${spread.toLocaleString("en-MY")} apart, on the same unit.`,
+          ? `最低一条与最高一条相差 RM ${spread.toLocaleString("en-MY")}（计价单位和税项写法相同）。`
+          : `The cheapest and dearest lines are RM ${spread.toLocaleString("en-MY")} apart, on the same unit and tax wording.`,
       );
     }
   }
@@ -85,7 +86,7 @@ export function sourceFacts(pkgs: PackagePrice[], locale: Locale, vendor?: Vendo
     // A minimum table count means nothing for a studio or a gift shop.
   } else if (minimums.length) {
     const text = [...new Set(minimums.map((pkg) => (pkg.minTables ? (zh ? `${pkg.minTables} 席` : `${pkg.minTables} tables`) : zh ? `${pkg.minPax} 位` : `${pkg.minPax} persons`)))].join(zh ? "、" : ", ");
-    facts.push(zh ? `最低消费：${text}。` : `Minimum: ${text}.`);
+    facts.push(zh ? `最低要求：${text}。` : `Minimum: ${text}.`);
   } else {
     facts.push(zh ? "最低席数：来源没有印出。" : "Minimum: not printed.");
   }
@@ -114,7 +115,9 @@ export function sourceFacts(pkgs: PackagePrice[], locale: Locale, vendor?: Vendo
     facts.push(
       zh
         ? `过期：${stale.length} 条已过印刷日期，仍然保留在页面上，以免读者以为那个数字从未公布过。`
-        : `Past date: ${stale.length} ${stale.length === 1 ? "line is" : "lines are"} past the printed date and stay visible, marked, so the earlier publication is not erased.`,
+        : stale.length === 1
+          ? "Past date: 1 line is past its printed date. It stays visible, marked, so the earlier publication is not erased."
+          : `Past date: ${stale.length} lines are past their printed date. They stay visible, marked, so the earlier publication is not erased.`,
     );
   }
   const year = pkgs.find((pkg) => pkg.brochureYear)?.brochureYear;
@@ -182,9 +185,8 @@ export function questionsToAsk(
   if (pkgs.some((pkg) => pkg.stale || pkg.brochureYear)) {
     questions.push(zh ? "有没有比这一份更新的价目？" : "Is there a newer sheet than this one?");
   }
-  const kindText = `${vendor?.venueKind ?? ""} ${vendor?.category ?? ""}`;
   const allText = pkgs.map((pkg) => `${pkg.name} ${pkg.inclusions.join(" ")} ${pkg.notes ?? ""}`).join(" ");
-  if (/studio|bridal/.test(kindText)) {
+  if (vendor?.venueKind === "studio" || (!vendor?.venueKind && vendor?.category === "bridal")) {
     if (!/retouch|edited|photos|images/i.test(allText)) {
       questions.push(zh ? "会交付几张修好的照片？多久交付？" : "How many edited photos do we get, and how soon?");
     }
@@ -197,6 +199,9 @@ export function questionsToAsk(
   }
   if (/gift|tea/.test(vendor?.venueKind ?? "")) {
     questions.push(zh ? "要提前多久订购？可以送货，还是要自取？" : "How far ahead do we need to order, and can it be delivered?");
+    questions.push(
+      zh ? "礼盒里的内容可以自己挑选吗？换了内容，价格怎样算？" : "Can we choose what goes in each set, and how does that change the price?",
+    );
     if (!/minimum quantity|minimum order/i.test(allText)) {
       questions.push(zh ? "最少要订几份？" : "What is the smallest order you take?");
     }
@@ -215,7 +220,7 @@ export function questionsToAsk(
   }
   const capacityKnown =
     Boolean(vendor?.capacityNoteEn || vendor?.capacityNoteZh) ||
-    Boolean(vendor?.facts?.some((fact) => /holds up to|guests|capacit/i.test(fact.en)));
+    Boolean(vendor?.facts?.some((fact) => /holds up to|capacit/i.test(fact.en)));
   if (vendor && !capacityKnown && vendor.category === "banquet") {
     questions.push(zh ? "宴会厅最多能摆几席？" : "How many tables does the room hold?");
   }
@@ -246,12 +251,25 @@ export function readingGuide(pkgs: PackagePrice[], locale: Locale, vendor: Vendo
   const lead = priced.find((pkg) => pkg.unit === "per_table") ?? priced[0];
   const unit = lead.unit === "per_table" ? (zh ? "每席" : "per table") : lead.unit === "per_person" ? (zh ? "每位" : "per person") : zh ? "整套" : "one package";
   const basis = lead.basis === "nett" ? (zh ? "净价" : "nett") : lead.basis === "plus_plus" ? "++" : lead.basis === "plus" ? "+" : lead.basis === "before_tax" ? (zh ? "另加 8% 服务税" : "before 8% service tax") : zh ? "没有印出" : "not printed";
-  const min = lead.minTables ? (zh ? `${lead.minTables} 席` : `${lead.minTables} tables`) : lead.minPax ? (zh ? `${lead.minPax} 位` : `${lead.minPax} persons`) : null;
+  const order = (lead.notes || "").match(/minimum quantity of (\d+)/i);
+  const min = lead.minTables
+    ? zh
+      ? `${lead.minTables} 席`
+      : `${lead.minTables} tables`
+    : lead.minPax
+      ? zh
+        ? `${lead.minPax} 位`
+        : `${lead.minPax} persons`
+      : order
+        ? zh
+          ? `最少订 ${order[1]} 份`
+          : `an order of ${order[1]}`
+        : null;
   const end = lead.validUntil ?? null;
   const amount = amountText(lead);
   const label = zh && lead.nameZh ? lead.nameZh : lead.name;
   if (zh) {
-    return `拿 ${name} 和别家比较时，可以按这个顺序读 ${label}：先看计价单位，这里是${unit}；再看税项，这里是${basis}；然后看最低消费，${min ? `这里是 ${min}` : "来源没有印出"}；接着看有效期，${end ? `印到 ${end}` : "来源没有印出结束日期"}；最后才看金额，${amount ? `原文是 ${amount}` : "没有印出"}。单位或税项不同的两个数字，不能直接相比。`;
+    return `拿 ${name} 和别家比较时，可以按这个顺序读 ${label}：先看计价单位，这里是${unit}；再看税项，这里是${basis}；然后看最低要求，${min ? `这里是 ${min}` : "来源没有印出"}；接着看有效期，${end ? `印到 ${end}` : "来源没有印出结束日期"}；最后才看金额，${amount ? `原文是 ${amount}` : "没有印出"}。单位或税项不同的两个数字，不能直接相比。`;
   }
   return `To set ${name} beside another venue, read ${label} in this order: the unit (${unit}), the tax wording (${basis}), the minimum (${min ?? "not printed"}), the end date (${end ?? "not printed"}), and only then the amount (${amount ?? "not printed"}). Two figures with a different unit or tax wording cannot be compared directly.`;
 }

@@ -13,6 +13,10 @@ export type Figure = {
   basis: Basis;
   unit: PriceUnit;
   secondary: boolean;
+  /** The lowest line is past the date its source printed. */
+  stale: boolean;
+  /** The line the low figure comes from. */
+  lead: PackagePrice;
 };
 
 export type Peer = { vendor: Vendor; figure: Figure | null };
@@ -77,15 +81,21 @@ function highOf(pkg: PackagePrice): number | null {
   return pkg.rangeHigh ?? pkg.amount ?? null;
 }
 
-/** The lowest per-table figure on file for a vendor, and the highest per-table figure beside it. */
-export function perTableFigure(slug: string): Figure | null {
-  const all = packagesFor(slug).filter((pkg) => pkg.unit === "per_table" && lowOf(pkg) != null);
-  // A venue's own sheet outranks a guide range for the same venue.
+/**
+ * The lowest per-table figure on file for a vendor, and the highest figure beside it on the
+ * same terms (same tax wording, same table size), so one label never spans two bases.
+ */
+export function perTableFigure(slug: string, keep: (pkg: PackagePrice) => boolean = () => true): Figure | null {
+  const all = packagesFor(slug).filter((pkg) => pkg.unit === "per_table" && lowOf(pkg) != null && keep(pkg));
+  // A venue's own sheet outranks a guide range for the same venue, and a current line outranks a lapsed one.
   const own = all.filter((pkg) => !pkg.secondary);
-  const rows = own.length ? own : all;
+  const sourced = own.length ? own : all;
+  const current = sourced.filter((pkg) => !pkg.stale);
+  const rows = current.length ? current : sourced;
   if (!rows.length) return null;
   const lowest = rows.reduce((best, pkg) => (lowOf(pkg)! < lowOf(best)! ? pkg : best));
-  const highs = rows.map(highOf).filter((value): value is number => value != null);
+  const alike = rows.filter((pkg) => pkg.basis === lowest.basis && paxPerTable(pkg) === paxPerTable(lowest));
+  const highs = alike.map(highOf).filter((value): value is number => value != null);
   const high = highs.length ? Math.max(...highs) : null;
   return {
     low: lowOf(lowest)!,
@@ -93,7 +103,26 @@ export function perTableFigure(slug: string): Figure | null {
     basis: lowest.basis,
     unit: "per_table",
     secondary: Boolean(lowest.secondary),
+    stale: Boolean(lowest.stale),
+    lead: lowest,
   };
+}
+
+/** Table counts worth multiplying out: from the line's own minimum (and maximum) when it prints one. */
+export function tableCounts(pkg: PackagePrice): number[] {
+  const pax = paxPerTable(pkg) ?? (pkg.minPax || pkg.maxPax ? 10 : null);
+  const minTables = pkg.minTables ?? (pkg.minPax && pax ? Math.ceil(pkg.minPax / pax) : null);
+  const maxTables = pkg.maxTables ?? (pkg.maxPax && pax ? Math.floor(pkg.maxPax / pax) : null);
+  const counts = minTables
+    ? [minTables, minTables + 10, minTables + 20].filter((count) => maxTables == null || count <= maxTables)
+    : [20, 30, 40].filter((count) => maxTables == null || count <= maxTables);
+  if (maxTables != null && !counts.includes(maxTables) && (minTables == null || maxTables > minTables)) counts.push(maxTables);
+  return [...new Set(counts)].sort((a, b) => a - b);
+}
+
+/** Travel fees and top-ups are not a vendor's cheapest package. */
+export function isAddOn(pkg: PackagePrice): boolean {
+  return pkg.tags.includes("outstation") || /travel fee|top.?up|add.?on/i.test(`${pkg.name} ${pkg.notes ?? ""}`);
 }
 
 export function isRelative(a: Vendor, b: Vendor): boolean {
@@ -149,6 +178,7 @@ export type VenueContext = {
   kindLow: KindPeer | null;
   kindCount: number;
   kindCheaper: number;
+  tagPeers: { pkg: PackagePrice; tag: string }[];
   standings: Standing[];
   ownSheet: Peer[];
   sameName: Peer[];
@@ -202,7 +232,7 @@ export function venueContext(vendor: Vendor): VenueContext {
   if (figure) {
     for (const pool of ["guide", "own"] as const) {
       const lows = priced
-        .filter((item) => (pool === "guide") === Boolean(item.figure!.secondary))
+        .filter((item) => (pool === "guide") === Boolean(item.figure!.secondary) && !item.figure!.stale)
         .map((item) => item.figure!.low);
       if (lows.length < 3) continue;
       standings.push({
@@ -223,34 +253,37 @@ export function venueContext(vendor: Vendor): VenueContext {
     ? priced
         .filter((item) => !shown.has(item.vendor.slug))
         .sort(byCloseness(figure.low))
-        .slice(0, 4)
+        .slice(0, 6)
     : [];
   for (const item of nearest) shown.add(item.vendor.slug);
+
+  // Vendors whose prices or perks come from the same saved page (the Marriott showcase, say).
+  // Not for guide rows: every guide entry shares the one article, and "nearest" already covers it.
+  const sameSource = (vendor.secondary ? [] : banquets)
+    .filter((item) => !item.secondary && !shown.has(item.slug) && item.sourceIds.some((id) => vendor.sourceIds.includes(id)))
+    // Only the lines that come from the shared page itself.
+    .map((item) => ({ vendor: item, figure: perTableFigure(item.slug, (pkg) => vendor.sourceIds.includes(pkg.sourceId)) }))
+    .filter((item) => item.figure)
+    .sort(byCloseness(figure?.low ?? null))
+    .slice(0, 6);
+  for (const item of sameSource) shown.add(item.vendor.slug);
 
   const ownSheets = (BANQUET_KINDS.has(kind) ? priced : []).filter(
     (item) => !item.vendor.secondary && !shown.has(item.vendor.slug),
   );
   const inArea = ownSheets.filter((item) => item.vendor.areaSlug === vendor.areaSlug);
   // A venue alone in its area (Bandar Sunway, Putrajaya) is compared with hotels across the index instead.
-  const areaFallback = !inArea.length && kind === "hotel";
+  const othersInArea = all.some((item) => item.areaSlug === vendor.areaSlug);
+  const areaFallback = !othersInArea && kind === "hotel";
   const areaOwn = (areaFallback ? ownSheets.filter((item) => venueKind(item.vendor) === "hotel") : inArea)
     .sort(byCloseness(figure?.low ?? null))
     .slice(0, 4);
-
-  // Vendors whose prices or perks come from the same saved page (the Marriott showcase, say).
-  // Not for guide rows: every guide entry shares the one article, and "nearest" already covers it.
-  const sameSource = (vendor.secondary ? [] : banquets)
-    .filter((item) => !item.secondary && !shown.has(item.slug) && item.sourceIds.some((id) => vendor.sourceIds.includes(id)))
-    .map(peer)
-    .filter((item) => item.figure)
-    .sort(byCloseness(figure?.low ?? null))
-    .slice(0, 6);
-  for (const item of sameSource) shown.add(item.vendor.slug);
+  for (const item of areaOwn) shown.add(item.vendor.slug);
 
   // Studios, gift shops and the like: compare the cheapest priced line with others of the same kind.
   const group = (value: string) => (value === "tea" ? "gift" : value);
   const cheapest = (slug: string) => {
-    const rows = packagesFor(slug).filter((pkg) => pkg.unit === "package" && lowOf(pkg) != null);
+    const rows = packagesFor(slug).filter((pkg) => pkg.unit === "package" && lowOf(pkg) != null && !isAddOn(pkg));
     if (!rows.length) return null;
     return rows.reduce((best, pkg) => (lowOf(pkg)! < lowOf(best)! ? pkg : best));
   };
@@ -265,12 +298,27 @@ export function venueContext(vendor: Vendor): VenueContext {
           return row ? { vendor: item, low: lowOf(row)!, name: row.name } : null;
         })
         .filter((item): item is KindPeer => item != null);
+  // Lines of the same type (a guo da li set, a pre-wedding shoot) at other vendors.
+  const GENERIC = new Set(["compiled", "provisional", "currency-not-printed", "secondary", "own-brochure"]);
+  const myTags = new Set(packagesFor(vendor.slug).flatMap((pkg) => pkg.tags.filter((tag) => !GENERIC.has(tag))));
+  const tagPeers = BANQUET_KINDS.has(kind)
+    ? []
+    : catalog()
+        .packages.filter(
+          (pkg) => pkg.vendorSlug !== vendor.slug && lowOf(pkg) != null && !isAddOn(pkg) && pkg.tags.some((tag) => myTags.has(tag)),
+        )
+        .sort(
+          (a, b) =>
+            (kindLow ? Math.abs(lowOf(a)! - kindLow.low) - Math.abs(lowOf(b)! - kindLow.low) : 0) || lowOf(a)! - lowOf(b)! || a.id.localeCompare(b.id),
+        )
+        .slice(0, 5)
+        .map((pkg) => ({ pkg, tag: pkg.tags.find((tag) => myTags.has(tag))! }));
   const kindPeers = kindAll
     .sort((a, b) => (kindLow ? Math.abs(a.low - kindLow.low) - Math.abs(b.low - kindLow.low) : a.low - b.low) || a.low - b.low)
     .slice(0, 5);
 
   const budget = figure
-    ? [20, 30, 40].map((tables) => ({
+    ? tableCounts(figure.lead).map((tables) => ({
         tables,
         low: figure.low * tables,
         high: figure.high != null ? figure.high * tables : null,
@@ -279,8 +327,7 @@ export function venueContext(vendor: Vendor): VenueContext {
 
   let perGuest: VenueContext["perGuest"] = null;
   if (figure) {
-    const lead = packagesFor(vendor.slug).find((pkg) => pkg.unit === "per_table" && lowOf(pkg) === figure.low);
-    const pax = lead ? paxPerTable(lead) : null;
+    const pax = paxPerTable(figure.lead);
     if (pax) perGuest = { pax, low: figure.low / pax, high: figure.high != null ? figure.high / pax : null };
   }
 
@@ -290,6 +337,7 @@ export function venueContext(vendor: Vendor): VenueContext {
     kindPeers,
     kindLow,
     kindCount: kindAll.length,
+    tagPeers,
     kindCheaper: kindLow ? kindAll.filter((item) => item.low < kindLow.low).length : 0,
     standings,
     ownSheet,
@@ -322,18 +370,10 @@ export function packageContext(pkg: PackagePrice) {
           })
           .sort((a, b) => Math.abs(lowOf(a)! - target) - Math.abs(lowOf(b)! - target) || lowOf(a)! - lowOf(b)! || a.id.localeCompare(b.id))
           .slice(0, 4);
-  const pax0 = paxPerTable(pkg);
-  const minTables = pkg.minTables ?? (pkg.minPax && pax0 ? Math.ceil(pkg.minPax / pax0) : null);
-  const maxTables = pkg.maxTables ?? (pkg.maxPax && pax0 ? Math.floor(pkg.maxPax / pax0) : null);
-  const counts = minTables
-    ? [minTables, minTables + 10, minTables + 20].filter((count) => maxTables == null || count <= maxTables)
-    : [20, 30, 40];
-  if (maxTables != null && !counts.includes(maxTables) && (minTables == null || maxTables > minTables)) counts.push(maxTables);
+  const counts = tableCounts(pkg);
   const budget =
     pkg.unit === "per_table" && target != null
-      ? [...new Set(counts)]
-          .sort((a, b) => a - b)
-          .map((tables) => ({ tables, low: target * tables, high: pkg.rangeHigh ? pkg.rangeHigh * tables : null }))
+      ? counts.map((tables) => ({ tables, low: target * tables, high: pkg.rangeHigh ? pkg.rangeHigh * tables : null }))
       : [];
   // Where this line sits on its own sheet and across the index, for lines priced the same way.
   const sameUnitSiblings = siblings.filter((item) => item.unit === pkg.unit && lowOf(item) != null);
