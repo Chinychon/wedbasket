@@ -31,7 +31,7 @@ Leave `ALLOW_INDEX` unset. The preview then sends `X-Robots-Tag: noindex, nofoll
 Gabriel deploys this. The Worker name is `wedbasket-preview`.
 
 1. Create a D1 database named `wedbasket` and an R2 bucket named `wedbasket-images`.
-2. Put the real D1 `database_id` into `wrangler.jsonc`. The committed id is a placeholder.
+2. `wrangler.jsonc` already holds the real `wedbasket` D1 `database_id`.
 3. Apply `migrations/schema.sql`, then `migrations/seed.sql`, then `migrations/enquiries.sql`.
 4. Upload `public/editorial/*` to R2 under `editorial/`.
 5. Build, then deploy the Worker with the `out` assets, the `DB` binding and the `MEDIA` binding.
