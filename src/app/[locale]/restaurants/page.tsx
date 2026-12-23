@@ -29,11 +29,13 @@ export default async function Restaurants({ params }: LayoutProps<"/[locale]">) 
   return (
     <div className="page-hero">
       <h1>{locale === "zh" ? "中餐厅婚宴" : "Restaurant banquet rooms"}</h1>
-      <Essay paragraphs={essay("restaurants", locale)} />
       <ListingBrowser
         locale={locale}
         rows={listingRows((vendor) => venueKind(vendor) === "restaurant" && !vendor.secondary)}
       />
+      <section className="essay-after">
+        <Essay paragraphs={essay("restaurants", locale)} />
+      </section>
       <h2>{locale === "zh" ? "二手指南区间" : "Secondary guide ranges"}</h2>
       <p className="note">
         {locale === "zh"

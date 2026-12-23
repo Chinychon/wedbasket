@@ -42,12 +42,22 @@ export function sliceBetween(text: string, start: string, end: string | null, la
 
 export function bulletLines(section: string): string[] {
   const out: string[] = [];
+  let open = false;
   for (const raw of section.split("\n")) {
     const line = raw.trim();
     if (line.startsWith("•") || line.startsWith("♥")) {
       const cleaned = line.replace(/^[•♥]\s*/, "").replace(/\s+/g, " ").trim();
       if (cleaned) out.push(cleaned);
+      open = Boolean(cleaned);
+      continue;
     }
+    // pdftotext wraps a long bullet onto an indented line. Join it back so an
+    // inclusion does not end mid-sentence ("... breakfast at the").
+    if (open && line && /^\s{2,}\S/.test(raw) && /\b(the|a|an|and|or|of|for|with|to|at|in|on|per)$/i.test(out[out.length - 1])) {
+      out[out.length - 1] = `${out[out.length - 1]} ${line.replace(/\s+/g, " ")}`;
+      continue;
+    }
+    open = false;
   }
   return out;
 }

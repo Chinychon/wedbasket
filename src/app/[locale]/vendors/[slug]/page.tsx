@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/directory";
+import { SourceLink } from "@/components/source-link";
 import { CreditLine, Essay, PriceBlock } from "@/components/site";
 import { areaName } from "@/lib/areas";
 import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
@@ -55,7 +56,7 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       <p className="meta">{areaName(vendor.areaSlug, locale)}</p>
       <h1>{vendor.name}</h1>
       <p className="note">{t.notAQuote}</p>
-      <Essay paragraphs={venueEssay(vendor, locale)} />
+      <p className="lede">{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
       {vendor.secondary ? (
         <p className="note">
           {locale === "zh"
@@ -76,22 +77,34 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
         </p>
       ) : null}
       {packages.some((pkg) => pkg.brochureYear) ? (
-        <p className="note">{locale === "zh" ? "手册年份：2025。这份手册可能已被取代。" : "Brochure year: 2025. This brochure may have been superseded."}</p>
+        <p className="note">{(() => {
+            const year = packages.find((pkg) => pkg.brochureYear)?.brochureYear;
+            return locale === "zh" ? `手册年份：${year}。这份手册可能已被取代。` : `Brochure year: ${year}. This brochure may have been superseded.`;
+          })()}</p>
       ) : null}
-      {capacities()
-        .filter((row) => vendor.name.startsWith(row.venue) || row.venue.startsWith(vendor.name.split(" · ")[0]))
-        .map((row) => (
-          <p className="note" key={row.id}>
-            {row.space}: {row.capacityAsPublished}. {locale === "zh" ? "出处" : "Source"}: {row.sourceName}.{" "}
-            <a href={row.sourceUrl} title={row.sourceUrl} rel="noreferrer">
-              {row.sourceUrl.replace(/^https?:\/\//, "").split("/")[0]}
-            </a>
-            .{" "}
-            {locale === "zh" ? "读取于" : "Retrieved"} {row.retrievedAt}.
-          </p>
-        ))}
+      {(() => {
+        const rows = capacities().filter(
+          (row) => vendor.name.startsWith(row.venue) || row.venue.startsWith(vendor.name.split(" · ")[0]),
+        );
+        if (!rows.length) return null;
+        return (
+          <div className="capacity">
+            <p className="meta">{t.capacity}</p>
+            <ul>
+              {rows.map((row) => (
+                <li key={row.id}>
+                  <strong>{row.space}</strong> {row.capacityAsPublished}{" "}
+                  <span className="cite">
+                    <SourceLink url={row.sourceUrl} /> · {t.retrieved} {row.retrievedAt}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })()}
       <div className="inline-actions">
-        <Link className="btn seal" href={`/${locale}/enquire/`}>
+        <Link className="btn seal" href={`/${locale}/enquire/#referrer=vendor:${slug}&venue=${encodeURIComponent(vendor.name)}`}>
           {t.enquire}
         </Link>
         <a className="btn line" href={vendor.website} rel="noreferrer">
@@ -128,6 +141,10 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
           </section>
         ))}
       </div>
+      <section className="essay-after">
+        <h2>{locale === "zh" ? "关于这些价格" : "About these figures"}</h2>
+        <Essay paragraphs={venueEssay(vendor, locale)} />
+      </section>
       <figure className="figure">
         <Image src="/editorial/tables.jpg" alt="" width={1600} height={1000} />
         <figcaption>

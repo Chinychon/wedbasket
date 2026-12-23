@@ -9,6 +9,15 @@ function priced(packages: PackagePrice[]) {
 }
 
 export function venueEssay(vendor: Vendor, locale: Locale): string[] {
+  return tidy(venueEssayRaw(vendor, locale));
+}
+
+// Joined source text can leave doubled stops ("persons..") or a stop after a semicolon.
+function tidy(paragraphs: string[]): string[] {
+  return paragraphs.map((text) => text.replace(/([.。])\1+(?!\.)/g, "$1").replace(/;\s*\./g, ".").replace(/\s{2,}/g, " ").trim());
+}
+
+function venueEssayRaw(vendor: Vendor, locale: Locale): string[] {
   const packages = packagesFor(vendor.slug);
   const pricedPkgs = priced(packages);
   const area = areaName(vendor.areaSlug, locale);
@@ -56,8 +65,8 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
     });
     paragraphs.push(
       zh
-        ? `已签署并找到出处的价格如下。${lines.join("。")}。净价、加号和双加号保持原文，不做换算。`
-        : `Signed, sourced prices on file: ${lines.join("; ")}. Nett, plus and plus-plus stay in the venue’s wording. WedBasket does not convert them.`,
+        ? `已找到出处的价格如下。${lines.join("。")}。净价、加号和双加号保持原文，不做换算。`
+        : `Prices on file: ${lines.join("; ")}. Nett, plus and plus-plus stay in the venue’s wording. WedBasket does not convert them.`,
     );
   }
 
@@ -73,13 +82,13 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
     const inclusions = pkg.inclusions.slice(0, 6);
     if (zh) {
       paragraphs.push(
-        `${name} 这一条来自已保存的价目。${bits.length ? bits.join("；") + "。" : "价目没有另印最低席数或有效期。"}${
+        `${name} 这一条照抄场地的价目。${bits.length ? bits.join("；") + "。" : "价目没有另印最低席数或有效期。"}${
           inclusions.length ? `印出的包含项目包括：${inclusions.join("；")}。` : "这一条没有另列包含项目。"
         }${pkg.amount == null && !pkg.priceAsPublished ? "价格尚未找到出处。" : ""}`,
       );
     } else {
       paragraphs.push(
-        `${name} is taken from the saved sheet. ${bits.length ? bits.join("; ") + "." : "The sheet does not print a minimum or an end date for this line."} ${
+        `${name} is copied from the venue’s sheet. ${bits.length ? bits.join("; ") + "." : "The sheet does not print a minimum or an end date for this line."} ${
           inclusions.length ? `Printed inclusions include: ${inclusions.join("; ")}.` : "This line does not list separate inclusions."
         }${pkg.amount == null && !pkg.priceAsPublished ? " Price not yet sourced." : ""}`,
       );
@@ -89,8 +98,8 @@ export function venueEssay(vendor: Vendor, locale: Locale): string[] {
   if (sources.length) {
     paragraphs.push(
       zh
-        ? `出处：${sources.map((source) => `${source.name}，${source.url}，读取于 ${source.retrievedAt}`).join("；")}。价格以这些文件为准。文件更新后，旧的核对不再自动有效。`
-        : `Sources: ${sources.map((source) => `${source.name}, ${source.url}, retrieved ${source.retrievedAt}`).join("; ")}. The prices follow those files. If a file changes, the earlier approval no longer stands on its own.`,
+        ? `出处：${sources.map((source) => `${source.name}，${source.url}，读取于 ${source.retrievedAt}`).join("；")}。价格以这些文件为准。文件更新后，价格会重新核对。`
+        : `Sources: ${sources.map((source) => `${source.name}, ${source.url}, retrieved ${source.retrievedAt}`).join("; ")}. The prices follow those files. When a file changes, the price is checked again before it stays on the page.`,
     );
   }
 
@@ -196,5 +205,5 @@ export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale):
       : `The venue’s other packages stay on the venue page. Compare the unit, the minimum, and the date, not only the amount.`,
   );
   paragraphs.push(...readingNotes(vendor, [pkg], locale));
-  return paragraphs;
+  return tidy(paragraphs);
 }

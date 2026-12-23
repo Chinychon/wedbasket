@@ -5,32 +5,32 @@ type Essay = { en: string[]; zh: string[] };
 export const ESSAYS: Record<string, Essay> = {
   home: {
     en: [
-      "WedBasket, 婚篮, is a price index for weddings in the Klang Valley. The first file is Chinese banquet sheets: hotel ballrooms and one restaurant ballroom that print a per-table or per-person figure on their own site or PDF. A number appears here only when that file contains it. If a hotel describes a package and leaves the price off the page, the venue stays listed and the price line reads Price not yet sourced.",
+      "WedBasket, 婚篮, is a price index for weddings in the Klang Valley. It starts with Chinese wedding banquets: hotel ballrooms and Chinese restaurant ballrooms that print a per-table or per-person figure on their own site or PDF. A number appears here only when that file contains it. If a hotel describes a package and leaves the price off the page, the venue stays listed and the price line reads Price not yet sourced.",
       "The useful comparison is rarely the headline ringgit. A nett figure already includes the tax the hotel chose to fold in. A plus or plus-plus figure does not. Pullman’s dinner sheets print a table price and then say an extra 8% service tax applies. EQ’s Conservatory menus are priced per person, with a minimum of 100 persons, while the same hotel’s Diamond Ballroom menus are priced per table of ten. Those are different units. WedBasket does not convert one into the other, and it does not invent a nett equivalent for a ++ price.",
       "Dates matter as much as the amount. Marriott’s Malaysia weddings showcase printed several from-prices beside a two-day event in April 2026. That event date has passed, so those showcase figures stay on the site and are marked as past the printed date. Le Méridien’s ROM package is a different line on the same showcase: a per-person solemnisation price with a printed end date in 2027. A dinner discount on that page is not turned into a dinner price, because the original dinner price is not printed.",
       "Bridal studios are a separate list. Sorot Studio, Ketvondee Studio and Unplanned Moments each print pre-wedding packages on their own pages. Destination work that the studio says is quoted separately stays unsourced. Church fees, tea-ceremony sets, guo da li gift baskets and wedding cars are real parts of a Malaysian wedding, and they have their own pages. Those pages explain common practice in ordinary language. They do not invent a parish donation, a tea-set hire fee, or a car rate.",
-      "Every priced row on this site carries the source name, the source URL, and the date the file was read. We keep the saved page. If that page later changes, the earlier figure stays off the index until someone checks the new page. That is slower than copying a figure from a search snippet, and it is the point of the index.",
+      "Every price on this site carries the source name, the link, and the date the page was read. When a venue changes its sheet, the price is checked again before it stays on the site. That is slower than copying a figure from a search snippet, and it is the point of WedBasket.",
     ],
     zh: [
       "婚篮 WedBasket 是巴生谷婚礼价格索引。第一批档案是中式婚宴：酒店宴会厅，以及一家印出每席价格的中餐厅。数字只在商家自己的网页或 PDF 里出现时才写上本站。如果酒店介绍了配套却没有印价格，场地仍列出，价格一行写「价格尚未找到出处」。",
       "真正能比较的，往往不是标题上的令吉。净价已经把酒店选择计入的税算进去。加号或双加号还没有。Pullman 的晚宴价目印了每席价格，并写明另加 8% 服务税。EQ 的 Conservatory 按位计价，最低 100 人；同一酒店的 Diamond 宴会厅按十人一席计价。这是两种单位。婚篮不做换算，也不会替 ++ 价格编一个净价。",
       "日期和金额一样重要。万豪马来西亚婚宴展示页把若干起价印在 2026 年 4 月一场两日活动旁边。活动日期已过，这些展示价仍留在站上，并标明已过印刷日期。同一页上 Le Méridien 的注册婚礼是另一行：每人价格，有效期印到 2027 年。晚宴折扣不会被写成晚宴价格，因为原价没有印出。",
       "婚纱摄影是另一份名单。Sorot Studio、Ketvondee Studio 与 Unplanned Moments 都在自己的页面印了婚纱配套。摄影室写明另行报价的外地拍摄，保持未找到出处。教堂费用、敬茶配套、过大礼礼篮和婚车都是马来西亚婚礼里真实的部分，各有自己的页面。这些页面用平常的话说明常见做法，不会编造堂区奉献、茶具租金或车资。",
-      "本站每一条已标价记录都带着出处名称、网址和读取日期。我们保存商家原来的页面。页面若后来改了，原先的数字先不继续当作现行价格，直到有人重新核对新页面。这比从搜索摘要抄一个数字慢，而这正是这份索引要做的事。",
+      "本站每一个价格都带着出处名称、链接和读取日期。场地更新价目时，价格会重新核对，才继续留在网站上。这比从搜索摘要抄一个数字慢，而这正是婚篮要做的事。",
     ],
   },
   banquets: {
     en: [
-      "A Chinese wedding banquet in the Klang Valley is usually sold as a table of ten, sometimes as a per-person Conservatory menu, and sometimes only as a conversation with the hotel. This list keeps those cases apart. Venues with a signed, sourced figure show that figure in the hotel’s own tax language. Venues whose saved page has no package price stay on the list so a couple can still open the sheet and see what the hotel did print: a ballroom name, a capacity line, a set of perks.",
+      "A Chinese wedding banquet in the Klang Valley is usually sold as a table of ten, sometimes as a per-person Conservatory menu, and sometimes only as a conversation with the hotel. This list keeps those cases apart. Venues with a sourced figure show that figure in the hotel’s own tax language. Venues whose saved page has no package price stay on the list so a couple can still open the sheet and see what the hotel did print: a ballroom name, a capacity line, a set of perks.",
       "Hotel ballrooms and restaurant ballrooms sit in the same banquet file because couples compare them for the same dinner. Hao Xiang Chi at ICC Pudu is a restaurant, not a hotel. Its 2026 PDF prints four nett menus per table of ten and says the Sky Ballroom seats up to 40 tables. That is a different room from a hotel grand ballroom with a 30-table minimum, and the listing keeps the printed minimum or maximum beside the price.",
       "Filters on this page change the view. They do not change the stored price. A maximum price hides a venue whose sourced figure sits above that ceiling. It does not estimate a cheaper package the hotel did not print. Sorting by price uses the lowest current sourced figure at that venue. A showcase price past its printed date stays visible unless the freshness filter is on.",
-      "Area pages exist for Kuala Lumpur, Petaling Jaya, Puchong, Putrajaya, Damansara and Bandar Sunway because those places already have at least one filed venue. Singapore is named in the brief and has no filed sheet yet, so that area page stays out of the index until a source exists. Price-band pages are built only when at least three venues share a band. A band with one hotel would be a thin copy of that hotel’s own page.",
+      "To start from a place, open an area page: Kuala Lumpur, Petaling Jaya, Puchong, Putrajaya, Damansara Heights and Bandar Sunway each have at least one filed venue. To start from a budget, the price index groups venues by their lowest per-table figure, so you can see which rooms sit inside the number you have in mind.",
     ],
     zh: [
-      "巴生谷的中式婚宴，通常按十人一席出售，有时按 Conservatory 的每位计价，有时只剩与酒店面谈。这份名单把这些情况分开。有已签署出处的数字，就按酒店自己的税项写法列出。保存的页面没有配套价格的场地仍留在名单上，新人仍可打开价目，看酒店究竟印了什么：宴会厅名称、容量，或一组礼遇。",
+      "巴生谷的中式婚宴，通常按十人一席出售，有时按 Conservatory 的每位计价，有时只剩与酒店面谈。这份名单把这些情况分开。有出处的数字，就按酒店自己的税项写法列出。保存的页面没有配套价格的场地仍留在名单上，新人仍可打开价目，看酒店究竟印了什么：宴会厅名称、容量，或一组礼遇。",
       "酒店宴会厅和餐厅宴会厅放在同一份婚宴档案里，因为新人比较的是同一顿晚宴。ICC Pudu 的 Hao Xiang Chi 是餐厅，不是酒店。它的 2026 年 PDF 印了四款净价菜单，每席十人，并写天空宴会厅最多 40 席。这和最低 30 席的酒店大会堂不是同一种房间，名单会把印出的最低或最高席数写在价格旁边。",
       "这一页的筛选只改变眼前的列表，不改已存的价格。最高价格会藏起已有出处、但高于上限的场地。它不会估算酒店没有印出的更便宜配套。按价格排序，用的是该场地目前最低的已出处数字。已过印刷日期的展示价仍然可见，除非打开了日期筛选。",
-      "吉隆坡、八打灵再也、蒲种、布城、白沙罗高原和双威有地区页，因为这些地方已经至少有一家入档场地。计划里有新加坡，但还没有入档价目，因此该地区页在有出处之前不进入索引。价格区间页只在至少三家场地落在同一区间时才生成。只有一家酒店的区间，会变成那家酒店页面的稀薄副本。",
+      "想从地点开始，可以打开地区页：吉隆坡、八打灵再也、蒲种、布城、白沙罗高原和双威都至少有一家入档场地。想从预算开始，价格索引按每家场地最低的每席价格分组，方便看出哪些宴会厅落在你心里的数字之内。",
     ],
   },
   restaurants: {
@@ -65,13 +65,13 @@ export const ESSAYS: Record<string, Essay> = {
     en: [
       "Pre-wedding photography in Kuala Lumpur is sold as a session package more often than as an hourly studio rate. The three studios on this list each publish a page with a starting price or a fixed package price. Sorot Studio prints a single-location from-price and a dual-location from-price, and says destination sessions are quoted separately. Ketvondee Studio prints an indoor from-price and an outdoor from-price. Unplanned Moments prints three 2026 packages and two Malaysia outstation fees.",
       "Those packages are not interchangeable. A from-price is a floor the studio printed, not a promise that every location, outfit count, or hour is included. Unplanned Moments names wardrobe arrangements, including packages that use gowns from That White Dress. That is a printed inclusion, not a separate gown-shop price. Standalone gown hire is a later category and has no sourced fee yet.",
-      "Photographers who work only through Instagram, or who publish a gallery without a price, are not on this list. WedBasket does not estimate a session fee from a portfolio. If a studio later prints a price, we save that page and show the figure with its source. Until then the honest line is that the price is not yet sourced.",
+      "Photographers who work only through Instagram, or who publish a gallery without a price, are not on this list. WedBasket does not estimate a session fee from a portfolio. If a studio later prints a price, WedBasket can file that page. Until then the honest line is that the price is not yet sourced.",
       "The bridal list is also the photographer list. There is no second directory of the same three studios under another heading. A couple looking for a photographer and a couple looking for a pre-wedding package are reading the same sourced sheets.",
     ],
     zh: [
       "吉隆坡的婚纱摄影，更常按拍摄配套出售，而不是按摄影棚钟点。名单上的三家摄影室都在自己的页面公布了起价或固定配套价。Sorot Studio 印了单场景起价和双场景起价，并写外地拍摄另行报价。Ketvondee Studio 印了室内起价和室外起价。Unplanned Moments 印了三款 2026 年配套，以及两项马来西亚境内的外地费用。",
       "这些配套不能互换。起价是摄影室印出的下限，不是保证每个场景、每套衣服或每个小时都包括在内。Unplanned Moments 写了服装安排，其中有使用 That White Dress 礼服的配套。那是印出的包含项目，不是独立礼服店的价格。单独租礼服是后面的类别，目前还没有找到出处的费用。",
-      "只在 Instagram 接洽、或只放作品集而不印价格的摄影师，不在这份名单上。婚篮不会从作品集估计拍摄费。若摄影室日后印出价格，我们会保存该页，并连同出处一起列出。在那之前，老实的写法是价格尚未找到出处。",
+      "只在 Instagram 接洽、或只放作品集而不印价格的摄影师，不在这份名单上。婚篮不会从作品集估计拍摄费。若摄影室日后印出价格，婚篮可以收录该页。在那之前，老实的写法是价格尚未找到出处。",
       "婚纱名单也是摄影师名单。同样三家摄影室不会在另一个标题下再做一份名录。找摄影师的新人和找婚纱配套的新人，读的是同一批已找到出处的价目。",
       "后来入档的还有 ME Studio、Stories、Mon Cheri Signature Bridal、Zest Studio 和 Amlicia Makeup Hair。这些价格按各家页面原文列出。Amlicia 的页面没有印货币符号，因此本站不把那些数字改写成令吉。Zest Studio 的价目页没有写地点。原价和现价若同时印出，两行都保留，不把折扣自行算成另一个价格。",
     ],
@@ -142,13 +142,13 @@ export const ESSAYS: Record<string, Essay> = {
   budget: {
     en: [
       "A banquet budget that starts from a sourced per-table price is a multiplication, not a quote. If a hotel prints RM2,788 nett per table and a couple plans 25 tables, the dinner line is 25 times that printed figure, before any item the sheet lists as extra. Corkage, extra hours, and a change of menu sit outside that multiplication unless the sheet includes them.",
-      "The cheat sheet on this page uses only current, signed, per-table banquet prices. Stale showcase figures are left out of the bands. Per-person Conservatory prices are left out of the per-table bands, because multiplying a per-person price by tables would invent a table price the hotel did not print. Studio packages are a different unit again.",
+      "The cheat sheet on this page uses only current, sourced, per-table banquet prices. Stale showcase figures are left out of the bands. Per-person Conservatory prices are left out of the per-table bands, because multiplying a per-person price by tables would invent a table price the hotel did not print. Studio packages are a different unit again.",
       "Price bands used here are under RM2,500, RM2,500 to RM3,499, RM3,500 to RM4,499, and RM4,500 and above, all per table, in the tax language the venue printed. A nett price and a ++ price can sit in the same band and still not be the same kind of number. The band is a finding aid. The venue page is the sheet.",
       "A full wedding budget also has church or ROM costs, photography, cars, attire, and gifts. Those lines stay blank until a source is filed. Adding a guessed car fee to a sourced dinner price would make the total look complete and would make it false.",
     ],
     zh: [
       "从已找到出处的每席价格出发的婚宴预算，是乘法，不是报价。若酒店印了每席净价 RM2,788，新人计划 25 席，晚宴一行就是 25 乘以这个印出的数字，另加价目列为额外的项目。开瓶费、超时和换菜单，除非价目写明包含，否则不在这次乘法里。",
-      "这一页的对照表只用现行、已签署、按席计价的婚宴价格。过期的展示数字不进入区间。Conservatory 的每位价格也不进入每席区间，因为用每位价格乘席数，会编出酒店没有印过的每席价格。摄影配套又是另一种单位。",
+      "这一页的对照表只用现行、有出处、按席计价的婚宴价格。过期的展示数字不进入区间。Conservatory 的每位价格也不进入每席区间，因为用每位价格乘席数，会编出酒店没有印过的每席价格。摄影配套又是另一种单位。",
       "这里使用的价格区间是每席低于 RM2,500、RM2,500 至 RM3,499、RM3,500 至 RM4,499，以及 RM4,500 及以上，税项写法按场地原文。净价和 ++ 可以落在同一区间，仍然不是同一种数字。区间是查找工具。场地页才是价目。",
       "完整的婚礼预算还有教堂或注册费用、摄影、婚车、服装和礼品。这些行在有出处之前保持空白。把猜测的车资加到已找到出处的晚宴价格上，会让总数看起来完整，也会让它变成假的。",
     ],
@@ -158,7 +158,7 @@ export const ESSAYS: Record<string, Essay> = {
       "WedBasket answers a narrow question: what did this venue or studio print, on which page, and on which date. It does not answer whether a hotel will honour that figure on a particular Saturday. A published sheet can change. The date beside the price is the date the file was read.",
       "Nett, plus, and plus-plus are kept as printed. A plus price is not rewritten as nett. A per-person price is not rewritten as a table price. If a page shows a discount and hides the original price, the discount is not turned into a price.",
       "Price not yet sourced means the saved page or PDF does not contain a package price. It does not mean the venue is free, and it does not mean the venue refused to quote. It means WedBasket does not have a public figure it can cite.",
-      "The preview site does not send enquiries to a desk, a hotel, or a WhatsApp number. The form is there so the layout can be checked. Submitting it shows a preview note and stores nothing on a live system.",
+      "An enquiry is saved for the WedBasket desk, which follows up with you about the venue you asked about. Your details are not posted on the site and are not sent to analytics. On the preview site, an enquiry is saved as a test and nobody follows it up.",
       "A couple comparing two hotels should open both venue pages and read the tax line before subtracting one price from the other. A restaurant nett price and a hotel plus price can look close and still settle differently once the bill is written. The price guide keeps medians inside one basis for that reason. Mixing bases into one average would invent a figure no sheet printed.",
       "Studios are compared on package price, not on banquet tables. A pre-wedding session priced as a package is not a per-table dinner. Outstation fees printed by Unplanned Moments are Malaysia fees on that studio’s page. An overseas country price is not printed there, so none is shown.",
       "Church, tea ceremony, guo da li and wedding-car pages are guides to common practice. They stay useful while the fee is unsourced. When a parish, a gift shop, or a car operator publishes a sheet, that sheet can be filed with a URL and a date. Until then the blank price is the accurate line.",
@@ -168,7 +168,7 @@ export const ESSAYS: Record<string, Essay> = {
       "婚篮回答的是一个窄问题：这家场地或摄影室印了什么，印在哪一页，读取日期是哪一天。它不回答酒店会不会在某个星期六兑现这个数字。公布的价目可以更改。价格旁边的日期，是文件被读取的日期。",
       "净价、加号和双加号按原文保留。加号价格不会被改写成净价。每位价格不会被改写成每席价格。若页面只写折扣、不写原价，折扣不会被变成价格。",
       "「价格尚未找到出处」的意思是，保存的页面或 PDF 没有配套价格。它不表示场地免费，也不表示场地拒绝报价。它表示婚篮没有可以引用的公开数字。",
-      "预览站不会把查询送到服务台、酒店或 WhatsApp 号码。表格在这里，是为了检查版面。送出后只显示预览说明，不会存进任何正式系统。",
+      "查询会保存给婚篮查询台，由查询台就你所问的场地跟进。你的资料不会出现在网站上，也不会送进分析工具。在预览站送出的查询只作测试保存，不会有人跟进。",
       "中文页和英文页描述同一份档案。中文名「婚篮」与 WedBasket 一起出现在字标和标题里。敬茶和过大礼的说明写的是常见做法。家庭各有不同，这些说明不是指示。",
       "比较两家酒店时，应先打开两页场地页，先读税项，再决定能不能相减。餐厅净价和酒店加号价格看起来接近，账单写出来仍可能不同。价格指南因此只在同一种计价方式里计算中位数。把不同口径混成一个平均数，会编出任何价目都没有印过的数字。",
       "摄影室按配套价格比较，不按婚宴席数比较。婚纱配套不是每席晚宴。Unplanned Moments 印出的外地费用是该页上的马来西亚费用。页面没有印某个海外国家的价格，因此本站也不写。",

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { Fraunces, Noto_Sans_SC, Noto_Serif_SC, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Jost, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import { HtmlLang } from "@/components/html-lang";
 import { allowIndex, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const serif = Fraunces({
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
-const sans = Outfit({
+const sans = Jost({
   subsets: ["latin"],
   variable: "--font-sans",
 });

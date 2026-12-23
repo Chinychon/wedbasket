@@ -36,7 +36,9 @@ function proseInclusions(section: string): string[] {
   const merged: string[] = [];
   for (const line of body) {
     if (/per table|per person|^minimum /i.test(line)) continue;
-    const continues = merged.length > 0 && /^[a-z(]/.test(line);
+    const previous = merged[merged.length - 1] ?? "";
+    const dangling = /\b(the|a|an|and|or|of|for|with|to|at|in|on|per)$/i.test(previous);
+    const continues = merged.length > 0 && (/^[a-z(]/.test(line) || dangling);
     if (continues) merged[merged.length - 1] += ` ${line}`;
     else merged.push(line);
   }
@@ -58,11 +60,11 @@ function ickl(text: string): Draft[] {
     "Two bottles of sparkling wine for toasting ceremony",
     "Fresh floral arrangements for the registration table, main table, and guest tables",
     "One function room for the bride and groom as a tea ceremony, changing or crew room",
-    "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the",
+    "Spend one night in our Bridal Suite and wake up to a romantic in-room breakfast or breakfast buffet at the Club InterContinental lounge",
     "Corkage waiver for one bottle of wine or hard liquor per table",
     "Free flow of two types of soft drinks and Chinese tea, up to a maximum of five hours",
   ];
-  for (const line of shared) need(text, line, label);
+  for (const line of shared) needLoose(text, line, label);
   const menus: Array<[string, string, number]> = [
     ["opulent-occasion", "Opulent Occasion", 3888],
     ["auspicious-affair", "Auspicious Affair", 4088],
@@ -128,7 +130,7 @@ function tao(text: string): Draft[] {
       inclusions,
       notes:
         key === "opening"
-          ? "This figure is printed before the named menus. The text layer does not put a separate menu title on this line. Inclusions above are printed once for Intimate Weddings at Tao."
+          ? "The opening price for Intimate Weddings at Tao, printed ahead of the named menus. The inclusions are printed once for all Tao menus."
           : "Inclusions are printed once for Intimate Weddings at Tao, ahead of the named menus. Tao Chinese Cuisine at InterContinental Kuala Lumpur.",
       tags: ["chinese-banquet", "dinner", "restaurant"],
     });

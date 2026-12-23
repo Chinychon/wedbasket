@@ -8,8 +8,17 @@ function indexingAllowed(env) {
   return value === "1" || value === "true";
 }
 
+export function setSecurityHeaders(headers) {
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  headers.set("Strict-Transport-Security", "max-age=31536000");
+}
+
 function withPreviewHeaders(response, env) {
   const headers = new Headers(response.headers);
+  setSecurityHeaders(headers);
   if (!indexingAllowed(env)) headers.set("X-Robots-Tag", NOINDEX);
   return new Response(response.body, {
     status: response.status,
@@ -30,6 +39,7 @@ async function serveMedia(request, env) {
   object.writeHttpMetadata(headers);
   headers.set("etag", object.httpEtag);
   headers.set("Cache-Control", "public, max-age=86400");
+  setSecurityHeaders(headers);
   if (!indexingAllowed(env)) headers.set("X-Robots-Tag", NOINDEX);
   return new Response(object.body, { headers });
 }
@@ -37,6 +47,11 @@ async function serveMedia(request, env) {
 function injectRuntime(html, env, request) {
   const bits = [];
   const production = isProductionHost(request, env);
+  // Pages are built once for preview and production. On the production host,
+  // hide the "Preview, not live" notes and mark the page as live.
+  if (production) {
+    bits.push(`<style>.preview-only{display:none!important}</style><script>window.__WEDBASKET_PROD__=true;</script>`);
+  }
   const key = env && env.POSTHOG_KEY;
   if (key && production) {
     const host = (env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "");
@@ -58,7 +73,7 @@ function injectRuntime(html, env, request) {
   return html.replace("</body>", `${bits.join("")}</body>`);
 }
 
-export default {
+const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry" || url.pathname === "/api/enquiry/") {
@@ -80,3 +95,5 @@ export default {
     return withPreviewHeaders(asset, env);
   },
 };
+
+export default worker;

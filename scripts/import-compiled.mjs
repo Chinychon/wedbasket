@@ -8,7 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const compiledDir = join(root, "data", "compiled");
@@ -86,19 +86,29 @@ function readCompiled(name) {
 }
 
 function numbersIn(text) {
-  return [...text.matchAll(/(?:RM|MYR)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/gi)].map((match) => Number(match[1].replace(/,/g, "")));
+  // "RM1,688", "MYR 2,988.00" and the trailing form "4,288 nett MYR".
+  const leading = [...text.matchAll(/(?:RM|MYR)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/gi)].map((match) => match[1]);
+  const trailing = [...text.matchAll(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:nett\s*)?(?:RM|MYR)\b/gi)].map((match) => match[1]);
+  return [...leading, ...trailing].map((value) => Number(value.replace(/,/g, "")));
 }
 
-function parsePrice(text) {
+/** "MYR 2,988.00+ (MYR 3,227.04 nett)" prints a nett equivalent in brackets. The headline is the first figure. */
+function withoutNettEquivalent(text) {
+  return text.replace(/\((?:RM|MYR)\s*[0-9][0-9,.]*\s*nett\)/gi, "").trim();
+}
+
+export function parsePrice(text) {
   const published = (text || "").trim();
+  const headline = withoutNettEquivalent(published);
   const currencyPrinted = /(?:RM|MYR)/i.test(published);
   const range = published.match(/(?:RM|MYR)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*[–-]\s*(?:RM|MYR)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i);
-  const found = numbersIn(published);
+  const found = numbersIn(headline);
   const fromPrice = /\b(from|starting at|starts from|ranging from)\b/i.test(published);
+  // "rm1,688nett" has no word boundary before "nett", so match the letters alone.
   let basis = "as_printed";
-  if (/\bnett\b/i.test(published)) basis = "nett";
-  else if (/\+\+/.test(published)) basis = "plus_plus";
-  else if (/\+/.test(published)) basis = "plus";
+  if (/nett/i.test(headline)) basis = "nett";
+  else if (/\+\+/.test(headline)) basis = "plus_plus";
+  else if (/\+/.test(headline)) basis = "plus";
   if (range && currencyPrinted) {
     return {
       priceAsPublished: published,
@@ -137,6 +147,7 @@ function unitOf(text) {
 
 function areaOf(text) {
   const value = (text || "").toLowerCase();
+  if (value.includes("klang valley")) return "klang-valley";
   if (value.includes("petaling") || value.includes("puchong") || value.includes("selangor") || value.includes("subang") || value.includes("shah alam") || value.includes("klang")) {
     if (value.includes("puchong")) return "puchong";
     if (value.includes("petaling")) return "petaling-jaya";
@@ -158,6 +169,25 @@ function sourceName(url, fallback) {
   } catch {
     return fallback;
   }
+}
+
+/**
+ * The restaurant CSV repeats the brand in the outlet column ("Hee Lai Ton, Pudu (Kuala Lumpur)")
+ * and sometimes puts a research note there ("not stated", "(per The Wedding Notebook listing; …)").
+ * Keep only the outlet: "Hee Lai Ton, Pudu".
+ */
+export function outletName(venue, outlet) {
+  let place = String(outlet || "").trim();
+  place = place.replace(/\((?:per |not stated)[^)]*\)/gi, "").replace(/^not stated$/i, "");
+  place = place.replace(/\s*\((?:Kuala Lumpur|Selangor)\)\s*$/i, "");
+  const brand = venue.trim();
+  if (place.toLowerCase().startsWith(brand.toLowerCase())) place = place.slice(brand.length);
+  place = place.replace(/^[\s,·-]+/, "").replace(/[\s.,]+$/, "").trim();
+  place = place.replace(/,?\s*\b(?:Kuala Lumpur|Selangor|KL)$/i, "").replace(/^KL$/i, "").trim();
+  if (/^group package/i.test(place)) return "Klang Valley outlets";
+  // A street address belongs in the city line, not the name.
+  if (/^level\b|\bjalan\b/i.test(place)) return "";
+  return place;
 }
 
 function vendorRecord(name, category, kind, areaText, website, summary) {
@@ -260,7 +290,8 @@ function main() {
 
   for (const row of readCompiled(FILES[1])) {
     const secondary = /secondary/i.test(row.source_type);
-    const vendorName = row.outlet_or_location ? `${row.venue} · ${row.outlet_or_location}` : row.venue;
+    const outlet = outletName(row.venue, row.outlet_or_location);
+    const vendorName = outlet ? `${row.venue}, ${outlet}` : row.venue;
     const vendor = addVendor(
       vendorRecord(
         vendorName,
@@ -273,7 +304,8 @@ function main() {
           : `${row.venue} banquet packages compiled from the restaurant’s own published brochure.`,
       ),
     );
-    vendor.secondary = secondary;
+    // A venue is "secondary" only when every row for it comes from the secondary guide.
+    vendor.secondary = vendor.secondary === undefined ? secondary : vendor.secondary && secondary;
     const sourceId = addSource(row.source_url, row.retrieved_date, secondary ? "The Wedding Notebook" : row.venue);
     vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
     packages.push(
@@ -403,4 +435,5 @@ function main() {
   );
 }
 
-main();
+// Run only as a script, so tests can import the helpers.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

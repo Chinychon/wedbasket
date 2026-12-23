@@ -1,5 +1,5 @@
 {
-  "importedAt": "2026-12-22T15:16:49.569Z",
+  "importedAt": "2026-12-23T03:10:48.143Z",
   "rowCounts": {
     "hotels": 52,
     "restaurants": 79,
@@ -216,14 +216,14 @@
       "venueKind": "hotel"
     },
     {
-      "slug": "lai-ching-yuen-grand-millennium-kuala-lumpur-level-1-grand-millennium-kuala-lump",
-      "name": "Lai Ching Yuen (Grand Millennium Kuala Lumpur) · Level 1, Grand Millennium Kuala Lumpur, 160 Jalan Bukit Bintang",
+      "slug": "lai-ching-yuen-grand-millennium-kuala-lumpur",
+      "name": "Lai Ching Yuen (Grand Millennium Kuala Lumpur)",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Level 1, Grand Millennium Kuala Lumpur, 160 Jalan Bukit Bintang",
       "website": "https://www.millenniumhotels.com/mhb-media/regions/asia/malaysia/kualalumpur/grandmillenniumkualalumpur/dining/documents/laichingyuen/2026/lcy-wedding-package-2026.pdf?rev=9103069c8d294ca0bb8bac92b34ff8c6",
       "summaryEn": "Lai Ching Yuen (Grand Millennium Kuala Lumpur) banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Lai Ching Yuen (Grand Millennium Kuala Lumpur) · Level 1, Grand Millennium Kuala Lumpur, 160 Jalan Bukit Bintang 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Lai Ching Yuen (Grand Millennium Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-c83f5fac2b43b2f4"
       ],
@@ -231,14 +231,14 @@
       "secondary": false
     },
     {
-      "slug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil-kuala-lumpur",
-      "name": "Grand Harbour Restaurant & Banquet · Pavilion Bukit Jalil, Kuala Lumpur",
+      "slug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil",
+      "name": "Grand Harbour Restaurant & Banquet, Pavilion Bukit Jalil",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Pavilion Bukit Jalil, Kuala Lumpur",
       "website": "https://grandharbour.com.my/wp-content/uploads/2025/10/GH-Wedding-Menu-Brochure-PBJ.pdf",
       "summaryEn": "Grand Harbour Restaurant & Banquet banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Grand Harbour Restaurant & Banquet · Pavilion Bukit Jalil, Kuala Lumpur 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour Restaurant & Banquet, Pavilion Bukit Jalil 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-1f03649263b37ac7"
       ],
@@ -246,14 +246,14 @@
       "secondary": false
     },
     {
-      "slug": "grand-harbour-restaurant-and-banquet-fahrenheit-88-kuala-lumpur",
-      "name": "Grand Harbour Restaurant & Banquet · Fahrenheit 88, Kuala Lumpur",
+      "slug": "grand-harbour-restaurant-and-banquet-fahrenheit-88",
+      "name": "Grand Harbour Restaurant & Banquet, Fahrenheit 88",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Fahrenheit 88, Kuala Lumpur",
       "website": "https://grandharbour.com.my/wp-content/uploads/2025/10/GH-Wedding-Menu-Brochure-F88.pdf",
       "summaryEn": "Grand Harbour Restaurant & Banquet banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Grand Harbour Restaurant & Banquet · Fahrenheit 88, Kuala Lumpur 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour Restaurant & Banquet, Fahrenheit 88 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-b82296bd97814fd7"
       ],
@@ -262,13 +262,13 @@
     },
     {
       "slug": "grand-harbour-restaurant-and-banquet-da-men-mall-xiao-gang-chinese-cuisine-suban",
-      "name": "Grand Harbour Restaurant & Banquet · Da Men Mall (Xiao Gang Chinese Cuisine), Subang Jaya, Selangor",
+      "name": "Grand Harbour Restaurant & Banquet, Da Men Mall (Xiao Gang Chinese Cuisine), Subang Jaya",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Da Men Mall (Xiao Gang Chinese Cuisine), Subang Jaya, Selangor",
       "website": "https://grandharbour.com.my/wp-content/uploads/2025/10/GH-Wedding-Menu-Brochure-Damen.pdf",
       "summaryEn": "Grand Harbour Restaurant & Banquet banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Grand Harbour Restaurant & Banquet · Da Men Mall (Xiao Gang Chinese Cuisine), Subang Jaya, Selangor 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour Restaurant & Banquet, Da Men Mall (Xiao Gang Chinese Cuisine), Subang Jaya 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-1466b83689e2dd56"
       ],
@@ -276,14 +276,14 @@
       "secondary": false
     },
     {
-      "slug": "oriental-group-of-restaurants-group-package-excluding-oriental-star-and-ruyi-kla",
-      "name": "Oriental Group of Restaurants · group package (excluding Oriental Star & Ruyi), Klang Valley outlets",
+      "slug": "oriental-group-of-restaurants-klang-valley-outlets",
+      "name": "Oriental Group of Restaurants, Klang Valley outlets",
       "category": "banquet",
-      "areaSlug": "selangor",
+      "areaSlug": "klang-valley",
       "city": "group package (excluding Oriental Star & Ruyi), Klang Valley outlets",
       "website": "https://www.orientalrestaurants.com.my/management.file/doc/MWD0AVJV3CIQ9DQ56F0T.pdf",
       "summaryEn": "Oriental Group of Restaurants banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Oriental Group of Restaurants · group package (excluding Oriental Star & Ruyi), Klang Valley outlets 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Oriental Group of Restaurants, Klang Valley outlets 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-2e76dce92c74e045"
       ],
@@ -291,29 +291,30 @@
       "secondary": false
     },
     {
-      "slug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
-      "name": "Oriental Star · EkoCheras Mall (per The Wedding Notebook listing; not stated in PDF)",
+      "slug": "oriental-star-ekocheras-mall",
+      "name": "Oriental Star, EkoCheras Mall",
       "category": "banquet",
       "areaSlug": "klang-valley",
       "city": "EkoCheras Mall (per The Wedding Notebook listing; not stated in PDF)",
       "website": "https://www.orientalrestaurants.com.my/management.file/doc/MWCZ897TYULF8ZEMZRJV.pdf",
       "summaryEn": "Oriental Star banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Oriental Star · EkoCheras Mall (per The Wedding Notebook listing; not stated in PDF) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Oriental Star, EkoCheras Mall 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
-        "compiled-6d158975bac7955e"
+        "compiled-6d158975bac7955e",
+        "compiled-a50d46fff3e3bf27"
       ],
       "venueKind": "restaurant",
       "secondary": false
     },
     {
-      "slug": "ruyi-oriental-group-not-stated",
-      "name": "Ruyi (Oriental Group) · not stated",
+      "slug": "ruyi-oriental-group",
+      "name": "Ruyi (Oriental Group)",
       "category": "banquet",
       "areaSlug": "klang-valley",
       "city": "not stated",
       "website": "https://www.orientalrestaurants.com.my/management.file/doc/MVJ8GQC4DHVLPJT03QJS.pdf",
       "summaryEn": "Ruyi (Oriental Group) banquet packages compiled from the restaurant’s own published brochure.",
-      "summaryZh": "Ruyi (Oriental Group) · not stated 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Ruyi (Oriental Group) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-06556118ca12f873"
       ],
@@ -321,14 +322,14 @@
       "secondary": false
     },
     {
-      "slug": "chuai-heng-restaurent-chuai-heng-restaurent-kl-kuala-lumpur",
-      "name": "Chuai Heng Restaurent · Chuai Heng Restaurent, KL (Kuala Lumpur)",
+      "slug": "chuai-heng-restaurent",
+      "name": "Chuai Heng Restaurent",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Chuai Heng Restaurent, KL (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Chuai Heng Restaurent appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Chuai Heng Restaurent · Chuai Heng Restaurent, KL (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Chuai Heng Restaurent 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -336,14 +337,14 @@
       "secondary": true
     },
     {
-      "slug": "golden-dragonboat-restaurant-golden-dragonboat-restaurant-kampung-pandan-kl-kual",
-      "name": "Golden Dragonboat Restaurant · Golden Dragonboat Restaurant, Kampung Pandan, KL (Kuala Lumpur)",
+      "slug": "golden-dragonboat-restaurant-kampung-pandan",
+      "name": "Golden Dragonboat Restaurant, Kampung Pandan",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Golden Dragonboat Restaurant, Kampung Pandan, KL (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Golden Dragonboat Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Golden Dragonboat Restaurant · Golden Dragonboat Restaurant, Kampung Pandan, KL (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Golden Dragonboat Restaurant, Kampung Pandan 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -351,14 +352,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-harbour-grand-harbour-fahrenheit-88-kuala-lumpur",
-      "name": "Grand Harbour · Grand Harbour, Fahrenheit 88 (Kuala Lumpur)",
+      "slug": "grand-harbour-fahrenheit-88",
+      "name": "Grand Harbour, Fahrenheit 88",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Harbour, Fahrenheit 88 (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Harbour appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Harbour · Grand Harbour, Fahrenheit 88 (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour, Fahrenheit 88 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -366,14 +367,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-harbour-grand-harbour-pavilion-bukit-jalil-kuala-lumpur",
-      "name": "Grand Harbour · Grand Harbour, Pavilion Bukit Jalil (Kuala Lumpur)",
+      "slug": "grand-harbour-pavilion-bukit-jalil",
+      "name": "Grand Harbour, Pavilion Bukit Jalil",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Harbour, Pavilion Bukit Jalil (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Harbour appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Harbour · Grand Harbour, Pavilion Bukit Jalil (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour, Pavilion Bukit Jalil 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -381,14 +382,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-bangsar-shopping-centre-kuala-lumpur",
-      "name": "Grand Imperial · Grand Imperial, Bangsar Shopping Centre (Kuala Lumpur)",
+      "slug": "grand-imperial-bangsar-shopping-centre",
+      "name": "Grand Imperial, Bangsar Shopping Centre",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Imperial, Bangsar Shopping Centre (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Bangsar Shopping Centre (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Bangsar Shopping Centre 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -396,14 +397,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-hartamas-shopping-centre-kuala-lumpur",
-      "name": "Grand Imperial · Grand Imperial, Hartamas Shopping Centre (Kuala Lumpur)",
+      "slug": "grand-imperial-hartamas-shopping-centre",
+      "name": "Grand Imperial, Hartamas Shopping Centre",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Imperial, Hartamas Shopping Centre (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Hartamas Shopping Centre (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Hartamas Shopping Centre 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -411,14 +412,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-pavillion-kl-kuala-lumpur",
-      "name": "Grand Imperial · Grand Imperial, Pavillion KL (Kuala Lumpur)",
+      "slug": "grand-imperial-pavillion",
+      "name": "Grand Imperial, Pavillion",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Imperial, Pavillion KL (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Pavillion KL (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Pavillion 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -426,14 +427,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-sunway-velocity-kuala-lumpur",
-      "name": "Grand Imperial · Grand Imperial, Sunway Velocity (Kuala Lumpur)",
+      "slug": "grand-imperial-sunway-velocity",
+      "name": "Grand Imperial, Sunway Velocity",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Grand Imperial, Sunway Velocity (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Sunway Velocity (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Sunway Velocity 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -441,14 +442,14 @@
       "secondary": true
     },
     {
-      "slug": "hao-xiang-chi-hao-xiang-chi-icc-pudu-kuala-lumpur",
-      "name": "Hao Xiang Chi · Hao Xiang Chi, ICC-Pudu (Kuala Lumpur)",
+      "slug": "hao-xiang-chi-icc-pudu",
+      "name": "Hao Xiang Chi, ICC-Pudu",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Hao Xiang Chi, ICC-Pudu (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hao Xiang Chi appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hao Xiang Chi · Hao Xiang Chi, ICC-Pudu (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hao Xiang Chi, ICC-Pudu 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -456,14 +457,14 @@
       "secondary": true
     },
     {
-      "slug": "hee-lai-ton-hee-lai-ton-mines-2-kuala-lumpur",
-      "name": "Hee Lai Ton · Hee Lai Ton, Mines 2 (Kuala Lumpur)",
+      "slug": "hee-lai-ton-mines-2",
+      "name": "Hee Lai Ton, Mines 2",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Hee Lai Ton, Mines 2 (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hee Lai Ton appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hee Lai Ton · Hee Lai Ton, Mines 2 (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hee Lai Ton, Mines 2 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -471,14 +472,14 @@
       "secondary": true
     },
     {
-      "slug": "hee-lai-ton-hee-lai-ton-pudu-kuala-lumpur",
-      "name": "Hee Lai Ton · Hee Lai Ton, Pudu (Kuala Lumpur)",
+      "slug": "hee-lai-ton-pudu",
+      "name": "Hee Lai Ton, Pudu",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Hee Lai Ton, Pudu (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hee Lai Ton appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hee Lai Ton · Hee Lai Ton, Pudu (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hee Lai Ton, Pudu 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -486,14 +487,14 @@
       "secondary": true
     },
     {
-      "slug": "marco-polo-restaurant-marco-polo-restaurant-kuala-lumpur",
-      "name": "Marco Polo Restaurant · Marco Polo Restaurant (Kuala Lumpur)",
+      "slug": "marco-polo-restaurant",
+      "name": "Marco Polo Restaurant",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Marco Polo Restaurant (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Marco Polo Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Marco Polo Restaurant · Marco Polo Restaurant (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Marco Polo Restaurant 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -501,14 +502,14 @@
       "secondary": true
     },
     {
-      "slug": "noble-house-east-noble-house-east-off-jalan-imbi-kuala-lumpur",
-      "name": "Noble House East · Noble House East, Off Jalan Imbi (Kuala Lumpur)",
+      "slug": "noble-house-east",
+      "name": "Noble House East",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Noble House East, Off Jalan Imbi (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Noble House East appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Noble House East · Noble House East, Off Jalan Imbi (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Noble House East 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -516,14 +517,14 @@
       "secondary": true
     },
     {
-      "slug": "oriental-pearl-restaurant-bukit-kiara-equestrian-and-country-resort-oriental-pea",
-      "name": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) · Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) (Kuala Lumpur)",
+      "slug": "oriental-pearl-restaurant-bukit-kiara-equestrian-and-country-resort",
+      "name": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort)",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) · Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Oriental Pearl Restaurant (Bukit Kiara Equestrian & Country Resort) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -531,29 +532,14 @@
       "secondary": true
     },
     {
-      "slug": "oriental-star-oriental-star-ekocheras-mall-kuala-lumpur",
-      "name": "Oriental Star · Oriental Star, EkoCheras Mall (Kuala Lumpur)",
-      "category": "banquet",
-      "areaSlug": "kuala-lumpur",
-      "city": "Oriental Star, EkoCheras Mall (Kuala Lumpur)",
-      "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
-      "summaryEn": "Oriental Star appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Oriental Star · Oriental Star, EkoCheras Mall (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
-      "sourceIds": [
-        "compiled-a50d46fff3e3bf27"
-      ],
-      "venueKind": "restaurant",
-      "secondary": true
-    },
-    {
-      "slug": "oriental-treasure-oriental-treasure-bangsar-south-the-sphere-kuala-lumpur",
-      "name": "Oriental Treasure · Oriental Treasure, Bangsar South, The Sphere. (Kuala Lumpur)",
+      "slug": "oriental-treasure-bangsar-south-the-sphere",
+      "name": "Oriental Treasure, Bangsar South, The Sphere",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Oriental Treasure, Bangsar South, The Sphere. (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Oriental Treasure appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Oriental Treasure · Oriental Treasure, Bangsar South, The Sphere. (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Oriental Treasure, Bangsar South, The Sphere 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -561,14 +547,14 @@
       "secondary": true
     },
     {
-      "slug": "oug-jade-restaurant-oug-jade-restaurant-kuala-lumpur",
-      "name": "OUG Jade Restaurant · OUG Jade Restaurant (Kuala Lumpur)",
+      "slug": "oug-jade-restaurant",
+      "name": "OUG Jade Restaurant",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "OUG Jade Restaurant (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "OUG Jade Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "OUG Jade Restaurant · OUG Jade Restaurant (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "OUG Jade Restaurant 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -576,14 +562,14 @@
       "secondary": true
     },
     {
-      "slug": "overseas-restaurant-overseas-restaurant-imbi-kuala-lumpur",
-      "name": "Overseas Restaurant · Overseas Restaurant, Imbi (Kuala Lumpur)",
+      "slug": "overseas-restaurant-imbi",
+      "name": "Overseas Restaurant, Imbi",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Overseas Restaurant, Imbi (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Overseas Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Overseas Restaurant · Overseas Restaurant, Imbi (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Overseas Restaurant, Imbi 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -591,14 +577,14 @@
       "secondary": true
     },
     {
-      "slug": "overseas-restaurant-overseas-restaurant-sri-petaling-kuala-lumpur",
-      "name": "Overseas Restaurant · Overseas Restaurant, Sri Petaling (Kuala Lumpur)",
+      "slug": "overseas-restaurant-sri-petaling",
+      "name": "Overseas Restaurant, Sri Petaling",
       "category": "banquet",
       "areaSlug": "petaling-jaya",
       "city": "Overseas Restaurant, Sri Petaling (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Overseas Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Overseas Restaurant · Overseas Restaurant, Sri Petaling (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Overseas Restaurant, Sri Petaling 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -606,14 +592,14 @@
       "secondary": true
     },
     {
-      "slug": "sin-choi-wah-restaurant-sin-choi-wah-restaurant-menjalara-kepong-kuala-lumpur",
-      "name": "Sin Choi Wah Restaurant · Sin Choi Wah Restaurant, Menjalara, Kepong (Kuala Lumpur)",
+      "slug": "sin-choi-wah-restaurant-menjalara-kepong",
+      "name": "Sin Choi Wah Restaurant, Menjalara, Kepong",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Sin Choi Wah Restaurant, Menjalara, Kepong (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Sin Choi Wah Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Sin Choi Wah Restaurant · Sin Choi Wah Restaurant, Menjalara, Kepong (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Sin Choi Wah Restaurant, Menjalara, Kepong 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -621,14 +607,14 @@
       "secondary": true
     },
     {
-      "slug": "tao-tao-intercontinental-kuala-lumpur",
-      "name": "Tao · Tao, Intercontinental Kuala Lumpur",
+      "slug": "tao-intercontinental",
+      "name": "Tao, Intercontinental",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "Tao, Intercontinental Kuala Lumpur",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Tao appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Tao · Tao, Intercontinental Kuala Lumpur 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Tao, Intercontinental 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -636,14 +622,14 @@
       "secondary": true
     },
     {
-      "slug": "the-han-room-the-han-room-gardens-mall-kuala-lumpur",
-      "name": "The Han Room · The Han Room, Gardens Mall (Kuala Lumpur)",
+      "slug": "the-han-room-gardens-mall",
+      "name": "The Han Room, Gardens Mall",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "The Han Room, Gardens Mall (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "The Han Room appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "The Han Room · The Han Room, Gardens Mall (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "The Han Room, Gardens Mall 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -651,14 +637,14 @@
       "secondary": true
     },
     {
-      "slug": "the-ming-room-the-ming-room-bangsar-shopping-centre-kuala-lumpur",
-      "name": "The Ming Room · The Ming Room, Bangsar Shopping Centre (Kuala Lumpur)",
+      "slug": "the-ming-room-bangsar-shopping-centre",
+      "name": "The Ming Room, Bangsar Shopping Centre",
       "category": "banquet",
       "areaSlug": "kuala-lumpur",
       "city": "The Ming Room, Bangsar Shopping Centre (Kuala Lumpur)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "The Ming Room appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "The Ming Room · The Ming Room, Bangsar Shopping Centre (Kuala Lumpur) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "The Ming Room, Bangsar Shopping Centre 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -666,14 +652,14 @@
       "secondary": true
     },
     {
-      "slug": "copper-mansion-copper-mansion-pj-selangor",
-      "name": "Copper Mansion · Copper Mansion, PJ (Selangor)",
+      "slug": "copper-mansion-pj",
+      "name": "Copper Mansion, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Copper Mansion, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Copper Mansion appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Copper Mansion · Copper Mansion, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Copper Mansion, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -681,14 +667,14 @@
       "secondary": true
     },
     {
-      "slug": "copper-mansion-copper-mansion-usj-selangor",
-      "name": "Copper Mansion · Copper Mansion, USJ (Selangor)",
+      "slug": "copper-mansion-usj",
+      "name": "Copper Mansion, USJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Copper Mansion, USJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Copper Mansion appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Copper Mansion · Copper Mansion, USJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Copper Mansion, USJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -696,14 +682,14 @@
       "secondary": true
     },
     {
-      "slug": "dynasty-dragon-dynasty-dragon-atria-mall-damansara-jaya-selangor",
-      "name": "Dynasty Dragon · Dynasty Dragon, Atria Mall, Damansara Jaya (Selangor)",
+      "slug": "dynasty-dragon-atria-mall-damansara-jaya",
+      "name": "Dynasty Dragon, Atria Mall, Damansara Jaya",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Dynasty Dragon, Atria Mall, Damansara Jaya (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Dynasty Dragon appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Dynasty Dragon · Dynasty Dragon, Atria Mall, Damansara Jaya (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Dynasty Dragon, Atria Mall, Damansara Jaya 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -711,14 +697,14 @@
       "secondary": true
     },
     {
-      "slug": "dynasty-dragon-dynasty-dragon-dataran-c180-balakong-selangor",
-      "name": "Dynasty Dragon · Dynasty Dragon, Dataran C180, Balakong (Selangor)",
+      "slug": "dynasty-dragon-dataran-c180-balakong",
+      "name": "Dynasty Dragon, Dataran C180, Balakong",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Dynasty Dragon, Dataran C180, Balakong (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Dynasty Dragon appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Dynasty Dragon · Dynasty Dragon, Dataran C180, Balakong (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Dynasty Dragon, Dataran C180, Balakong 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -726,14 +712,14 @@
       "secondary": true
     },
     {
-      "slug": "dynasty-dragon-dynasty-dragon-ioi-mall-puchong-selangor",
-      "name": "Dynasty Dragon · Dynasty Dragon, IOI Mall, Puchong (Selangor)",
+      "slug": "dynasty-dragon-ioi-mall-puchong",
+      "name": "Dynasty Dragon, IOI Mall, Puchong",
       "category": "banquet",
       "areaSlug": "puchong",
       "city": "Dynasty Dragon, IOI Mall, Puchong (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Dynasty Dragon appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Dynasty Dragon · Dynasty Dragon, IOI Mall, Puchong (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Dynasty Dragon, IOI Mall, Puchong 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -741,14 +727,14 @@
       "secondary": true
     },
     {
-      "slug": "dynasty-dragon-dynasty-dragon-klang-parade-klang-selangor",
-      "name": "Dynasty Dragon · Dynasty Dragon, Klang Parade, Klang (Selangor)",
+      "slug": "dynasty-dragon-klang-parade-klang",
+      "name": "Dynasty Dragon, Klang Parade, Klang",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Dynasty Dragon, Klang Parade, Klang (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Dynasty Dragon appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Dynasty Dragon · Dynasty Dragon, Klang Parade, Klang (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Dynasty Dragon, Klang Parade, Klang 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -756,14 +742,14 @@
       "secondary": true
     },
     {
-      "slug": "extra-super-tanker-extra-super-tanker-glo-damansara-selangor",
-      "name": "Extra Super Tanker · Extra Super Tanker, Glo Damansara (Selangor)",
+      "slug": "extra-super-tanker-glo-damansara",
+      "name": "Extra Super Tanker, Glo Damansara",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Extra Super Tanker, Glo Damansara (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Extra Super Tanker appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Extra Super Tanker · Extra Super Tanker, Glo Damansara (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Extra Super Tanker, Glo Damansara 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -771,14 +757,14 @@
       "secondary": true
     },
     {
-      "slug": "extra-super-tanker-extra-super-tanker-tropicana-gardens-mall-selangor",
-      "name": "Extra Super Tanker · Extra Super Tanker, Tropicana Gardens Mall (Selangor)",
+      "slug": "extra-super-tanker-tropicana-gardens-mall",
+      "name": "Extra Super Tanker, Tropicana Gardens Mall",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Extra Super Tanker, Tropicana Gardens Mall (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Extra Super Tanker appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Extra Super Tanker · Extra Super Tanker, Tropicana Gardens Mall (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Extra Super Tanker, Tropicana Gardens Mall 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -786,14 +772,14 @@
       "secondary": true
     },
     {
-      "slug": "fei-chui-restaurant-fei-chui-restaurant-kajang-selangor",
-      "name": "Fei Chui Restaurant · Fei Chui Restaurant, Kajang (Selangor)",
+      "slug": "fei-chui-restaurant-kajang",
+      "name": "Fei Chui Restaurant, Kajang",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Fei Chui Restaurant, Kajang (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Fei Chui Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Fei Chui Restaurant · Fei Chui Restaurant, Kajang (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Fei Chui Restaurant, Kajang 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -801,14 +787,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-harbour-grand-harbour-damen-usj-selangor",
-      "name": "Grand Harbour · Grand Harbour, Damen, USJ (Selangor)",
+      "slug": "grand-harbour-damen-usj",
+      "name": "Grand Harbour, Damen, USJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Grand Harbour, Damen, USJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Harbour appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Harbour · Grand Harbour, Damen, USJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Harbour, Damen, USJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -816,14 +802,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-royale-ballroom-selangor",
-      "name": "Grand Imperial · Grand Imperial, Royale Ballroom (Selangor)",
+      "slug": "grand-imperial-royale-ballroom",
+      "name": "Grand Imperial, Royale Ballroom",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Grand Imperial, Royale Ballroom (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Royale Ballroom (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Royale Ballroom 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -831,14 +817,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-grand-imperial-sunway-pinnacle-selangor",
-      "name": "Grand Imperial · Grand Imperial, Sunway Pinnacle (Selangor)",
+      "slug": "grand-imperial-sunway-pinnacle",
+      "name": "Grand Imperial, Sunway Pinnacle",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Grand Imperial, Sunway Pinnacle (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial · Grand Imperial, Sunway Pinnacle (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial, Sunway Pinnacle 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -846,14 +832,14 @@
       "secondary": true
     },
     {
-      "slug": "grand-imperial-the-club-grand-imperial-the-club-bukit-utama-selangor",
-      "name": "Grand Imperial @The Club · Grand Imperial @The Club, Bukit Utama (Selangor)",
+      "slug": "grand-imperial-the-club-bukit-utama",
+      "name": "Grand Imperial @The Club, Bukit Utama",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Grand Imperial @The Club, Bukit Utama (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Grand Imperial @The Club appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Grand Imperial @The Club · Grand Imperial @The Club, Bukit Utama (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Grand Imperial @The Club, Bukit Utama 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -861,14 +847,14 @@
       "secondary": true
     },
     {
-      "slug": "hao-xiang-chi-hao-xiang-chi-meru-klang-selangor",
-      "name": "Hao Xiang Chi · Hao Xiang Chi, Meru, Klang (Selangor)",
+      "slug": "hao-xiang-chi-meru-klang",
+      "name": "Hao Xiang Chi, Meru, Klang",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Hao Xiang Chi, Meru, Klang (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hao Xiang Chi appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hao Xiang Chi · Hao Xiang Chi, Meru, Klang (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hao Xiang Chi, Meru, Klang 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -876,14 +862,14 @@
       "secondary": true
     },
     {
-      "slug": "hao-xiang-chi-hao-xiang-chi-sekinchan-selangor",
-      "name": "Hao Xiang Chi · Hao Xiang Chi, Sekinchan (Selangor)",
+      "slug": "hao-xiang-chi-sekinchan",
+      "name": "Hao Xiang Chi, Sekinchan",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Hao Xiang Chi, Sekinchan (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hao Xiang Chi appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hao Xiang Chi · Hao Xiang Chi, Sekinchan (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hao Xiang Chi, Sekinchan 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -891,14 +877,14 @@
       "secondary": true
     },
     {
-      "slug": "hao-xiang-chi-hao-xiang-chi-top-glove-tower-setia-alam-selangor",
-      "name": "Hao Xiang Chi · Hao Xiang Chi, Top Glove Tower, Setia Alam (Selangor)",
+      "slug": "hao-xiang-chi-top-glove-tower-setia-alam",
+      "name": "Hao Xiang Chi, Top Glove Tower, Setia Alam",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Hao Xiang Chi, Top Glove Tower, Setia Alam (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hao Xiang Chi appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hao Xiang Chi · Hao Xiang Chi, Top Glove Tower, Setia Alam (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hao Xiang Chi, Top Glove Tower, Setia Alam 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -906,14 +892,14 @@
       "secondary": true
     },
     {
-      "slug": "hao-xiang-chi-hao-xiang-chi-triang-taman-kerayong-jaya-selangor",
-      "name": "Hao Xiang Chi · Hao Xiang Chi, Triang, Taman Kerayong Jaya (Selangor)",
+      "slug": "hao-xiang-chi-triang-taman-kerayong-jaya",
+      "name": "Hao Xiang Chi, Triang, Taman Kerayong Jaya",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Hao Xiang Chi, Triang, Taman Kerayong Jaya (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hao Xiang Chi appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hao Xiang Chi · Hao Xiang Chi, Triang, Taman Kerayong Jaya (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hao Xiang Chi, Triang, Taman Kerayong Jaya 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -921,14 +907,14 @@
       "secondary": true
     },
     {
-      "slug": "hee-lai-ton-hee-lai-ton-centrestage-section-13-pj-selangor",
-      "name": "Hee Lai Ton · Hee Lai Ton, Centrestage Section 13, PJ (Selangor)",
+      "slug": "hee-lai-ton-centrestage-section-13-pj",
+      "name": "Hee Lai Ton, Centrestage Section 13, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Hee Lai Ton, Centrestage Section 13, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hee Lai Ton appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hee Lai Ton · Hee Lai Ton, Centrestage Section 13, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hee Lai Ton, Centrestage Section 13, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -936,14 +922,14 @@
       "secondary": true
     },
     {
-      "slug": "hee-lai-ton-hee-lai-ton-puchong-selangor",
-      "name": "Hee Lai Ton · Hee Lai Ton, Puchong (Selangor)",
+      "slug": "hee-lai-ton-puchong",
+      "name": "Hee Lai Ton, Puchong",
       "category": "banquet",
       "areaSlug": "puchong",
       "city": "Hee Lai Ton, Puchong (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Hee Lai Ton appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Hee Lai Ton · Hee Lai Ton, Puchong (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Hee Lai Ton, Puchong 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -951,14 +937,14 @@
       "secondary": true
     },
     {
-      "slug": "noble-mansion-noble-mansion-plaza-33-pj-selangor",
-      "name": "Noble Mansion · Noble Mansion, Plaza 33, PJ (Selangor)",
+      "slug": "noble-mansion-plaza-33-pj",
+      "name": "Noble Mansion, Plaza 33, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Noble Mansion, Plaza 33, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Noble Mansion appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Noble Mansion · Noble Mansion, Plaza 33, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Noble Mansion, Plaza 33, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -966,14 +952,14 @@
       "secondary": true
     },
     {
-      "slug": "oriental-pavillion-oriental-pavillion-pj33-pj-selangor",
-      "name": "Oriental Pavillion · Oriental Pavillion, PJ33, PJ (Selangor)",
+      "slug": "oriental-pavillion-pj33-pj",
+      "name": "Oriental Pavillion, PJ33, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Oriental Pavillion, PJ33, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Oriental Pavillion appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Oriental Pavillion · Oriental Pavillion, PJ33, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Oriental Pavillion, PJ33, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -981,14 +967,14 @@
       "secondary": true
     },
     {
-      "slug": "overseas-restaurant-overseas-restaurant-1-utama-shopping-centre-selangor",
-      "name": "Overseas Restaurant · Overseas Restaurant, 1 Utama Shopping Centre (Selangor)",
+      "slug": "overseas-restaurant-1-utama-shopping-centre",
+      "name": "Overseas Restaurant, 1 Utama Shopping Centre",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Overseas Restaurant, 1 Utama Shopping Centre (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Overseas Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Overseas Restaurant · Overseas Restaurant, 1 Utama Shopping Centre (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Overseas Restaurant, 1 Utama Shopping Centre 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -996,14 +982,14 @@
       "secondary": true
     },
     {
-      "slug": "palace-8-restaurant-palace-8-restaurant-i-city-shah-alam-selangor",
-      "name": "Palace 8 Restaurant · Palace 8 Restaurant, I-City, Shah Alam (Selangor)",
+      "slug": "palace-8-restaurant-i-city-shah-alam",
+      "name": "Palace 8 Restaurant, I-City, Shah Alam",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Palace 8 Restaurant, I-City, Shah Alam (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Palace 8 Restaurant appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Palace 8 Restaurant · Palace 8 Restaurant, I-City, Shah Alam (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Palace 8 Restaurant, I-City, Shah Alam 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1011,14 +997,14 @@
       "secondary": true
     },
     {
-      "slug": "palace-8-restaurant-setia-city-palace-8-restaurant-setia-city-shah-alam-selangor",
-      "name": "Palace 8 Restaurant @ Setia City · Palace 8 Restaurant @ Setia City, Shah Alam (Selangor)",
+      "slug": "palace-8-restaurant-setia-city-shah-alam",
+      "name": "Palace 8 Restaurant @ Setia City, Shah Alam",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Palace 8 Restaurant @ Setia City, Shah Alam (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Palace 8 Restaurant @ Setia City appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Palace 8 Restaurant @ Setia City · Palace 8 Restaurant @ Setia City, Shah Alam (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Palace 8 Restaurant @ Setia City, Shah Alam 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1026,14 +1012,14 @@
       "secondary": true
     },
     {
-      "slug": "rong-cuisine-rong-cuisine-quayside-mall-kota-kemuning-selangor",
-      "name": "Rong Cuisine · Rong Cuisine, Quayside Mall, Kota Kemuning (Selangor)",
+      "slug": "rong-cuisine-quayside-mall-kota-kemuning",
+      "name": "Rong Cuisine, Quayside Mall, Kota Kemuning",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Rong Cuisine, Quayside Mall, Kota Kemuning (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Rong Cuisine appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Rong Cuisine · Rong Cuisine, Quayside Mall, Kota Kemuning (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Rong Cuisine, Quayside Mall, Kota Kemuning 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1041,14 +1027,14 @@
       "secondary": true
     },
     {
-      "slug": "seafood-world-seafood-world-plaza-33-pj-selangor",
-      "name": "Seafood World · Seafood World, Plaza 33, PJ (Selangor)",
+      "slug": "seafood-world-plaza-33-pj",
+      "name": "Seafood World, Plaza 33, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Seafood World, Plaza 33, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Seafood World appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Seafood World · Seafood World, Plaza 33, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Seafood World, Plaza 33, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1056,14 +1042,14 @@
       "secondary": true
     },
     {
-      "slug": "ti-chen-ti-chen-the-saujana-hotel-selangor",
-      "name": "Ti Chen · Ti Chen, The Saujana Hotel (Selangor)",
+      "slug": "ti-chen-the-saujana-hotel",
+      "name": "Ti Chen, The Saujana Hotel",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Ti Chen, The Saujana Hotel (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Ti Chen appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Ti Chen · Ti Chen, The Saujana Hotel (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Ti Chen, The Saujana Hotel 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1071,14 +1057,14 @@
       "secondary": true
     },
     {
-      "slug": "unique-seafood-unique-seafood-elite-ballroom-pj-selangor",
-      "name": "Unique Seafood · Unique Seafood, Elite Ballroom, PJ (Selangor)",
+      "slug": "unique-seafood-elite-ballroom-pj",
+      "name": "Unique Seafood, Elite Ballroom, PJ",
       "category": "banquet",
       "areaSlug": "selangor",
       "city": "Unique Seafood, Elite Ballroom, PJ (Selangor)",
       "website": "https://theweddingnotebook.com/inspire/ideas-and-advice/chinese-restaurants-wedding-package-pricing",
       "summaryEn": "Unique Seafood appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.",
-      "summaryZh": "Unique Seafood · Unique Seafood, Elite Ballroom, PJ (Selangor) 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
+      "summaryZh": "Unique Seafood, Elite Ballroom, PJ 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。",
       "sourceIds": [
         "compiled-a50d46fff3e3bf27"
       ],
@@ -1191,7 +1177,7 @@
       "slug": "tinypockets",
       "name": "TinyPockets",
       "category": "bridal",
-      "areaSlug": "selangor",
+      "areaSlug": "klang-valley",
       "city": "delivery within Klang Valley (KL and PJ mentioned)",
       "website": "https://www.tinypockets.my/products/wedding-guo-da-li-gift-box-%E8%BF%87%E5%A4%A7%E7%A4%BC",
       "summaryEn": "TinyPockets published prices for guo da li, hui li or tea-ceremony items.",
@@ -1777,7 +1763,7 @@
       "vendorSlug": "pavilion-hotel-kuala-lumpur-managed-by-banyan-tree",
       "key": "wedding-package-lower-tier-package-name-not-captured-in-text-extraction",
       "name": "Wedding package (lower tier; package name not captured in text extraction)",
-      "amount": null,
+      "amount": 4288,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -1829,7 +1815,7 @@
       "vendorSlug": "pavilion-hotel-kuala-lumpur-managed-by-banyan-tree",
       "key": "wedding-package-upper-tier-package-name-not-captured-in-text-extraction",
       "name": "Wedding package (upper tier; package name not captured in text extraction)",
-      "amount": null,
+      "amount": 4788,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2037,7 +2023,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-chinese-wedding-package-1",
       "name": "Timeless Love: Chinese Wedding Package 1",
-      "amount": null,
+      "amount": 2988,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2046,7 +2032,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Set menu of choice",
@@ -2087,7 +2073,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-chinese-wedding-package-2",
       "name": "Timeless Love: Chinese Wedding Package 2",
-      "amount": null,
+      "amount": 3388,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2096,7 +2082,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Set menu of choice",
@@ -2137,7 +2123,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-chinese-wedding-package-3",
       "name": "Timeless Love: Chinese Wedding Package 3",
-      "amount": null,
+      "amount": 3988,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2146,7 +2132,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Set menu of choice",
@@ -2187,7 +2173,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-western-wedding-package-1",
       "name": "Timeless Love: Western Wedding Package 1",
-      "amount": null,
+      "amount": 298.8,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2196,7 +2182,7 @@
       "currencyPrinted": true,
       "unit": "per_person",
       "unitAsPublished": "per person",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Western set menu package",
@@ -2224,7 +2210,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-western-wedding-package-2",
       "name": "Timeless Love: Western Wedding Package 2",
-      "amount": null,
+      "amount": 338.8,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2233,7 +2219,7 @@
       "currencyPrinted": true,
       "unit": "per_person",
       "unitAsPublished": "per person",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Western set menu package",
@@ -2261,7 +2247,7 @@
       "vendorSlug": "renaissance-kuala-lumpur",
       "key": "timeless-love-western-wedding-package-3",
       "name": "Timeless Love: Western Wedding Package 3",
-      "amount": null,
+      "amount": 398.8,
       "amountHigh": null,
       "rangeLow": null,
       "rangeHigh": null,
@@ -2270,7 +2256,7 @@
       "currencyPrinted": true,
       "unit": "per_person",
       "unitAsPublished": "per person",
-      "basis": "nett",
+      "basis": "plus",
       "fromPrice": false,
       "inclusions": [
         "Western set menu package",
@@ -3765,8 +3751,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-6d6bd0b10f78f8b9",
-      "vendorSlug": "lai-ching-yuen-grand-millennium-kuala-lumpur-level-1-grand-millennium-kuala-lump",
+      "id": "compiled-05d473a0ff3da78e",
+      "vendorSlug": "lai-ching-yuen-grand-millennium-kuala-lumpur",
       "key": "eternal-love",
       "name": "永恒的爱 Eternal Love",
       "amount": 1988,
@@ -3809,8 +3795,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-8d489b8089db8fe0",
-      "vendorSlug": "lai-ching-yuen-grand-millennium-kuala-lumpur-level-1-grand-millennium-kuala-lump",
+      "id": "compiled-00fea0c4bb52d7f8",
+      "vendorSlug": "lai-ching-yuen-grand-millennium-kuala-lumpur",
       "key": "double-happiness",
       "name": "双囍 Double Happiness",
       "amount": 2288,
@@ -3853,8 +3839,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-878ebccadf17db3c",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil-kuala-lumpur",
+      "id": "compiled-37ac31fbaa70523f",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil",
       "key": "wedding-set-menu-a-wedding-10-person-set-menu",
       "name": "Wedding Set Menu A 花好月圆宴 (Wedding 10-person set menu)",
       "amount": 1688,
@@ -3893,8 +3879,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-0d6a7c77b2ef5b8d",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil-kuala-lumpur",
+      "id": "compiled-15daa58526a073e1",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil",
       "key": "wedding-set-menu-b-wedding-10-person-set-menu",
       "name": "Wedding Set Menu B 永结同心宴 (Wedding 10-person set menu)",
       "amount": 1988,
@@ -3933,8 +3919,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ab3d60d8eee6f379",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil-kuala-lumpur",
+      "id": "compiled-a77879b981dc3d7f",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil",
       "key": "wedding-set-menu-c-wedding-10-person-set-menu",
       "name": "Wedding Set Menu C 鸾凤和鸣宴 (Wedding 10-person set menu)",
       "amount": 2588,
@@ -3973,8 +3959,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-dbf024f95db7669e",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil-kuala-lumpur",
+      "id": "compiled-582a881d939d249a",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-pavilion-bukit-jalil",
       "key": "wedding-set-menu-d-wedding-10-person-set-menu",
       "name": "Wedding Set Menu D 龙凤呈祥宴 (Wedding 10-person set menu)",
       "amount": 2988,
@@ -4013,8 +3999,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-94e9e84364818f82",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88-kuala-lumpur",
+      "id": "compiled-91b0f77af64c566c",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88",
       "key": "wedding-set-menu-a-wedding-10-person-set-menu",
       "name": "Wedding Set Menu A 花好月圆宴 (Wedding 10-person set menu)",
       "amount": 1688,
@@ -4053,8 +4039,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-597fee2fa0124bcd",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88-kuala-lumpur",
+      "id": "compiled-c72b540649fb11f3",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88",
       "key": "wedding-set-menu-b-wedding-10-person-set-menu",
       "name": "Wedding Set Menu B 永结同心宴 (Wedding 10-person set menu)",
       "amount": 1988,
@@ -4093,8 +4079,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-4d81105faa277e95",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88-kuala-lumpur",
+      "id": "compiled-21c67a3720086b31",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88",
       "key": "wedding-set-menu-c-wedding-10-person-set-menu",
       "name": "Wedding Set Menu C 幸福美满宴 (Wedding 10-person set menu)",
       "amount": 2388,
@@ -4133,8 +4119,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-040dd550c98ab0fa",
-      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88-kuala-lumpur",
+      "id": "compiled-5b7ae04a054c468a",
+      "vendorSlug": "grand-harbour-restaurant-and-banquet-fahrenheit-88",
       "key": "wedding-set-menu-d-wedding-10-person-set-menu",
       "name": "Wedding Set Menu D 喜结良缘宴 (Wedding 10-person set menu)",
       "amount": 2988,
@@ -4333,8 +4319,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-14e53a9ec19f1997",
-      "vendorSlug": "oriental-group-of-restaurants-group-package-excluding-oriental-star-and-ruyi-kla",
+      "id": "compiled-d7dc509cbdbed2e2",
+      "vendorSlug": "oriental-group-of-restaurants-klang-valley-outlets",
       "key": "forever-love",
       "name": "喜结良缘迎新人 forever love",
       "amount": 1888,
@@ -4346,7 +4332,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4382,8 +4368,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-801383b2ef0994e9",
-      "vendorSlug": "oriental-group-of-restaurants-group-package-excluding-oriental-star-and-ruyi-kla",
+      "id": "compiled-bb0967ce16e6a25a",
+      "vendorSlug": "oriental-group-of-restaurants-klang-valley-outlets",
       "key": "perfect-match-endless-love",
       "name": "月圆花开配天长 perfect match, endless love",
       "amount": 2288,
@@ -4395,7 +4381,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4431,8 +4417,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-a40893497d835f5e",
-      "vendorSlug": "oriental-group-of-restaurants-group-package-excluding-oriental-star-and-ruyi-kla",
+      "id": "compiled-d24f0ce00a622524",
+      "vendorSlug": "oriental-group-of-restaurants-klang-valley-outlets",
       "key": "eternal-love",
       "name": "百年好合幸福长 eternal love",
       "amount": 2888,
@@ -4444,7 +4430,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4480,8 +4466,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-505d7d494db008c1",
-      "vendorSlug": "oriental-group-of-restaurants-group-package-excluding-oriental-star-and-ruyi-kla",
+      "id": "compiled-a91be309bab7555d",
+      "vendorSlug": "oriental-group-of-restaurants-klang-valley-outlets",
       "key": "bound-by-love-for-life",
       "name": "良缘永结共此生 bound by love for life",
       "amount": 3888,
@@ -4493,7 +4479,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4529,8 +4515,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-88b5f704e3309e21",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-f691bd63903ef102",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "forever-love",
       "name": "喜结良缘迎新人 forever love",
       "amount": 1888,
@@ -4542,7 +4528,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4578,8 +4564,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-fcd77d89f8639bd1",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-d394bc6546fd6546",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "perfect-match-endless-love",
       "name": "月圆花开配天长 perfect match, endless love",
       "amount": 2288,
@@ -4591,7 +4577,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4627,8 +4613,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-bf6da09909fc6426",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-410ff24249320b3d",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "eternal-love",
       "name": "百年好合幸福长 eternal love",
       "amount": 2888,
@@ -4640,7 +4626,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4676,8 +4662,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-e288980518ee17ae",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-f396c21cbf4fcbdf",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "bound-by-love-for-life",
       "name": "良缘永结共此生 bound by love for life",
       "amount": 3888,
@@ -4689,7 +4675,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4725,8 +4711,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-23a67aa25c050f58",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-644379bb8d1e38b1",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "harmonious-match-joyful-union",
       "name": "鸾凤和鸣庆良缘 harmonious match, joyful union",
       "amount": 1988,
@@ -4738,7 +4724,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4774,8 +4760,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-67313a9b0211f146",
-      "vendorSlug": "oriental-star-ekocheras-mall-per-the-wedding-notebook-listing-not-stated-in-pdf",
+      "id": "compiled-b5d33e98af031326",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "romance-in-bloom",
       "name": "天作之合爱永恒 romance in bloom",
       "amount": 1688,
@@ -4787,7 +4773,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4823,8 +4809,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-24ece71599456db1",
-      "vendorSlug": "ruyi-oriental-group-not-stated",
+      "id": "compiled-71c6cd59bf307fdf",
+      "vendorSlug": "ruyi-oriental-group",
       "key": "ruyi-wedding-menu-pork-free-forever-love",
       "name": "Ruyi Wedding Menu (pork free) - 四喜结缘贺新婚 forever love",
       "amount": 1788,
@@ -4836,7 +4822,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4872,8 +4858,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-d6df256456ece144",
-      "vendorSlug": "ruyi-oriental-group-not-stated",
+      "id": "compiled-8328043316ca4559",
+      "vendorSlug": "ruyi-oriental-group",
       "key": "ruyi-wedding-menu-pork-free-romance-in-bloom",
       "name": "Ruyi Wedding Menu (pork free) - 月圆花开配天长 romance in bloom",
       "amount": 2088,
@@ -4885,7 +4871,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4921,8 +4907,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-1eea6405a172a346",
-      "vendorSlug": "ruyi-oriental-group-not-stated",
+      "id": "compiled-6d6c55fcbe82990f",
+      "vendorSlug": "ruyi-oriental-group",
       "key": "ruyi-wedding-menu-pork-free-one-love-one-heart-one-destiny",
       "name": "Ruyi Wedding Menu (pork free) - 天缘巧合同心结 one love, one heart, one destiny",
       "amount": 2488,
@@ -4934,7 +4920,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -4970,8 +4956,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-b05befb68db85d59",
-      "vendorSlug": "ruyi-oriental-group-not-stated",
+      "id": "compiled-c39b9a01cbf672da",
+      "vendorSlug": "ruyi-oriental-group",
       "key": "ruyi-wedding-menu-pork-free-fate-ties-a-blissful-union",
       "name": "Ruyi Wedding Menu (pork free) - 幸福姻缘一线牵 fate ties a blissful union",
       "amount": 2888,
@@ -4983,7 +4969,7 @@
       "currencyPrinted": true,
       "unit": "per_table",
       "unitAsPublished": "per table of 10",
-      "basis": "as_printed",
+      "basis": "nett",
       "fromPrice": false,
       "inclusions": [
         "Grand wedding march in",
@@ -5019,8 +5005,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-710936c17aa22879",
-      "vendorSlug": "chuai-heng-restaurent-chuai-heng-restaurent-kl-kuala-lumpur",
+      "id": "compiled-2cfe65157303360f",
+      "vendorSlug": "chuai-heng-restaurent",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5054,8 +5040,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ac4535a5879b783e",
-      "vendorSlug": "golden-dragonboat-restaurant-golden-dragonboat-restaurant-kampung-pandan-kl-kual",
+      "id": "compiled-0f53878f014dc9ab",
+      "vendorSlug": "golden-dragonboat-restaurant-kampung-pandan",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5089,8 +5075,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-5413b574db6004ad",
-      "vendorSlug": "grand-harbour-grand-harbour-fahrenheit-88-kuala-lumpur",
+      "id": "compiled-151ebab7b874a0ec",
+      "vendorSlug": "grand-harbour-fahrenheit-88",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5124,8 +5110,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-c657c08c1f3cff3f",
-      "vendorSlug": "grand-harbour-grand-harbour-pavilion-bukit-jalil-kuala-lumpur",
+      "id": "compiled-8137c97213247008",
+      "vendorSlug": "grand-harbour-pavilion-bukit-jalil",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5159,8 +5145,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ce1e734006cb98d4",
-      "vendorSlug": "grand-imperial-grand-imperial-bangsar-shopping-centre-kuala-lumpur",
+      "id": "compiled-767b50948212125a",
+      "vendorSlug": "grand-imperial-bangsar-shopping-centre",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5194,8 +5180,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-e40b4d6c0115815d",
-      "vendorSlug": "grand-imperial-grand-imperial-hartamas-shopping-centre-kuala-lumpur",
+      "id": "compiled-fe448e7e10d50298",
+      "vendorSlug": "grand-imperial-hartamas-shopping-centre",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5229,8 +5215,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-710296bcd7fd5de1",
-      "vendorSlug": "grand-imperial-grand-imperial-pavillion-kl-kuala-lumpur",
+      "id": "compiled-4433dc40fa11f71e",
+      "vendorSlug": "grand-imperial-pavillion",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5264,8 +5250,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-c1b7956b9ecfd5c7",
-      "vendorSlug": "grand-imperial-grand-imperial-sunway-velocity-kuala-lumpur",
+      "id": "compiled-4af201170735b509",
+      "vendorSlug": "grand-imperial-sunway-velocity",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5299,8 +5285,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-2d15ae2bcd666656",
-      "vendorSlug": "hao-xiang-chi-hao-xiang-chi-icc-pudu-kuala-lumpur",
+      "id": "compiled-694c50bb4acb58c4",
+      "vendorSlug": "hao-xiang-chi-icc-pudu",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5334,8 +5320,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-6095d518534bea6d",
-      "vendorSlug": "hee-lai-ton-hee-lai-ton-mines-2-kuala-lumpur",
+      "id": "compiled-d8e4163cafec45ed",
+      "vendorSlug": "hee-lai-ton-mines-2",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5369,8 +5355,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-68e0d97f310945c3",
-      "vendorSlug": "hee-lai-ton-hee-lai-ton-pudu-kuala-lumpur",
+      "id": "compiled-e0b92bdb8646fd7a",
+      "vendorSlug": "hee-lai-ton-pudu",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5404,8 +5390,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-e1f143f3b91f1669",
-      "vendorSlug": "marco-polo-restaurant-marco-polo-restaurant-kuala-lumpur",
+      "id": "compiled-7fd652afbbfc59d7",
+      "vendorSlug": "marco-polo-restaurant",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5439,8 +5425,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-3731df1f0f0863bd",
-      "vendorSlug": "noble-house-east-noble-house-east-off-jalan-imbi-kuala-lumpur",
+      "id": "compiled-28118f62d015d8e6",
+      "vendorSlug": "noble-house-east",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5474,8 +5460,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-5908e3b3d6ca0b68",
-      "vendorSlug": "oriental-pearl-restaurant-bukit-kiara-equestrian-and-country-resort-oriental-pea",
+      "id": "compiled-87f2c842659e9834",
+      "vendorSlug": "oriental-pearl-restaurant-bukit-kiara-equestrian-and-country-resort",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5509,8 +5495,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-f1f3835f120891d7",
-      "vendorSlug": "oriental-star-oriental-star-ekocheras-mall-kuala-lumpur",
+      "id": "compiled-9ee22a0faf8161e0",
+      "vendorSlug": "oriental-star-ekocheras-mall",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5544,8 +5530,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-5be3b404f9c91039",
-      "vendorSlug": "oriental-treasure-oriental-treasure-bangsar-south-the-sphere-kuala-lumpur",
+      "id": "compiled-ad377a003abf9fc0",
+      "vendorSlug": "oriental-treasure-bangsar-south-the-sphere",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5579,8 +5565,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-f9f281d7a787b137",
-      "vendorSlug": "oug-jade-restaurant-oug-jade-restaurant-kuala-lumpur",
+      "id": "compiled-5fd7148a1578094a",
+      "vendorSlug": "oug-jade-restaurant",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5614,8 +5600,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-b299f977930db4f0",
-      "vendorSlug": "overseas-restaurant-overseas-restaurant-imbi-kuala-lumpur",
+      "id": "compiled-a60ddb10c7b1e933",
+      "vendorSlug": "overseas-restaurant-imbi",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5649,8 +5635,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-6a2f89c3ec4d2297",
-      "vendorSlug": "overseas-restaurant-overseas-restaurant-sri-petaling-kuala-lumpur",
+      "id": "compiled-85df4f8b5821ba04",
+      "vendorSlug": "overseas-restaurant-sri-petaling",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5684,8 +5670,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-98d24a38ed4c2e66",
-      "vendorSlug": "sin-choi-wah-restaurant-sin-choi-wah-restaurant-menjalara-kepong-kuala-lumpur",
+      "id": "compiled-f0f5c44288203889",
+      "vendorSlug": "sin-choi-wah-restaurant-menjalara-kepong",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5719,8 +5705,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-22ca56fe11b57fab",
-      "vendorSlug": "tao-tao-intercontinental-kuala-lumpur",
+      "id": "compiled-da66aa1daea96c90",
+      "vendorSlug": "tao-intercontinental",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5754,8 +5740,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-8d45598c9b841ccf",
-      "vendorSlug": "the-han-room-the-han-room-gardens-mall-kuala-lumpur",
+      "id": "compiled-f41a0719cd185013",
+      "vendorSlug": "the-han-room-gardens-mall",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5789,8 +5775,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-d73f11d24fcaa77e",
-      "vendorSlug": "the-ming-room-the-ming-room-bangsar-shopping-centre-kuala-lumpur",
+      "id": "compiled-9e7bae77aae2d27b",
+      "vendorSlug": "the-ming-room-bangsar-shopping-centre",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5824,8 +5810,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-42c85b67eeb3e584",
-      "vendorSlug": "copper-mansion-copper-mansion-pj-selangor",
+      "id": "compiled-da700886239c31f6",
+      "vendorSlug": "copper-mansion-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5859,8 +5845,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-a268d1e9034f57e3",
-      "vendorSlug": "copper-mansion-copper-mansion-usj-selangor",
+      "id": "compiled-c15ef873bbdc3f4e",
+      "vendorSlug": "copper-mansion-usj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5894,8 +5880,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-cff78cc230a39f77",
-      "vendorSlug": "dynasty-dragon-dynasty-dragon-atria-mall-damansara-jaya-selangor",
+      "id": "compiled-93e9c2b4a2d30aa3",
+      "vendorSlug": "dynasty-dragon-atria-mall-damansara-jaya",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5929,8 +5915,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-21f10c97737f3dcf",
-      "vendorSlug": "dynasty-dragon-dynasty-dragon-dataran-c180-balakong-selangor",
+      "id": "compiled-365bfe8a8a601c3a",
+      "vendorSlug": "dynasty-dragon-dataran-c180-balakong",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5964,8 +5950,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-752a4a567ce1e65e",
-      "vendorSlug": "dynasty-dragon-dynasty-dragon-ioi-mall-puchong-selangor",
+      "id": "compiled-0a1fbc883e7ff859",
+      "vendorSlug": "dynasty-dragon-ioi-mall-puchong",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -5999,8 +5985,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-d0b264e518307afa",
-      "vendorSlug": "dynasty-dragon-dynasty-dragon-klang-parade-klang-selangor",
+      "id": "compiled-878dd77b6753c25e",
+      "vendorSlug": "dynasty-dragon-klang-parade-klang",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6034,8 +6020,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-02e01645e1da5f34",
-      "vendorSlug": "extra-super-tanker-extra-super-tanker-glo-damansara-selangor",
+      "id": "compiled-a62e878a116ad596",
+      "vendorSlug": "extra-super-tanker-glo-damansara",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6069,8 +6055,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-d384fe7a9878b855",
-      "vendorSlug": "extra-super-tanker-extra-super-tanker-tropicana-gardens-mall-selangor",
+      "id": "compiled-b85c53ddc6f14ee6",
+      "vendorSlug": "extra-super-tanker-tropicana-gardens-mall",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6104,8 +6090,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ca700e75c3cbac5a",
-      "vendorSlug": "fei-chui-restaurant-fei-chui-restaurant-kajang-selangor",
+      "id": "compiled-9960c0100bf43f65",
+      "vendorSlug": "fei-chui-restaurant-kajang",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6139,8 +6125,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-8a949baf8559e1cc",
-      "vendorSlug": "grand-harbour-grand-harbour-damen-usj-selangor",
+      "id": "compiled-48915bc30ded3544",
+      "vendorSlug": "grand-harbour-damen-usj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6174,8 +6160,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-eabf94cbed245646",
-      "vendorSlug": "grand-imperial-grand-imperial-royale-ballroom-selangor",
+      "id": "compiled-b392744c2ee2beb2",
+      "vendorSlug": "grand-imperial-royale-ballroom",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6209,8 +6195,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-881df3f37a5f433e",
-      "vendorSlug": "grand-imperial-grand-imperial-sunway-pinnacle-selangor",
+      "id": "compiled-cab125600a1a00c1",
+      "vendorSlug": "grand-imperial-sunway-pinnacle",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6244,8 +6230,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-665d79df29ee8324",
-      "vendorSlug": "grand-imperial-the-club-grand-imperial-the-club-bukit-utama-selangor",
+      "id": "compiled-a11c592d2e2e816b",
+      "vendorSlug": "grand-imperial-the-club-bukit-utama",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6279,8 +6265,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-693be77fa42c3b26",
-      "vendorSlug": "hao-xiang-chi-hao-xiang-chi-meru-klang-selangor",
+      "id": "compiled-02f8f158e7db3c9e",
+      "vendorSlug": "hao-xiang-chi-meru-klang",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6314,8 +6300,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ddb08afffb74e284",
-      "vendorSlug": "hao-xiang-chi-hao-xiang-chi-sekinchan-selangor",
+      "id": "compiled-54a1a2d2be3d4b95",
+      "vendorSlug": "hao-xiang-chi-sekinchan",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6349,8 +6335,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-a935b1d0d4df0d90",
-      "vendorSlug": "hao-xiang-chi-hao-xiang-chi-top-glove-tower-setia-alam-selangor",
+      "id": "compiled-74913857436fa869",
+      "vendorSlug": "hao-xiang-chi-top-glove-tower-setia-alam",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6384,8 +6370,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-867baae03a48779e",
-      "vendorSlug": "hao-xiang-chi-hao-xiang-chi-triang-taman-kerayong-jaya-selangor",
+      "id": "compiled-cfb651e725ec9149",
+      "vendorSlug": "hao-xiang-chi-triang-taman-kerayong-jaya",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6419,8 +6405,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-6759054e15b0ce25",
-      "vendorSlug": "hee-lai-ton-hee-lai-ton-centrestage-section-13-pj-selangor",
+      "id": "compiled-03c72daebf1aa5b2",
+      "vendorSlug": "hee-lai-ton-centrestage-section-13-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6454,8 +6440,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-ba57810bf25f2000",
-      "vendorSlug": "hee-lai-ton-hee-lai-ton-puchong-selangor",
+      "id": "compiled-6025385404d6084e",
+      "vendorSlug": "hee-lai-ton-puchong",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6489,8 +6475,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-2cb38b8cd5ce07ee",
-      "vendorSlug": "noble-mansion-noble-mansion-plaza-33-pj-selangor",
+      "id": "compiled-ee869e686052edb7",
+      "vendorSlug": "noble-mansion-plaza-33-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6524,8 +6510,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-02828ab0d3520bef",
-      "vendorSlug": "oriental-pavillion-oriental-pavillion-pj33-pj-selangor",
+      "id": "compiled-d716fccde23c6602",
+      "vendorSlug": "oriental-pavillion-pj33-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6559,8 +6545,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-79a6e19cf9286528",
-      "vendorSlug": "overseas-restaurant-overseas-restaurant-1-utama-shopping-centre-selangor",
+      "id": "compiled-ece9fa515945abdf",
+      "vendorSlug": "overseas-restaurant-1-utama-shopping-centre",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6594,8 +6580,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-28cc03765224dda7",
-      "vendorSlug": "palace-8-restaurant-palace-8-restaurant-i-city-shah-alam-selangor",
+      "id": "compiled-411f12946955eab2",
+      "vendorSlug": "palace-8-restaurant-i-city-shah-alam",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6629,8 +6615,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-3072d7868dee77cb",
-      "vendorSlug": "palace-8-restaurant-setia-city-palace-8-restaurant-setia-city-shah-alam-selangor",
+      "id": "compiled-7f25e5d085c41bef",
+      "vendorSlug": "palace-8-restaurant-setia-city-shah-alam",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6664,8 +6650,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-70a340d2bc15bf6f",
-      "vendorSlug": "rong-cuisine-rong-cuisine-quayside-mall-kota-kemuning-selangor",
+      "id": "compiled-aa6f65f3bf618c2a",
+      "vendorSlug": "rong-cuisine-quayside-mall-kota-kemuning",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6699,8 +6685,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-76f38bde2b5f4fab",
-      "vendorSlug": "seafood-world-seafood-world-plaza-33-pj-selangor",
+      "id": "compiled-7eff753e1b11e71c",
+      "vendorSlug": "seafood-world-plaza-33-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,
@@ -6734,8 +6720,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-baa3ca77b2c9598d",
-      "vendorSlug": "ti-chen-ti-chen-the-saujana-hotel-selangor",
+      "id": "compiled-528c4d5915f7db5f",
+      "vendorSlug": "ti-chen-the-saujana-hotel",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": 3828,
@@ -6769,8 +6755,8 @@
       "brochureYear": ""
     },
     {
-      "id": "compiled-c2456712ac5d3bc3",
-      "vendorSlug": "unique-seafood-unique-seafood-elite-ballroom-pj-selangor",
+      "id": "compiled-24ce3969b41df3e8",
+      "vendorSlug": "unique-seafood-elite-ballroom-pj",
       "key": "published-price-range-all-menus",
       "name": "published price range (all menus)",
       "amount": null,

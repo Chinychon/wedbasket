@@ -5,10 +5,12 @@ import { SourceLink } from "./source-link";
 import type { Locale } from "@/lib/types";
 import { copy } from "@/lib/i18n";
 import { areaName } from "@/lib/areas";
-import { basisLabel, unitLabel, unsourcedLabel } from "@/lib/money";
+import { headlineAmount, termsLine, unsourcedLabel } from "@/lib/money";
 
 export type CardPrice = {
   amount: number | null;
+  rangeLow?: number | null;
+  rangeHigh?: number | null;
   priceAsPublished?: string;
   provisional?: boolean;
   secondary?: boolean;
@@ -22,24 +24,6 @@ export type CardPrice = {
   sourceUrl: string;
   retrievedAt: string;
 } | null;
-
-function splitPublished(text: string): { amount: string; unit: string } {
-  const match = text.match(/^(.*?)(\s+(?:(?:nett|NETT)\s+)?(?:per\s+(?:person|table|pax|box|hour)|PER TABLE\b.*|an hour))$/i);
-  if (!match || !match[1].trim()) return { amount: text, unit: "" };
-  return { amount: match[1].trim(), unit: match[2].trim() };
-}
-
-function displayPrice(text: string): string {
-  return text.replace(/\b(RM|MYR)\s*(?=\d)/gi, "$1 ");
-}
-
-function cardMoney(amount: number): string {
-  const digits = new Intl.NumberFormat("en-MY", {
-    maximumFractionDigits: amount % 1 ? 2 : 0,
-    minimumFractionDigits: amount % 1 ? 2 : 0,
-  }).format(amount);
-  return `RM ${digits}`;
-}
 
 function CardName({ name }: { name: string }) {
   return name.split(/(\s+)/).map((part, index) =>
@@ -70,48 +54,58 @@ export function VendorCard({
   return (
     <Link className="vendor-card" href={href}>
       <header>
+        <span className="meta">{areaName(area, locale)}</span>
         <h2>
           <CardName name={name} />
         </h2>
-        <span className="meta">{areaName(area, locale)}</span>
       </header>
-      {price?.priceAsPublished ? (
-        <p className="price">
-          <span className="from">{"\u00a0"}</span>
-          <strong>{displayPrice(splitPublished(price.priceAsPublished).amount)}</strong>
-          {splitPublished(price.priceAsPublished).unit ? <em>{splitPublished(price.priceAsPublished).unit}</em> : null}
-          <em>
-            {price.provisional ? (locale === "zh" ? "暂定" : "provisional") : ""}
-            {price.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : ""}
-            {price.brochureYear ? ` ${locale === "zh" ? "手册" : "brochure"} ${price.brochureYear}` : ""}
-          </em>
+      <CardPriceLine price={price} locale={locale} />
+      {price ? (
+        <p className="cite">
+          <SourceLink url={price.sourceUrl} plain /> · {t.retrieved} {price.retrievedAt}
         </p>
-      ) : !price || price.amount == null ? (
-        <p className="price">
-          <span className="from">{"\u00a0"}</span>
-          <strong>{unsourcedLabel(locale)}</strong>
+      ) : null}
+      {price?.minTables ? (
+        <p className="meta">
+          {t.minTables}: {price.minTables}
         </p>
-      ) : (
-        <p className="price">
-          <span className="from">{price.fromPrice ? t.from : "\u00a0"}</span>
-          <strong>
-            {cardMoney(price.amount)}
-            {price.basis === "plus" ? "+" : ""}
-            {price.basis === "plus_plus" ? "++" : ""}
-          </strong>
-          {price.basis === "plus" || price.basis === "plus_plus" ? null : <em>{basisLabel(price.basis, locale)}</em>}
-          <em>{unitLabel(price.unit, locale)}</em>
-          {price.stale ? <span className="stale">{t.stale}</span> : null}
-        </p>
-      )}
-      <p className="cite">
-        {price ? (
-          <>
-            {t.source}: {price.sourceName}. {price.sourceUrl ? <SourceLink url={price.sourceUrl} /> : null}. {t.retrieved} {price.retrievedAt}.
-          </>
-        ) : null}
-      </p>
-      <p className="meta">{price?.minTables ? `${t.minTables}: ${price.minTables}` : ""}</p>
+      ) : null}
     </Link>
+  );
+}
+
+function CardPriceLine({ price, locale }: { price: CardPrice; locale: Locale }) {
+  const t = copy(locale);
+  if (!price) {
+    return (
+      <p className="price">
+        <strong className="unsourced">{unsourcedLabel(locale)}</strong>
+      </p>
+    );
+  }
+  const headline = headlineAmount(price);
+  const flags = [
+    price.provisional ? (locale === "zh" ? "暂定" : "provisional") : "",
+    price.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : "",
+    price.brochureYear ? `${locale === "zh" ? "手册" : "brochure"} ${price.brochureYear}` : "",
+  ].filter(Boolean);
+  if (!headline) {
+    return (
+      <p className="price">
+        <strong className={price.priceAsPublished ? "price-text" : "unsourced"}>{price.priceAsPublished || unsourcedLabel(locale)}</strong>
+        {flags.length ? <em>{flags.join(" · ")}</em> : null}
+      </p>
+    );
+  }
+  return (
+    <p className="price">
+      {price.fromPrice ? <span className="from">{t.from}</span> : null}
+      <strong>{headline}</strong>
+      <em>
+        {termsLine(price, locale)}
+        {flags.length ? ` · ${flags.join(" · ")}` : ""}
+      </em>
+      {price.stale ? <span className="stale">{t.stale}</span> : null}
+    </p>
   );
 }

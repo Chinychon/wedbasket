@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
 import { EnquiryAnalytics } from "@/components/enquiry-analytics";
 import { PageFrame } from "@/components/page-frame";
+import { Reveal } from "@/components/reveal";
 import { Footer } from "@/components/site";
 import { isLocale } from "@/lib/i18n";
 
@@ -23,6 +24,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </main>
       <Footer locale={locale} />
       <EnquiryAnalytics />
+      <Reveal />
     </div>
   );
 }

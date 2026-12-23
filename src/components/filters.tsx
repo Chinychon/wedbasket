@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { AREAS, areaName } from "@/lib/areas";
 import { copy } from "@/lib/i18n";
-import type { Locale, PackagePrice, Vendor } from "@/lib/types";
+import { basisLabel } from "@/lib/money";
+import type { Basis, Locale, PackagePrice, Vendor } from "@/lib/types";
 import { VendorCard, type CardPrice } from "./vendor-card";
 
 export type ListingRow = { vendor: Vendor; lead: PackagePrice | null; card: CardPrice };
@@ -37,14 +38,23 @@ export function ListingBrowser({
       if (!lead) return !(maxN || minN || basis || fresh);
       if (fresh && lead.stale) return false;
       if (basis && lead.basis !== basis) return false;
-      if (maxN && (lead.amount ?? 0) > maxN) return false;
+      if (maxN && (lead.amount ?? lead.rangeLow ?? 0) > maxN) return false;
       if (minN && lead.minTables != null && lead.minTables > minN) return false;
       return true;
     });
+    // A per-person menu is not a table price: list table prices first, then
+    // per-person, then packages, then venues with no sourced price. Sort by
+    // amount only inside each group.
+    const rank = (row: ListingRow) => {
+      const lead = row.lead;
+      if (!lead || (lead.amount == null && lead.rangeLow == null)) return 4;
+      return lead.unit === "per_table" ? 0 : lead.unit === "per_person" ? 1 : 2;
+    };
+    const value = (row: ListingRow) => row.lead?.amount ?? row.lead?.rangeLow ?? Number.MAX_SAFE_INTEGER;
     filtered.sort((a, b) => {
-      const av = a.lead?.amount ?? Number.MAX_SAFE_INTEGER;
-      const bv = b.lead?.amount ?? Number.MAX_SAFE_INTEGER;
-      return sort === "desc" ? bv - av : av - bv;
+      const group = rank(a) - rank(b);
+      if (group) return group;
+      return sort === "desc" ? value(b) - value(a) : value(a) - value(b);
     });
     return filtered;
   }, [rows, area, areaLocked, max, minTables, basis, sort, fresh]);
@@ -67,21 +77,21 @@ export function ListingBrowser({
         )}
         <label>
           {t.filterMax}
-          <input value={max} onChange={(event) => setMax(event.target.value)} type="number" min={0} />
+          <input value={max} onChange={(event) => setMax(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={locale === "zh" ? "不限" : "No limit"} />
         </label>
         <label>
           {t.filterMin}
-          <input value={minTables} onChange={(event) => setMinTables(event.target.value)} type="number" min={0} />
+          <input value={minTables} onChange={(event) => setMinTables(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={locale === "zh" ? "不限" : "Any"} />
         </label>
         <label>
           {t.filterBasis}
           <select value={basis} onChange={(event) => setBasis(event.target.value)}>
             <option value="">{t.any}</option>
-            <option value="nett">nett</option>
-            <option value="plus_plus">++</option>
-            <option value="plus">+</option>
-            <option value="before_tax">{locale === "zh" ? "另加服务税" : "before tax"}</option>
-            <option value="as_printed">{locale === "zh" ? "原文" : "as printed"}</option>
+            {(["nett", "plus_plus", "plus", "before_tax", "as_printed"] as Basis[]).map((option) => (
+              <option key={option} value={option}>
+                {basisLabel(option, locale)}
+              </option>
+            ))}
           </select>
         </label>
         <label>
