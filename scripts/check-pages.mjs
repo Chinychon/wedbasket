@@ -82,7 +82,7 @@ const thin = [];
 for (const page of pages) {
   const min = page.zh ? MIN_ZH : MIN_EN;
   const ratio = templateRatio(page.text, corpus);
-  const skip = /\/(404|_not-found)(\/|$)/.test(page.file) || page.file.endsWith("/out/index.html") || page.file.endsWith("out/index.html");
+  const skip = /\/(404|_not-found)(\.html|\/|$)/.test(page.file) || page.file.endsWith("/out/index.html") || page.file.endsWith("out/index.html");
   const fail = !skip && (page.score < min || ratio > MAX_TEMPLATE);
   if (fail) {
     thin.push({ file: page.file.replace(root, ""), score: page.score, ratio: Number(ratio.toFixed(3)), min });

@@ -562,3 +562,7 @@ img, table, svg { max-width: 100%; }
 .inline-actions { margin-bottom: 1.4rem; }
 body > main.chooser { width: auto; margin: 0; padding-inline: max(var(--inset), calc((100% - var(--max)) / 2)); }
 .chooser h1 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -0.03em; }
+.context-block { margin: 0 0 1.4rem; max-width: 68ch; }
+.context-block h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.context-block ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.context-block li { margin: 0.25rem 0; }

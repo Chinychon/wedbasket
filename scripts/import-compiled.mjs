@@ -190,7 +190,7 @@ export function outletName(venue, outlet) {
   return place;
 }
 
-function vendorRecord(name, category, kind, areaText, website, summary) {
+function vendorRecord(name, category, kind, areaText, website, summary, summaryZh) {
   const slug = KNOWN_SLUGS[name] || slugify(name);
   return {
     slug,
@@ -200,7 +200,9 @@ function vendorRecord(name, category, kind, areaText, website, summary) {
     city: areaText || "Kuala Lumpur",
     website: website || "",
     summaryEn: summary,
-    summaryZh: `${name} 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。`,
+    summaryZh: summaryZh
+      ? `${summaryZh}价格按原文收录，附出处网址和读取日期；没有印出的项目保持空白。`
+      : `${name} 的价格按已保存的公开文件原文收录，并附出处网址和读取日期。没有印出的项目保持空白。`,
     sourceIds: [],
     venueKind: kind,
   };
@@ -272,6 +274,7 @@ function main() {
         row.area,
         row.source_url,
         `${row.venue} wedding packages compiled from the venue’s published sheet. Prices are copied as published.`,
+        `${row.venue} 的婚宴配套，整理自场地公布的价目。`,
       ),
     );
     const sourceId = addSource(row.source_url, row.retrieved_date, row.venue);
@@ -302,6 +305,9 @@ function main() {
         secondary
           ? `${row.venue} appears in a secondary guide. The figure is a published range, not the restaurant’s own package sheet.`
           : `${row.venue} banquet packages compiled from the restaurant’s own published brochure.`,
+        secondary
+          ? `${row.venue} 出现在二手指南里。数字是指南公布的区间，不是餐厅自己的配套价目。`
+          : `${row.venue} 的婚宴配套，整理自餐厅自己公布的手册。`,
       ),
     );
     // A venue is "secondary" only when every row for it comes from the secondary guide.
@@ -337,7 +343,7 @@ function main() {
 
   for (const row of readCompiled(FILES[3])) {
     const vendor = addVendor(
-      vendorRecord(row.vendor, "bridal", "studio", row.location, row.source_url, `${row.vendor} packages compiled from the vendor’s own published page.`),
+      vendorRecord(row.vendor, "bridal", "studio", row.location, row.source_url, `${row.vendor} packages compiled from the vendor’s own published page.`, `${row.vendor} 的配套，整理自商家自己公布的网页。`),
     );
     const sourceId = addSource(row.source_url, row.retrieved_date, row.vendor);
     vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
@@ -352,7 +358,7 @@ function main() {
   }
 
   for (const row of readCompiled(FILES[4])) {
-    const vendor = addVendor(vendorRecord(row.provider, "bridal", "car", row.base, row.source_url, `${row.provider} wedding and family car rates compiled from the provider’s published page.`));
+    const vendor = addVendor(vendorRecord(row.provider, "bridal", "car", row.base, row.source_url, `${row.provider} wedding and family car rates compiled from the provider’s published page.`, `${row.provider} 的婚车和家庭用车租价，整理自商家公布的网页。`));
     vendor.category = "banquet";
     vendor.venueKind = "car";
     const sourceId = addSource(row.source_url, row.retrieved_date, row.provider);
@@ -367,7 +373,7 @@ function main() {
   }
 
   for (const row of readCompiled(FILES[5])) {
-    const vendor = addVendor(vendorRecord(row.vendor, "bridal", "gift", row.location, row.source_url, `${row.vendor} published prices for guo da li, hui li or tea-ceremony items.`));
+    const vendor = addVendor(vendorRecord(row.vendor, "bridal", "gift", row.location, row.source_url, `${row.vendor} published prices for guo da li, hui li or tea-ceremony items.`, `${row.vendor} 公布的过大礼、回礼或敬茶用品价格。`));
     vendor.venueKind = /tea/i.test(row.category) ? "tea" : "gift";
     const sourceId = addSource(row.source_url, row.retrieved_date, row.vendor);
     vendor.sourceIds = [...new Set([...vendor.sourceIds, sourceId])];
@@ -408,6 +414,7 @@ function main() {
         grandHyatt.location,
         grandHyatt.sourceUrl,
         "Grand Hyatt Kuala Lumpur has a published capacity figure. No package price was collected.",
+        "Grand Hyatt Kuala Lumpur 有公布的容量数字，没有收集到配套价格。",
       ),
     );
   }

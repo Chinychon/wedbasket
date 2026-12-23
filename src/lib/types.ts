@@ -6,6 +6,15 @@ export type PriceUnit = "per_table" | "per_person" | "package";
 
 export type ReviewStatus = "approved" | "pending_review" | "rejected";
 
+export type VendorFact = {
+  en: string;
+  zh: string;
+  /** Exact words from the vendor's saved snapshot; the pipeline refuses a fact whose quote is missing. */
+  quote: string;
+  /** Listed as a perk for Marriott's wedding showcase rather than as a standing offer. */
+  showcase?: boolean;
+};
+
 export type Vendor = {
   slug: string;
   name: string;
@@ -22,6 +31,7 @@ export type Vendor = {
   sourceIds: string[];
   venueKind?: "hotel" | "restaurant" | "studio" | "car" | "gift" | "tea";
   secondary?: boolean;
+  facts?: VendorFact[];
 };
 
 export type PackagePrice = {

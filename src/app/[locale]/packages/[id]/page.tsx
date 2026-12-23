@@ -5,6 +5,7 @@ import { catalog, packageById, vendorBySlug } from "@/lib/catalog";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { packageEssay } from "@/lib/venue-essay";
+import { PackageContextSections } from "@/components/venue-context";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -50,6 +51,37 @@ export default async function PackagePage({ params }: { params: Promise<{ locale
       <h1>{name}</h1>
       <PriceBlock pkg={pkg} locale={locale} />
       <Essay paragraphs={packageEssay(vendor, pkg, locale)} />
+      <section className="context-block">
+        <h3>{locale === "zh" ? `关于 ${vendor.name}` : `About ${vendor.name}`}</h3>
+        <p>{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
+        {vendor.capacityNoteEn || vendor.capacityNoteZh ? (
+          <p>
+            {locale === "zh"
+              ? `容量按原文：${vendor.capacityNoteZh || vendor.capacityNoteEn}`
+              : `Capacity, as printed: ${vendor.capacityNoteEn}`}
+          </p>
+        ) : null}
+        {vendor.phone || vendor.email ? (
+          <p>
+            {locale === "zh" ? "入档资料里的联系方式：" : "Contact details on file: "}
+            {[vendor.phone, vendor.email].filter(Boolean).join(" · ")}
+          </p>
+        ) : null}
+        {vendor.facts?.length ? (
+          <ul>
+            {vendor.facts.map((fact) => (
+              <li key={fact.quote}>
+                {locale === "zh" ? fact.zh : fact.en}
+                {fact.showcase ? (locale === "zh" ? "（2026 年 4 月展示会）" : " (April 2026 showcase)") : ""}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+      <section className="essay-after">
+        <h2>{locale === "zh" ? "放在名单里看" : "Against the rest of the index"}</h2>
+        <PackageContextSections pkg={pkg} locale={locale} />
+      </section>
     </article>
   );
 }
