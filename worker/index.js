@@ -1,5 +1,6 @@
 import { handleEnquiry, isProductionHost, turnstileConfigured } from "./enquiry.js";
 import { whatsappHref } from "./whatsapp.js";
+import redirects from "../data/slug-redirects.json";
 
 const NOINDEX = "noindex, nofollow";
 
@@ -76,6 +77,10 @@ function injectRuntime(html, env, request) {
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const redirected = redirects[url.pathname] || redirects[url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`];
+    if (redirected) {
+      return withPreviewHeaders(Response.redirect(new URL(redirected, url).toString(), 301), env);
+    }
     if (url.pathname === "/api/enquiry" || url.pathname === "/api/enquiry/") {
       return withPreviewHeaders(await handleEnquiry(request, env, ctx), env);
     }

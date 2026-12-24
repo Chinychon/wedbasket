@@ -1,5 +1,5 @@
 {
-  "importedAt": "2026-12-23T09:53:58.169Z",
+  "importedAt": "2026-12-24T06:27:58.088Z",
   "rowCounts": {
     "hotels": 52,
     "restaurants": 79,
@@ -1260,6 +1260,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Brochure https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf shows the same three prices as 'Starting at'. Junior Ballroom: minimum 15 tables; Grand Ballroom: minimum 30 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese"
@@ -1312,6 +1313,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Brochure https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf shows the same three prices as 'Starting at'. Junior Ballroom: minimum 15 tables; Grand Ballroom: minimum 30 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese"
@@ -1364,6 +1366,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Brochure https://ejmse4m6ybw.exactdn.com/assets/packages/chinese-wedding-package/ickl-chinese-wedding-brochure-2026.pdf shows the same three prices as 'Starting at'. Junior Ballroom: minimum 15 tables; Grand Ballroom: minimum 30 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese"
@@ -1413,6 +1416,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Restaurant venue inside the hotel. minimum capacity 80 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese (intimate)"
@@ -1462,6 +1466,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Restaurant venue inside the hotel. minimum capacity 80 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese (intimate)"
@@ -1511,6 +1516,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Restaurant venue inside the hotel. minimum capacity 80 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese (intimate)"
@@ -1557,6 +1563,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Not Chinese or Western menu; included as an intimate hotel option. Entire restaurant: minimum 50 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding (Japanese menu)"
@@ -1603,6 +1610,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Not Chinese or Western menu; included as an intimate hotel option. Entire restaurant: minimum 50 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding (Japanese menu)"
@@ -1649,6 +1657,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Not Chinese or Western menu; included as an intimate hotel option. Entire restaurant: minimum 50 persons",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding (Japanese menu)"
@@ -1698,6 +1707,7 @@
       "stale": false,
       "taxNote": "Inclusive: page states 'All prices are inclusive of prevailing taxes.' (nett)",
       "notes": "Published wording is 'RM378 nett person'. Junior Ballroom: minimum 15 tables; Grand Ballroom: minimum 30 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -1749,6 +1759,7 @@
       "stale": false,
       "taxNote": "Excluded: '++' price; brochure states 'Price is subject to a 10% service charge and 8% government tax.'",
       "notes": "Direct download from the box got HTTP 403 (Cloudflare challenge); content read through the web fetch tool. Wedding type not specified in the brochure. bookings of 100 persons or more Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": null,
       "tags": [
         "compiled",
         "not stated (brochure covers wedding celebrations generally)",
@@ -1801,6 +1812,7 @@
       "stale": false,
       "taxNote": "Inclusive: brochure states the rate 'is inclusive of prevailing taxes' (nett)",
       "notes": "Direct download got HTTP 403; read through the web fetch tool. Package titles were lost in text extraction, so tiers are identified by price. Which inclusion block belongs to which tier is inferred from page order. Min. 15 tables Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese / Western / Malay menu choice",
@@ -1853,6 +1865,7 @@
       "stale": false,
       "taxNote": "Inclusive: brochure states the rate 'is inclusive of prevailing taxes' (nett)",
       "notes": "Direct download got HTTP 403; read through the web fetch tool. Also lists ROM Package in The Crescent at MYR 3,000 nett (F&B included), max 40 persons. Min. 15 tables Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese / Western / Malay menu choice",
@@ -1904,6 +1917,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Direct download from the box got HTTP 403; read through the web fetch tool. Capacity stated in persons. Minimum of 300 Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese",
@@ -1959,6 +1973,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Read through the web fetch tool. Minimum of 300 Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese (blends Chinese and Western traditions)",
@@ -2009,6 +2024,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Read through the web fetch tool. Minimum of 300 Provisional: the brochure blocked direct download and was read through a fetch tool.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese",
@@ -2060,6 +2076,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2110,6 +2127,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2160,6 +2178,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2197,6 +2216,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2234,6 +2254,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2271,6 +2292,7 @@
       "stale": false,
       "taxNote": "Excluded: '+' price; brochure states prices 'are subject to 8% Sales & Service Tax (SST) and any prevailing Government Tax'.",
       "notes": "Brochure file dated June 2025 (filename 202506). Applicable for wedding events held on or before December 31, 2026 Minimum guarantee of 300 persons | Grand Ballroom, Level 1",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2323,6 +2345,7 @@
       "stale": false,
       "taxNote": "Excluded: brochure states 'All prices quoted are subject to an additional of 8% service tax'.",
       "notes": "valid until 31 December 2026 Pullman Ballroom: minimum guarantee of 15 tables; Grand Ballroom: minimum guarantee of 25 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Chinese"
@@ -2375,6 +2398,7 @@
       "stale": false,
       "taxNote": "Excluded: brochure states 'All prices quoted are subject to an additional of 8% service tax'.",
       "notes": "The note in this PDF says the price 'is per person', but the headline states 'per table of 10 persons'; recorded as published. valid until 31 December 2026 Pullman Ballroom: minimum guarantee of 15 tables; Grand Ballroom: minimum guarantee of 25 tables",
+      "minTables": 15,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2423,6 +2447,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2471,6 +2496,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2519,6 +2545,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -2566,6 +2593,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2613,6 +2641,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2660,6 +2689,7 @@
       "stale": false,
       "taxNote": "'+' suffix published; what it adds is not stated",
       "notes": "Offer is valid till 31 December 2026 minimum of 200 guests & above",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -2702,6 +2732,7 @@
       "stale": false,
       "taxNote": "Excluded: brochure states 'All rates are subjected to 8% SST, unless stated otherwise.'",
       "notes": "'*A minimum spend applied' (amount not stated). Wedding Packages 2026 (brochure dated 2025-10-21 in filename)",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding"
@@ -2744,6 +2775,7 @@
       "stale": false,
       "taxNote": "Excluded: brochure states 'All rates are subjected to 8% SST, unless stated otherwise.'",
       "notes": "'*A minimum spend applied' (amount not stated). Wedding Packages 2026 (brochure dated 2025-10-21 in filename)",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding"
@@ -2791,6 +2823,7 @@
       "stale": false,
       "taxNote": "Excluded: brochure states 'All rates are subjected to 8% SST, unless stated otherwise.'",
       "notes": "Wedding Packages 2026 (brochure dated 2025-10-21 in filename)",
+      "minTables": null,
       "tags": [
         "compiled",
         "Intimate wedding"
@@ -2841,6 +2874,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2026 says dinner 'starts from RM1,700 per table of 10 pax', minimum 120 pax. Promo Period: 01 Jan 2026 - 31 Dec 2026 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -2891,6 +2925,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2026 says dinner 'starts from RM1,700 per table of 10 pax', minimum 120 pax. Promo Period: 01 Jan 2026 - 31 Dec 2026 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -2941,6 +2976,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2026 says dinner 'starts from RM1,700 per table of 10 pax', minimum 120 pax. Promo Period: 01 Jan 2026 - 31 Dec 2026 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -2991,6 +3027,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2026 says luncheon 'at RM1,138 per table of 10 pax'. Promo Period: 01 Jan 2026 - 31 Dec 2026 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (luncheon)"
@@ -3041,6 +3078,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2027 says dinner 'starts from RM1,850 per table of 10 pax'. Promo Period: 01 Jan 2027 - 31 Dec 2027 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -3091,6 +3129,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2027 says dinner 'starts from RM1,850 per table of 10 pax'. Promo Period: 01 Jan 2027 - 31 Dec 2027 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -3141,6 +3180,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2027 says dinner 'starts from RM1,850 per table of 10 pax'. Promo Period: 01 Jan 2027 - 31 Dec 2027 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (dinner)"
@@ -3191,6 +3231,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Offer page https://kualalumpur.concordehotelsresorts.com/offers/chinese-wedding-package-2027 says luncheon 'at RM1,288 per table of 10 pax'. Promo Period: 01 Jan 2027 - 31 Dec 2027 Min. 12 Tables (120 Persons)",
+      "minTables": 12,
       "tags": [
         "compiled",
         "Chinese (luncheon)"
@@ -3241,6 +3282,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Restaurant venue inside the hotel. Promo Period: 01 Jan 2027 - 31 Dec 2027 20 Tables (200 Persons) & Above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "Chinese (dinner, restaurant)"
@@ -3291,6 +3333,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Restaurant venue inside the hotel. Promo Period: 01 Jan 2027 - 31 Dec 2027 20 Tables (200 Persons) & Above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "Chinese (dinner, restaurant)"
@@ -3341,6 +3384,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'NETT'.",
       "notes": "Restaurant venue inside the hotel. Promo Period: 01 Jan 2027 - 31 Dec 2027 20 Tables (200 Persons) & Above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "Chinese (dinner, restaurant)"
@@ -3391,6 +3435,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'.",
       "notes": "Promo Period: 01 Jan 2026 - 31 Dec 2026 A minimum of 100 pax is required.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -3441,6 +3486,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'.",
       "notes": "Promo Period: 01 Jan 2026 - 31 Dec 2026 A minimum of 100 pax is required.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -3491,6 +3537,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'.",
       "notes": "Promo Period: 01 Jan 2027 - 31 Dec 2027 A minimum of 100 pax is required.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -3541,6 +3588,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'.",
       "notes": "Promo Period: 01 Jan 2027 - 31 Dec 2027 A minimum of 100 pax is required.",
+      "minTables": null,
       "tags": [
         "compiled",
         "Western (Christian/church weddings)"
@@ -3588,6 +3636,7 @@
       "stale": false,
       "taxNote": "Excluded: '++' price; brochure states prices 'are subject to 10% service charge and prevailing government taxes'.",
       "notes": "2025 brochure (PDF created May 2024); not linked from the current weddings page, which lists no prices. May be superseded. Wedding Package 2025 (brochure) Minimum booking of 30 tables Brochure year 2025.",
+      "minTables": 30,
       "tags": [
         "compiled",
         "not stated on brochure (nine-course Chinese set menu listed)",
@@ -3640,6 +3689,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -3691,6 +3741,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -3742,6 +3793,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "Chinese"
@@ -3785,6 +3837,7 @@
       "stale": false,
       "taxNote": "Excluded: '++' suffix published; what it adds is not stated in the brochure",
       "notes": "Earlier attempt was blocked; this 2026 PDF on millenniumhotels.com was reachable. venue's own 2026 brochure (PDF)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -3829,6 +3882,7 @@
       "stale": false,
       "taxNote": "Excluded: '++' suffix published; what it adds is not stated in the brochure",
       "notes": "venue's own 2026 brochure (PDF)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -3869,6 +3923,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -3909,6 +3964,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -3949,6 +4005,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -3989,6 +4046,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4029,6 +4087,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4069,6 +4128,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4109,6 +4169,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4149,6 +4210,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4189,6 +4251,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4229,6 +4292,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4269,6 +4333,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4309,6 +4374,7 @@
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
       "notes": "Image-only PDF; prices read visually from the rendered pages. Brochure includes a '2026 良辰吉日 Best Wedding Dates' calendar. venue's own brochure (PDF, Oct 2025 upload)",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -4357,7 +4423,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026)",
+      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4406,7 +4473,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026)",
+      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4455,7 +4523,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026)",
+      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4504,7 +4573,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026)",
+      "notes": "Menu names read from the page; prices are laid out left to right in the same order as the four menu names. venue's own package PDF (linked from weddings-events page; PDF modified Nov 2026) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4553,7 +4623,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4602,7 +4673,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4651,7 +4723,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4700,7 +4773,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4749,7 +4823,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4798,7 +4873,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "venue's own package PDF (PDF created Dec 2025)",
+      "notes": "venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4847,7 +4923,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025)",
+      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4896,7 +4973,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025)",
+      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4945,7 +5023,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025)",
+      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -4994,7 +5073,8 @@
       "reviewStatus": "approved",
       "stale": false,
       "taxNote": "Inclusive: published as 'nett'",
-      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025)",
+      "notes": "Pork-free menu. venue's own package PDF (PDF created Dec 2025) applicable for a minimum booking of 20 tables and above",
+      "minTables": 20,
       "tags": [
         "compiled",
         "restaurant",
@@ -5030,6 +5110,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5065,6 +5146,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5100,6 +5182,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5135,6 +5218,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5170,6 +5254,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5205,6 +5290,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5240,6 +5326,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5275,6 +5362,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5310,6 +5398,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5345,6 +5434,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5380,6 +5470,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5415,6 +5506,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5450,6 +5542,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5485,6 +5578,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5520,6 +5614,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5555,6 +5650,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5590,6 +5686,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5625,6 +5722,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5660,6 +5758,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5695,6 +5794,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5730,6 +5830,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. Overlaps InterContinental Tao intimate packages in the hotel table. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5765,6 +5866,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5800,6 +5902,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5835,6 +5938,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5870,6 +5974,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5905,6 +6010,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5940,6 +6046,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -5975,6 +6082,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6010,6 +6118,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6045,6 +6154,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6080,6 +6190,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6115,6 +6226,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6150,6 +6262,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6185,6 +6298,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6220,6 +6334,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6255,6 +6370,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6290,6 +6406,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6325,6 +6442,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. Location appears to be outside the Klang Valley; kept because the guide lists it under Selangor. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6360,6 +6478,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6395,6 +6514,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. Location appears to be outside the Klang Valley; kept because the guide lists it under Selangor. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6430,6 +6550,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6465,6 +6586,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6500,6 +6622,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6535,6 +6658,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6570,6 +6694,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6605,6 +6730,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6640,6 +6766,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6675,6 +6802,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6710,6 +6838,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6745,6 +6874,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6780,6 +6910,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Secondary source: guide range across the venue's menus, not a single package. Article published 26 January 2024, updated 14 November 2026. Guide says minimum table bookings are usually required. secondary guide (The Wedding Notebook) Secondary source. Kept separate from the venue’s own published prices.",
+      "minTables": null,
       "tags": [
         "compiled",
         "restaurant",
@@ -6822,6 +6953,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Product page is in Chinese. RM 8,800.00 (original price)",
+      "minTables": null,
       "tags": [
         "compiled",
         "actual day photo + video"
@@ -6864,6 +6996,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding photography"
@@ -6906,6 +7039,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding photography"
@@ -6949,6 +7083,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding photography"
@@ -6983,6 +7118,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "actual day photo or video"
@@ -7017,6 +7153,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding photography"
@@ -7058,6 +7195,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply. RM 2,988 (struck-through normal price)",
+      "minTables": null,
       "tags": [
         "compiled",
         "ROM package"
@@ -7099,6 +7237,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply. RM 6,888 (struck-through normal price)",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding"
@@ -7136,6 +7275,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply. RM 4,088 (struck-through normal price)",
+      "minTables": null,
       "tags": [
         "compiled",
         "actual day gown rental"
@@ -7178,6 +7318,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply. RM 13,888 (struck-through normal price)",
+      "minTables": null,
       "tags": [
         "compiled",
         "all-in-one"
@@ -7215,6 +7356,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "gown rental"
@@ -7257,6 +7399,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "actual day photography"
@@ -7296,6 +7439,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "ROM photography"
@@ -7335,6 +7479,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "video"
@@ -7374,6 +7519,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "video"
@@ -7415,6 +7561,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "video"
@@ -7453,6 +7600,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal makeup"
@@ -7490,6 +7638,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal makeup"
@@ -7528,6 +7677,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal makeup"
@@ -7565,6 +7715,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal makeup"
@@ -7602,6 +7753,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bespoke gown"
@@ -7639,6 +7791,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Packages based on the Klang Valley area; outstation charges apply.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bespoke gown"
@@ -7678,6 +7831,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Location not stated on pricing page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "ROM photography"
@@ -7717,6 +7871,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Location not stated on pricing page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "actual day photography"
@@ -7758,6 +7913,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Location not stated on pricing page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "pre-wedding photography"
@@ -7798,6 +7954,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -7835,6 +7992,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -7872,6 +8030,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -7909,6 +8068,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -7946,6 +8106,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -7983,6 +8144,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -8020,6 +8182,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -8057,6 +8220,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -8098,6 +8262,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -8136,6 +8301,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Currency symbol not printed next to these prices on the page. Currency symbol not printed on the source page.",
+      "minTables": null,
       "tags": [
         "compiled",
         "bridal hair and makeup",
@@ -8173,6 +8339,7 @@
       "stale": false,
       "taxNote": "Chauffeur has no SST (rates page: 'chauffeur, driver and bodyguard ... have none').",
       "notes": "Wedding guide updated 17 December 2026. 5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8210,6 +8377,7 @@
       "stale": false,
       "taxNote": "Chauffeur has no SST (rates page).",
       "notes": "5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8245,6 +8413,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8280,6 +8449,7 @@
       "stale": false,
       "taxNote": "Chauffeur has no SST (rates page).",
       "notes": "5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8315,6 +8485,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8352,6 +8523,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8389,6 +8561,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8426,6 +8599,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "2 (two-door coupe) seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8461,6 +8635,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8498,6 +8673,7 @@
       "stale": false,
       "taxNote": "Self-drive rental has 6% SST added as its own line (rates page).",
       "notes": "",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8535,6 +8711,7 @@
       "stale": false,
       "taxNote": "Self-drive has 6% SST added; chauffeur has none (rates page).",
       "notes": "7 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8573,6 +8750,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page: prices as of 22 December 2026. 7 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8610,6 +8788,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page. 7 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8647,6 +8826,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page. 7 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8684,6 +8864,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page. 5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8722,6 +8903,7 @@
       "stale": false,
       "taxNote": "Chauffeur has no SST.",
       "notes": "5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8759,6 +8941,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page. 7 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8796,6 +8979,7 @@
       "stale": false,
       "taxNote": "6% SST added as its own line.",
       "notes": "Rates page; limousine, not specifically a wedding listing. 5 seats",
+      "minTables": null,
       "tags": [
         "compiled",
         "car",
@@ -8834,6 +9018,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "minimum quantity of 18 boxes guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -8871,6 +9056,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Minimum Order Quantity: 10 boxes guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -8910,6 +9096,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Page 'Regular price' shows RM 18.00; the Regular Box price RM 38.00 is stated in the variant list and 'What's Included'. Minimum Order Quantity: 10 boxes guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -8950,6 +9137,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -8990,6 +9178,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9030,6 +9219,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9071,6 +9261,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9111,6 +9302,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9151,6 +9343,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9191,6 +9384,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9232,6 +9426,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Food package for the tea ceremony, not a ceremony service. tea ceremony refreshment and canape package",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony refreshment and canape package"
@@ -9266,6 +9461,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: 2 bottles red wine; Four Seafood Treasures (abalone, dried shiitake, dried oysters, fat choy); four kinds of dried fruits; 2 boxes Ferrero Rocher (24 pcs); 2 red door banners; big basket and pair of peony flowers. (Add-on price: RM548, plus RM10 for Red gauze fabric) guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -9300,6 +9496,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: 1 bottle red wine; Four Seafood Treasures; four kinds of dried fruits; 2 boxes Ferrero Rocher (16 pcs); 2 red door banners; a basket. (Add-on price: RM428, plus RM10 for Red gauze fabric) guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -9334,6 +9531,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: Mandarin/orange fruit basket (18 pcs) and apple fruit basket (18 pcs). (Add-on Price: RM268) guo da li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "guo da li gift set"
@@ -9368,6 +9566,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: 2 bottles Fanta orange; five grain canister set; four kinds of dried fruits; tableware set; 2 boxes Ferrero Rocher (12 pcs); 2 embroidered towels; basket and pair of peony flowers. Add-on price: RM318, plus RM10 for Red gauze fabric. hui li return gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "hui li return gift set"
@@ -9402,6 +9601,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: Tea pot and lid; tea cups (6 pieces); tea strainer; tea wooden tray; gift box + gift bag. (Add-on Price: RM138) tea ceremony set",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea ceremony set"
@@ -9436,6 +9636,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: Tea canister included. (Add-on Price: RM32) tea leaves",
+      "minTables": null,
       "tags": [
         "compiled",
         "tea leaves"
@@ -9470,6 +9671,7 @@
       "stale": false,
       "taxNote": "not stated",
       "notes": "Add-on price applies after ordering pastries, per the page. Store location not stated. Contents: 2 bowls; 2 pairs of chopsticks; 2 spoons; gift box. (Add-on Price RM42) hui li gift set",
+      "minTables": null,
       "tags": [
         "compiled",
         "hui li gift set"

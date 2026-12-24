@@ -8,6 +8,7 @@ const result = buildSync({
   bundle: true,
   format: "esm",
   platform: "neutral",
+  loader: { ".json": "json" },
   write: false,
 });
 writeFileSync(join(process.cwd(), "dist", "worker.js"), result.outputFiles[0].text);

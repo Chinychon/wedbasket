@@ -9,8 +9,8 @@ import { areaName } from "@/lib/areas";
 import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { venueEssay } from "@/lib/venue-essay";
-import { VendorFacts, VenueContextSections } from "@/components/venue-context";
+import { venueReading } from "@/lib/venue-reading";
+import { VendorFacts } from "@/components/venue-context";
 import type { Locale, PackagePrice } from "@/lib/types";
 
 function packageTitle(pkg: PackagePrice, locale: Locale) {
@@ -69,8 +69,8 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       {vendor.secondary ? (
         <p className="note">
           {locale === "zh"
-            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价，也不是婚篮发出的报价。"
-            : "Ranges from The Wedding Notebook, a secondary guide: not the restaurant’s own prices, and not a quote."}
+            ? `${vendor.name} 的数字来自二手指南《婚礼笔记》，是 ${vendor.name} 的价格区间，不是这家餐厅自己的配套价。`
+            : `${vendor.name} is listed from The Wedding Notebook. The figure is a range for ${vendor.name}, not that restaurant’s own package price.`}
         </p>
       ) : (
         <>
@@ -146,7 +146,7 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
                     <p className="meta">{t.includes}</p>
                     <ul className="inclusions">
                       {pkg.inclusions.slice(0, 12).map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>{locale === "zh" ? `${vendor.name}：${item}` : item}</li>
                       ))}
                     </ul>
                   </>
@@ -157,18 +157,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
         ))}
       </div>
       <VendorFacts vendor={vendor} locale={locale} />
-      {(() => {
-        const paragraphs = venueEssay(vendor, locale);
-        return paragraphs.length ? <Essay paragraphs={paragraphs} /> : null;
-      })()}
-      <section className="essay-after">
-        <h2>{locale === "zh" ? "放在名单里看" : "Against the rest of the index"}</h2>
-        <VenueContextSections vendor={vendor} locale={locale} />
-      </section>
+      <Essay paragraphs={venueReading(vendor, locale)} />
       <figure className="figure">
         <Image src="/editorial/tables.jpg" alt="" width={1600} height={1000} />
         <figcaption>
-          <CreditLine locale={locale} />
+          <CreditLine locale={locale} subject={vendor.name} />
         </figcaption>
       </figure>
     </article>

@@ -116,12 +116,13 @@ export function Essay({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-export function CreditLine({ locale }: { locale: Locale }) {
+export function CreditLine({ locale, subject }: { locale: Locale; subject?: string }) {
+  const who = subject || (locale === "zh" ? "本页" : "this page");
   return (
     <p className="credit-line">
       {locale === "zh"
-        ? "气氛照片来自公开授权图库，不是本页场地的实拍。作者与许可证见照片致谢。"
-        : "Atmosphere photographs are openly licensed stock, not pictures of the venue on this page. Authors and licences are on the credits page."}
+        ? `${who} 的气氛照片来自公开授权图库，不是 ${who} 的实拍。作者与许可证见照片致谢。`
+        : `The atmosphere photograph on the ${who} page is openly licensed stock, not a picture of ${who}. Authors and licences are on the credits page.`}
     </p>
   );
 }

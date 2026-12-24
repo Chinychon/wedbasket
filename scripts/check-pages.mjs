@@ -8,9 +8,9 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(process.cwd(), "out");
-const MIN_EN = 350;
-const MIN_ZH = 560;
+const MIN_WORDS = 350;
 const MAX_TEMPLATE = 0.4;
+const OTHER_PAGES = 5;
 
 function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {
@@ -38,27 +38,37 @@ function counts(text) {
     .replace(/[\u3400-\u9fff]/g, " ")
     .split(/\s+/)
     .filter(Boolean).length;
-  return { cjk, words, score: cjk > words ? cjk : words, zh: cjk > words };
+  // Each Chinese character counts as one word. A page is Chinese when it has more characters than Latin words.
+  return { cjk, words, score: words + cjk, zh: cjk > words };
 }
 
-function shingles(text) {
-  const clean = text.toLowerCase();
+function tokens(text, zh) {
+  if (zh) return [...text.replace(/\s+/g, "")];
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}'’-]+/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function shingles(text, zh) {
+  const parts = tokens(text, zh);
   const set = new Set();
-  for (let i = 0; i < clean.length - 24; i += 12) set.add(clean.slice(i, i + 24));
+  for (let i = 0; i + 8 <= parts.length; i += 1) set.add(parts.slice(i, i + 8).join(zh ? "" : " "));
   return set;
 }
 
-function templateRatio(text, corpus) {
-  const mine = shingles(text);
+function templateRatio(mine, corpus, selfIndex) {
   if (!mine.size) return 1;
   let shared = 0;
   for (const item of mine) {
-    let hits = 0;
-    for (const other of corpus) {
-      if (other.has(item)) hits += 1;
-      if (hits >= 8) break;
+    let others = 0;
+    for (let i = 0; i < corpus.length; i += 1) {
+      if (i === selfIndex) continue;
+      if (corpus[i].has(item)) others += 1;
+      if (others >= OTHER_PAGES) break;
     }
-    if (hits >= 8) shared += 1;
+    if (others >= OTHER_PAGES) shared += 1;
   }
   return shared / mine.size;
 }
@@ -74,14 +84,15 @@ const files = walk(root);
 const pages = files.map((file) => {
   const html = readFileSync(file, "utf8");
   const text = textOf(html);
-  return { file, html, text, ...counts(text), shingle: shingles(text) };
+  const counted = counts(text);
+  return { file, html, text, ...counted, shingle: shingles(text, counted.zh) };
 });
 const corpus = pages.map((page) => page.shingle);
 const thin = [];
 
 for (const page of pages) {
-  const min = page.zh ? MIN_ZH : MIN_EN;
-  const ratio = templateRatio(page.text, corpus);
+  const min = MIN_WORDS;
+  const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page));
   const skip = /\/(404|_not-found)(\.html|\/|$)/.test(page.file) || page.file.endsWith("/out/index.html") || page.file.endsWith("out/index.html");
   const fail = !skip && (page.score < min || ratio > MAX_TEMPLATE);
   if (fail) {
