@@ -5,6 +5,7 @@ import { PageFrame } from "@/components/page-frame";
 import { Reveal } from "@/components/reveal";
 import { Footer } from "@/components/site";
 import { isLocale } from "@/lib/i18n";
+import { localizedPaths } from "@/lib/language-paths";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "zh" }];
@@ -18,7 +19,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <a className="skip" href="#main">
         Skip
       </a>
-      <Header />
+      <Header paths={localizedPaths()} />
       <main id="main">
         <PageFrame locale={locale}>{children}</PageFrame>
       </main>

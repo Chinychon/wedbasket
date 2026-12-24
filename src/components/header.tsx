@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mark, Wordmark } from "./brand";
 import { copy } from "@/lib/i18n";
+import { languageSwitchHref } from "@/lib/language-switch";
 import type { Locale } from "@/lib/types";
 
-export function Header() {
+export function Header({ paths }: { paths: string[] }) {
   const pathname = usePathname() || "/en/";
   const locale: Locale = pathname.startsWith("/zh") ? "zh" : "en";
   const t = copy(locale);
-  const rest = pathname.replace(/^\/(en|zh)/, "") || "/";
-  const other = locale === "zh" ? "en" : "zh";
+  const switchHref = languageSwitchHref(pathname, paths);
   return (
     <header className="site-header">
       <Link className="brand" href={`/${locale}/`}>
@@ -36,7 +36,7 @@ export function Header() {
             ))}
           </div>
         </details>
-        <Link className="lang" href={`/${other}${rest.endsWith("/") ? rest : `${rest}/`}`}>
+        <Link className="lang" href={switchHref}>
           {t.other}
         </Link>
       </nav>
