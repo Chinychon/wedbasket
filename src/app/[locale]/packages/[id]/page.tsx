@@ -4,8 +4,7 @@ import { Essay, PriceBlock } from "@/components/site";
 import { catalog, packageById, vendorBySlug } from "@/lib/catalog";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { packageEssay } from "@/lib/venue-essay";
-import { PackageContextSections } from "@/components/venue-context";
+import { packageReading } from "@/lib/venue-reading";
 import type { Locale } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -50,7 +49,7 @@ export default async function PackagePage({ params }: { params: Promise<{ locale
       </p>
       <h1>{name}</h1>
       <PriceBlock pkg={pkg} locale={locale} />
-      <Essay paragraphs={packageEssay(vendor, pkg, locale)} />
+      <Essay paragraphs={packageReading(vendor, pkg, locale)} />
       <section className="context-block">
         <h3>{locale === "zh" ? `关于 ${vendor.name}` : `About ${vendor.name}`}</h3>
         <p>{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
@@ -77,10 +76,6 @@ export default async function PackagePage({ params }: { params: Promise<{ locale
             ))}
           </ul>
         ) : null}
-      </section>
-      <section className="essay-after">
-        <h2>{locale === "zh" ? "放在名单里看" : "Against the rest of the index"}</h2>
-        <PackageContextSections pkg={pkg} locale={locale} />
       </section>
     </article>
   );

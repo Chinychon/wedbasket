@@ -39,7 +39,7 @@ export default async function Restaurants({ params }: LayoutProps<"/[locale]">) 
       <h2>{locale === "zh" ? "二手指南区间" : "Secondary guide ranges"}</h2>
       <p className="note">
         {locale === "zh"
-          ? "以下 51 行来自 The Wedding Notebook 的价格区间，不是餐厅自己的配套价。它们与上面的自有价目分开。"
+          ? "以下 51 行来自《婚礼笔记》的价格区间，不是餐厅自己的配套价。它们与上面的自有价目分开。"
           : "The rows below are price ranges from The Wedding Notebook, a secondary guide. They are not the restaurants’ own package prices, and they stay separate from the sheets above."}
       </p>
       <CompiledList packages={catalog().packages.filter((pkg) => pkg.secondary)} locale={locale} />

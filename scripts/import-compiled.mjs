@@ -208,6 +208,11 @@ function vendorRecord(name, category, kind, areaText, website, summary, summaryZ
   };
 }
 
+function minTablesOf(text) {
+  const match = String(text || "").match(/(\d+)\s*tables/i);
+  return match ? Number(match[1]) : null;
+}
+
 function packageRecord(row, vendorSlug, name, priceText, unitText, sourceLabel, extra) {
   const price = parsePrice(priceText);
   const id = `compiled-${stableId([vendorSlug, name, priceText, row.source_url, row.retrieved_date])}`;
@@ -237,6 +242,7 @@ function packageRecord(row, vendorSlug, name, priceText, unitText, sourceLabel, 
     stale: false,
     taxNote: row.tax_service_charge_note || "",
     notes: extra.notes || row.notes || "",
+    minTables: extra.minTables ?? null,
     tags: extra.tags || [],
     provisional: Boolean(extra.provisional),
     secondary: Boolean(extra.secondary),
@@ -287,6 +293,7 @@ function main() {
         tags: ["compiled", row.wedding_type, provisionalRow ? "provisional" : "", brochureYear ? "brochure-2025" : ""].filter(Boolean),
         provisional: provisionalRow,
         brochureYear,
+        minTables: minTablesOf(row.minimum_booking),
       }),
     );
   }
@@ -317,9 +324,10 @@ function main() {
     packages.push(
       packageRecord(row, vendor.slug, row.package_name || row.venue, row.price_as_published, row.price_unit, secondary ? "The Wedding Notebook secondary guide" : row.venue, {
         inclusions: row.inclusions,
-        notes: [row.notes, row.source_type, secondary ? "Secondary source. Kept separate from the venue’s own published prices." : ""].filter(Boolean).join(" "),
+        notes: [row.notes, row.source_type, row.minimum_booking, secondary ? "Secondary source. Kept separate from the venue’s own published prices." : ""].filter(Boolean).join(" "),
         tags: ["compiled", "restaurant", secondary ? "secondary" : "own-brochure"],
         secondary,
+        minTables: minTablesOf(row.minimum_booking),
       }),
     );
   }

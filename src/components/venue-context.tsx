@@ -18,6 +18,12 @@ function vendorName(slug: string): string {
   return catalog().vendors.find((item) => item.slug === slug)?.name ?? slug;
 }
 
+function lineName(pkg: { name: string; nameZh?: string; secondary?: boolean }, locale: Locale): string {
+  if (locale === "zh" && pkg.nameZh) return pkg.nameZh;
+  if (locale === "zh" && pkg.secondary) return "各款菜单的公开价格区间";
+  return pkg.name;
+}
+
 function figureText(figure: Figure | null, locale: Locale): string {
   if (!figure) return locale === "zh" ? "没有每席价格" : "no per-table price on file";
   const lapsed = figure.stale ? (locale === "zh" ? "，已过印刷日期" : ", past its printed date") : "";
@@ -115,7 +121,14 @@ function Budget({
   secondary: boolean;
   locale: Locale;
 }) {
-  if (!rows.length) return null;
+  if (!rows.length) {
+    return (
+      <section className="context-block">
+        <h3>{locale === "zh" ? "按席数相乘的总额" : "The per-table figure, multiplied out"}</h3>
+        <p>{locale === "zh" ? "席数：来源未写明。" : "Table count: Not stated in source."}</p>
+      </section>
+    );
+  }
   const zh = locale === "zh";
   const who = secondary ? (zh ? "指南" : "The guide") : zh ? "价目" : "The sheet";
   return (
@@ -272,7 +285,7 @@ export function VenueContextSections({ vendor, locale }: { vendor: Vendor; local
               <li key={item.vendor.slug}>
                 <Link href={`/${locale}/vendors/${item.vendor.slug}/`}>{item.vendor.name}</Link>
                 {": "}
-                {item.name}, {money(item.low)}
+                {locale === "zh" && item.name === "published price range (all menus)" ? "各款菜单的公开价格区间" : item.name}, {money(item.low)}
                 {withDiff(diffText(item.low, ctx.kindLow?.low, locale), locale)}
               </li>
             ))}
@@ -287,7 +300,7 @@ export function VenueContextSections({ vendor, locale }: { vendor: Vendor; local
               <li key={pkg.id}>
                 <Link href={`/${locale}/vendors/${pkg.vendorSlug}/`}>{vendorName(pkg.vendorSlug)}</Link>
                 {" · "}
-                {zh && pkg.nameZh ? pkg.nameZh : pkg.name}
+                {lineName(pkg, locale)}
                 {": "}
                 {packageLine(pkg, locale)}
                 {` (${tag})`}
@@ -377,9 +390,9 @@ export function PackageContextSections({ pkg, locale }: { pkg: PackagePrice; loc
             {siblings.map((item) => (
               <li key={item.id}>
                 {item.id.startsWith("compiled-") ? (
-                  zh && item.nameZh ? item.nameZh : item.name
+                  lineName(item, locale)
                 ) : (
-                  <Link href={`/${locale}/packages/${item.id}/`}>{zh && item.nameZh ? item.nameZh : item.name}</Link>
+                  <Link href={`/${locale}/packages/${item.id}/`}>{lineName(item, locale)}</Link>
                 )}
                 {": "}
                 {packageLine(item, locale)}
@@ -402,7 +415,7 @@ export function PackageContextSections({ pkg, locale }: { pkg: PackagePrice; loc
               <li key={item.id}>
                 <Link href={`/${locale}/vendors/${item.vendorSlug}/`}>{vendorName(item.vendorSlug)}</Link>
                 {" · "}
-                {zh && item.nameZh ? item.nameZh : item.name}
+                {lineName(item, locale)}
                 {": "}
                 {packageLine(item, locale)}
                 {withDiff(diffText(lowOf(item), target, locale), locale)}

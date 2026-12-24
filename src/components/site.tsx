@@ -64,7 +64,7 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
           <strong className={printed ? "price-text" : undefined}>{printed ?? unsourcedLabel(locale)}</strong>
           {flags.length ? <em>{flags.join(" · ")}</em> : null}
         </p>
-        {showTaxNote(pkg.taxNote) ? <p className="note">{pkg.taxNote}</p> : null}
+        {showTaxNote(pkg.taxNote) ? <p className="note">{taxNoteText(pkg.taxNote, locale)}</p> : null}
         <Citation pkg={pkg} locale={locale} />
       </div>
     );
@@ -87,7 +87,7 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
           <q>{printed}</q>
         </p>
       ) : null}
-      {showTaxNote(pkg.taxNote) ? <p className="note">{pkg.taxNote}</p> : null}
+      {showTaxNote(pkg.taxNote) ? <p className="note">{taxNoteText(pkg.taxNote, locale)}</p> : null}
       <Citation pkg={pkg} locale={locale} />
     </div>
   );
@@ -96,6 +96,14 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
 // The pipeline's own "published as 'NETT'" note repeats the terms line and the printed text.
 function showTaxNote(note?: string | null) {
   return Boolean(note) && !/published as\s+['"]|suffix published/i.test(note ?? "");
+}
+
+function taxNoteText(note: string | null | undefined, locale: Locale) {
+  if (!note) return "";
+  if (/^not stated$/i.test(note.trim()) || /what it adds is not stated/i.test(note)) {
+    return locale === "zh" ? "销售与服务税未注明" : "SST not stated";
+  }
+  return note;
 }
 
 export function Essay({ paragraphs }: { paragraphs: string[] }) {
@@ -108,12 +116,13 @@ export function Essay({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-export function CreditLine({ locale }: { locale: Locale }) {
+export function CreditLine({ locale, subject }: { locale: Locale; subject?: string }) {
+  const who = subject || (locale === "zh" ? "本页" : "this page");
   return (
     <p className="credit-line">
       {locale === "zh"
-        ? "气氛照片来自公开授权图库，不是本页场地的实拍。作者与许可证见照片致谢。"
-        : "Atmosphere photographs are openly licensed stock, not pictures of the venue on this page. Authors and licences are on the credits page."}
+        ? `${who} 的气氛照片来自公开授权图库，不是 ${who} 的实拍。作者与许可证见照片致谢。`
+        : `The atmosphere photograph on the ${who} page is openly licensed stock, not a picture of ${who}. Authors and licences are on the credits page.`}
     </p>
   );
 }

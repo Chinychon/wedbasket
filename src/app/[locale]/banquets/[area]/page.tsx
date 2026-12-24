@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ListingBrowser } from "@/components/filters";
 import { Essay } from "@/components/site";
-import { essay } from "@/content/essays";
+import { areaRollCall } from "@/lib/listing-reading";
 import { AREAS, areaName } from "@/lib/areas";
 import { catalog, isBanquetVenue } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
@@ -42,12 +42,7 @@ export default async function AreaBanquets({ params }: { params: Promise<{ local
     <div className="page-hero">
       <h1>{locale === "zh" ? `${name}婚宴价格` : `${name} banquet prices`}</h1>
       <Essay
-        paragraphs={[
-          ...essay("banquets", locale),
-          locale === "zh"
-            ? `${name} 这一页只列出该地区已入档的婚宴场地。名单上的价格仍按各场地自己的税项写法显示。没有印价格的场地留在名单上，并写明价格尚未找到出处。地区页不把其他地区的酒店借过来凑数。`
-            : `This ${name} page lists only banquet venues filed in that area. Prices keep each venue’s own tax wording. A venue with no printed price stays on the list and says Price not yet sourced. The page does not borrow hotels from another area to fill the list.`,
-        ]}
+        paragraphs={areaRollCall(area, locale)}
       />
       <ListingBrowser
         locale={locale}

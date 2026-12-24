@@ -9,9 +9,15 @@ import { areaName } from "@/lib/areas";
 import { capacities, catalog, packagesFor, vendorBySlug } from "@/lib/catalog";
 import { copy, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
-import { venueEssay } from "@/lib/venue-essay";
-import { VendorFacts, VenueContextSections } from "@/components/venue-context";
-import type { Locale } from "@/lib/types";
+import { venueReading } from "@/lib/venue-reading";
+import { VendorFacts } from "@/components/venue-context";
+import type { Locale, PackagePrice } from "@/lib/types";
+
+function packageTitle(pkg: PackagePrice, locale: Locale) {
+  if (locale === "zh" && pkg.nameZh) return pkg.nameZh;
+  if (locale === "zh" && pkg.secondary) return "各款菜单的公开价格区间";
+  return pkg.name;
+}
 
 export function generateStaticParams() {
   return catalog().vendors.flatMap((vendor) => [
@@ -51,7 +57,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
           "@type": "LocalBusiness",
           name: vendor.name,
           url: vendor.website,
-          address: { "@type": "PostalAddress", addressLocality: vendor.city, addressCountry: "MY" },
+          address: {
+            "@type": "PostalAddress",
+            ...(vendor.city && !/not stated/i.test(vendor.city) ? { addressLocality: vendor.city } : {}),
+            addressCountry: "MY",
+          },
         }}
       />
       <p className="meta">{areaName(vendor.areaSlug, locale)}</p>
@@ -59,8 +69,8 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       {vendor.secondary ? (
         <p className="note">
           {locale === "zh"
-            ? "这一页的数字来自二手指南 The Wedding Notebook，是价格区间，不是餐厅自己的配套价，也不是婚篮发出的报价。"
-            : "Ranges from The Wedding Notebook, a secondary guide: not the restaurant’s own prices, and not a quote."}
+            ? `${vendor.name} 的数字来自二手指南《婚礼笔记》，是 ${vendor.name} 的价格区间，不是这家餐厅自己的配套价。`
+            : `${vendor.name} is listed from The Wedding Notebook. The figure is a range for ${vendor.name}, not that restaurant’s own package price.`}
         </p>
       ) : (
         <>
@@ -123,9 +133,9 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
               <div>
                 <h3>
                   {pkg.id.startsWith("compiled-") ? (
-                    locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name
+                    packageTitle(pkg, locale)
                   ) : (
-                    <Link href={`/${locale}/packages/${pkg.id}/`}>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</Link>
+                    <Link href={`/${locale}/packages/${pkg.id}/`}>{packageTitle(pkg, locale)}</Link>
                   )}
                 </h3>
                 <PriceBlock pkg={pkg} locale={locale} />
@@ -147,18 +157,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
         ))}
       </div>
       <VendorFacts vendor={vendor} locale={locale} />
-      {(() => {
-        const paragraphs = venueEssay(vendor, locale);
-        return paragraphs.length ? <Essay paragraphs={paragraphs} /> : null;
-      })()}
-      <section className="essay-after">
-        <h2>{locale === "zh" ? "放在名单里看" : "Against the rest of the index"}</h2>
-        <VenueContextSections vendor={vendor} locale={locale} />
-      </section>
+      <Essay paragraphs={venueReading(vendor, locale)} />
       <figure className="figure">
         <Image src="/editorial/tables.jpg" alt="" width={1600} height={1000} />
         <figcaption>
-          <CreditLine locale={locale} />
+          <CreditLine locale={locale} subject={vendor.name} />
         </figcaption>
       </figure>
     </article>
