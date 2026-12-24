@@ -106,7 +106,7 @@ const thin = [];
 for (const page of pages) {
   const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page));
   const path = pagePath(page.file);
-  const skip = path === "/";
+  const skip = path === "/" || /^\/(404|_not-found)\//.test(path);
   const fail = !skip && (page.score < MIN_WORDS || ratio > MAX_TEMPLATE);
   if (fail) {
     thin.push({ file: page.file.replace(root, ""), path: pagePath(page.file), score: page.score, ratio: Number(ratio.toFixed(3)), min: MIN_WORDS });

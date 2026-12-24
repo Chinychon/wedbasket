@@ -81,32 +81,15 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
   const readOn = retrievedOf(vendor, pkgs);
   const paragraphs: string[] = [];
 
-  paragraphs.push(
-    zh
-      ? `${name} 这一页只写已保存来源里的内容。${place ? `地点按来源写作 ${place}。` : ""}${readOn ? `来源读取于 ${readOn}。` : ""}没有印出的项目保持空白。`
-      : `${name} is described only from the saved source. ${place ? `The source files the place as ${place}.` : ""}${readOn ? ` The source was read on ${readOn}.` : ""} Anything the source does not print stays blank.`,
-  );
+  if (place) {
+    paragraphs.push(zh ? `来源把 ${name} 的地点写作 ${place}。` : `The source gives the place as ${place}.`);
+  }
 
   if (vendor.capacityNoteEn || vendor.capacityNoteZh) {
     paragraphs.push(
       zh
         ? `容量按原文：${vendor.capacityNoteZh || vendor.capacityNoteEn}。`
         : `Capacity, as printed: ${vendor.capacityNoteEn}.`,
-    );
-  }
-
-  const listed = own.filter((pkg) => pkg.inclusions.length);
-  if (listed.length) {
-    const count = listed[0].inclusions.length;
-    const same = listed.every((pkg) => pkg.inclusions.length === count);
-    paragraphs.push(
-      zh
-        ? same
-          ? `包含项目在上方列出，共 ${count} 项。`
-          : "包含项目在上方各配套下列出。"
-        : same
-          ? `${count} inclusions are listed above.`
-          : "Inclusions are listed above under each package.",
     );
   }
 
@@ -156,22 +139,8 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
   for (const standing of ctx.standings) {
     paragraphs.push(
       zh
-        ? `在 ${standing.count} 条同类价格里，${standing.lower} 条更低，${standing.same} 条相同，${standing.higher} 条更高。这一组的中位起价是 ${money(standing.medianLow)}，最低 ${money(standing.minLow)}，最高 ${money(standing.maxLow)}。`
-        : `Among ${standing.count} filed prices of the same kind, ${standing.lower} are lower, ${standing.same} are the same, and ${standing.higher} are higher. The median start in that group is ${money(standing.medianLow)}, the lowest is ${money(standing.minLow)}, and the highest is ${money(standing.maxLow)}.`,
-    );
-  }
-
-  if (ctx.figure) {
-    const mine = rangePhrase(ctx.figure.low, ctx.figure.high, locale);
-    const ranged = ctx.figure.high != null && ctx.figure.high !== ctx.figure.low;
-    paragraphs.push(
-      zh
-        ? ranged
-          ? `本页价格是 ${mine}。`
-          : `本页起价是 ${mine}。`
-        : ranged
-          ? `The price on this page is ${mine}.`
-          : `The starting figure on this page is ${mine}.`,
+        ? `${standing.pool === "guide" ? "指南区间" : "场地自己公布的价格"}共 ${standing.count} 条：${standing.lower} 条比 ${name} 低，${standing.higher} 条更高${standing.same ? `，${standing.same} 条相同` : ""}。`
+        : `Of ${standing.count} ${standing.pool === "guide" ? "guide ranges" : "venue-published prices"} on file, ${standing.lower} start below ${name}${standing.same ? `, ${standing.same} at the same figure` : ""} and ${standing.higher} above.`,
     );
   }
 
