@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { localizedPaths } from "./language-paths";
+import { pageExists } from "./language-switch";
 import { allowIndex, canonical, siteUrl } from "./site";
 import type { Locale } from "./types";
 
@@ -16,8 +18,11 @@ export function pageMeta({
   image?: string;
 }): Metadata {
   const url = canonical(`/${locale}${path}`);
-  const en = canonical(`/en${path}`);
-  const zh = canonical(`/zh${path}`);
+  const languages: Record<string, string> = {};
+  const paths = localizedPaths();
+  if (pageExists("en", path, paths)) languages.en = canonical(`/en${path}`);
+  if (pageExists("zh", path, paths)) languages["zh-Hans"] = canonical(`/zh${path}`);
+  languages["x-default"] = languages.en ?? languages["zh-Hans"] ?? url;
   const robots = allowIndex() ? { index: true, follow: true } : { index: false, follow: false };
   return {
     title,
@@ -25,7 +30,7 @@ export function pageMeta({
     robots,
     alternates: {
       canonical: url,
-      languages: { en, "zh-Hans": zh, "x-default": en },
+      languages,
     },
     openGraph: {
       title,
