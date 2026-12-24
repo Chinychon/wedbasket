@@ -35,9 +35,12 @@ function stripHidden(html) {
 }
 
 function textOf(html) {
-  const visible = stripHidden(html)
+  const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
+  const visible = stripHidden(main)
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<header[\s\S]*?<\/header>/gi, " ")
+    .replace(/<aside[\s\S]*?<\/aside>/gi, " ")
     .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
     .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
   return visible
