@@ -146,7 +146,7 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
                     <p className="meta">{t.includes}</p>
                     <ul className="inclusions">
                       {pkg.inclusions.slice(0, 12).map((item) => (
-                        <li key={item}>{locale === "zh" ? `${vendor.name}：${item}` : item}</li>
+                        <li key={item}>{item}</li>
                       ))}
                     </ul>
                   </>

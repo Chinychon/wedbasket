@@ -90,7 +90,7 @@ export function guideNote(pkg: PackagePrice, locale: Locale): string {
   const tao = /Overlaps InterContinental Tao/i.test(notes);
   if (zh) {
     return [
-      `The Wedding Notebook 给的是这家餐厅各款菜单合起来的价格区间，不是单一配套${tenPax ? "，按每席 10 位计" : ""}。`,
+      `《婚礼笔记》给的是这家餐厅各款菜单合起来的价格区间，不是单一配套${tenPax ? "，按每席 10 位计" : ""}。`,
       dates ? `文章发表于 ${zhDate(dates[1])}，更新于 ${zhDate(dates[2])}。` : "",
       "指南说明餐厅通常要求最低席数，但没有写出具体席数，也没有写明价格是否含服务费和税。",
       outside ? "这个地点看来在巴生谷以外，因指南把它列在雪兰莪而保留。" : "",

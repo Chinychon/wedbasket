@@ -190,7 +190,7 @@ export function VendorFacts({ vendor, locale }: { vendor: Vendor; locale: Locale
       ) : null}
       <ul>
         {facts.map((fact) => (
-          <li key={fact.quote}>{zh ? `${vendor.name}：${fact.zh}` : fact.en}</li>
+          <li key={fact.quote}>{zh ? fact.zh : fact.en}</li>
         ))}
       </ul>
     </section>

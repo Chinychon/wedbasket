@@ -16,7 +16,7 @@ export function PageFrame({ locale, children }: { locale: Locale; children: Reac
         <div className="inner-main">{children}</div>
         <aside className="side-panel">
           <p className="meta">{zh ? "这一页" : "On this page"}</p>
-          <p>{zh ? `${pathname} 的价格按公开文件原文列出，并附出处和读取日期。` : `Prices on ${pathname} stay in the published wording, with the source and the date read.`}</p>
+          <p>{zh ? "价格按公开文件原文列出，并附出处和读取日期。" : "Prices stay in the published wording, with the source and the date read."}</p>
           <p>
             <Link className="btn seal" href={`/${locale}/enquire/`}>
               {zh ? "查询" : "Enquire"}

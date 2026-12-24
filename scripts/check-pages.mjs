@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * Build-time uniqueness check.
- * Pages below the word/CJK threshold, or with too much repeated template text,
- * are marked noindex and dropped from the sitemap.
+ * Tokens: each CJK character is one token, each Latin or digit run is one token,
+ * and punctuation is ignored. A page fails under 350 words (a CJK character counts
+ * as one word) or when more than 40% of its 8-token runs also appear on 5 or more
+ * other pages. Failing pages are marked noindex and dropped from the sitemap by exact path.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,29 +34,20 @@ function textOf(html) {
     .trim();
 }
 
+function tokens(text) {
+  return text.match(/[\u3400-\u9fff]|[A-Za-z0-9]+/g) || [];
+}
+
 function counts(text) {
-  const cjk = (text.match(/[\u3400-\u9fff]/g) || []).length;
-  const words = text
-    .replace(/[\u3400-\u9fff]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  // Each Chinese character counts as one word. A page is Chinese when it has more characters than Latin words.
-  return { cjk, words, score: words + cjk, zh: cjk > words };
+  const parts = tokens(text);
+  const cjk = parts.filter((part) => /^[\u3400-\u9fff]$/.test(part)).length;
+  return { score: parts.length, zh: cjk > parts.length - cjk };
 }
 
-function tokens(text, zh) {
-  if (zh) return [...text.replace(/\s+/g, "")];
-  return text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}'’-]+/gu, " ")
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function shingles(text, zh) {
-  const parts = tokens(text, zh);
+function shingles(text) {
+  const parts = tokens(text);
   const set = new Set();
-  for (let i = 0; i + 8 <= parts.length; i += 1) set.add(parts.slice(i, i + 8).join(zh ? "" : " "));
+  for (let i = 0; i + 8 <= parts.length; i += 1) set.add(parts.slice(i, i + 8).join("\u0001"));
   return set;
 }
 
@@ -80,35 +73,46 @@ function forceNoindex(html) {
   return html.replace("</head>", '<meta name="robots" content="noindex, nofollow"/></head>');
 }
 
+function pagePath(file) {
+  const slug = file.replace(root, "").replace(/\/index\.html$/, "/").replace(/\.html$/, "/");
+  return slug.startsWith("/") ? slug : `/${slug}`;
+}
+
 const files = walk(root);
 const pages = files.map((file) => {
   const html = readFileSync(file, "utf8");
   const text = textOf(html);
-  const counted = counts(text);
-  return { file, html, text, ...counted, shingle: shingles(text, counted.zh) };
+  return { file, html, text, ...counts(text), shingle: shingles(text) };
 });
 const corpus = pages.map((page) => page.shingle);
 const thin = [];
 
 for (const page of pages) {
-  const min = MIN_WORDS;
   const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page));
   const skip = /\/(404|_not-found)(\.html|\/|$)/.test(page.file) || page.file.endsWith("/out/index.html") || page.file.endsWith("out/index.html");
-  const fail = !skip && (page.score < min || ratio > MAX_TEMPLATE);
+  const fail = !skip && (page.score < MIN_WORDS || ratio > MAX_TEMPLATE);
   if (fail) {
-    thin.push({ file: page.file.replace(root, ""), score: page.score, ratio: Number(ratio.toFixed(3)), min });
+    thin.push({ file: page.file.replace(root, ""), path: pagePath(page.file), score: page.score, ratio: Number(ratio.toFixed(3)), min: MIN_WORDS });
     writeFileSync(page.file, forceNoindex(page.html));
   }
 }
 
+const thinPaths = new Set(thin.map((item) => item.path));
 const sitemapPath = join(root, "sitemap.xml");
 try {
   let sitemap = readFileSync(sitemapPath, "utf8");
-  for (const item of thin) {
-    const slug = item.file.replace(/\/index\.html$/, "/").replace(/\.html$/, "/");
-    const needle = slug === "/index.html" ? "/" : slug;
-    sitemap = sitemap.replace(new RegExp(`<url>\\s*<loc>[^<]*${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^<]*</loc>[\\s\\S]*?</url>`, "g"), "");
-  }
+  sitemap = sitemap.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) return block;
+    let path = "/";
+    try {
+      path = new URL(loc).pathname;
+    } catch {
+      return block;
+    }
+    if (!path.endsWith("/")) path += "/";
+    return thinPaths.has(path) ? "" : block;
+  });
   writeFileSync(sitemapPath, sitemap);
   writeFileSync(
     join(root, "sitemap-index.xml"),
