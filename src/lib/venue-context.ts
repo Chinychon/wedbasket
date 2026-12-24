@@ -113,11 +113,11 @@ export function tableCounts(pkg: PackagePrice): number[] {
   const pax = paxPerTable(pkg) ?? (pkg.minPax || pkg.maxPax ? 10 : null);
   const minTables = pkg.minTables ?? (pkg.minPax && pax ? Math.ceil(pkg.minPax / pax) : null);
   const maxTables = pkg.maxTables ?? (pkg.maxPax && pax ? Math.floor(pkg.maxPax / pax) : null);
-  const counts = minTables
-    ? [minTables, minTables + 10, minTables + 20].filter((count) => maxTables == null || count <= maxTables)
-    : [20, 30, 40].filter((count) => maxTables == null || count <= maxTables);
-  if (maxTables != null && !counts.includes(maxTables) && (minTables == null || maxTables > minTables)) counts.push(maxTables);
-  return [...new Set(counts)].sort((a, b) => a - b);
+  // Only table counts the source itself states. A missing minimum is not filled with 20, 30 or 40.
+  const counts = [];
+  if (minTables) counts.push(minTables);
+  if (maxTables != null && maxTables !== minTables) counts.push(maxTables);
+  return counts;
 }
 
 /** Travel fees and top-ups are not a vendor's cheapest package. */

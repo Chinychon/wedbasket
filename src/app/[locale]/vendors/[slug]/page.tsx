@@ -11,7 +11,13 @@ import { copy, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { venueEssay } from "@/lib/venue-essay";
 import { VendorFacts, VenueContextSections } from "@/components/venue-context";
-import type { Locale } from "@/lib/types";
+import type { Locale, PackagePrice } from "@/lib/types";
+
+function packageTitle(pkg: PackagePrice, locale: Locale) {
+  if (locale === "zh" && pkg.nameZh) return pkg.nameZh;
+  if (locale === "zh" && pkg.secondary) return "各款菜单的公开价格区间";
+  return pkg.name;
+}
 
 export function generateStaticParams() {
   return catalog().vendors.flatMap((vendor) => [
@@ -51,7 +57,11 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
           "@type": "LocalBusiness",
           name: vendor.name,
           url: vendor.website,
-          address: { "@type": "PostalAddress", addressLocality: vendor.city, addressCountry: "MY" },
+          address: {
+            "@type": "PostalAddress",
+            ...(vendor.city && !/not stated/i.test(vendor.city) ? { addressLocality: vendor.city } : {}),
+            addressCountry: "MY",
+          },
         }}
       />
       <p className="meta">{areaName(vendor.areaSlug, locale)}</p>
@@ -123,9 +133,9 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
               <div>
                 <h3>
                   {pkg.id.startsWith("compiled-") ? (
-                    locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name
+                    packageTitle(pkg, locale)
                   ) : (
-                    <Link href={`/${locale}/packages/${pkg.id}/`}>{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</Link>
+                    <Link href={`/${locale}/packages/${pkg.id}/`}>{packageTitle(pkg, locale)}</Link>
                   )}
                 </h3>
                 <PriceBlock pkg={pkg} locale={locale} />

@@ -5,7 +5,7 @@ const basisEn: Record<Basis, string> = {
   plus_plus: "++",
   plus: "+",
   before_tax: "before 8% service tax",
-  as_printed: "tax terms not printed",
+  as_printed: "SST not stated",
 };
 
 const basisZh: Record<Basis, string> = {
@@ -13,7 +13,7 @@ const basisZh: Record<Basis, string> = {
   plus_plus: "++",
   plus: "+",
   before_tax: "另加 8% 服务税",
-  as_printed: "未注明税费",
+  as_printed: "销售与服务税未注明",
 };
 
 const unitEn: Record<PriceUnit, string> = {

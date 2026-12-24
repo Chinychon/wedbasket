@@ -1,4 +1,4 @@
-import { packagesFor } from "./catalog";
+import { packagesFor, sourceFor } from "./catalog";
 import { basisLabel, money, unitLabel, unsourcedLabel } from "./money";
 import { readerNote } from "./reader-note";
 import type { Locale, PackagePrice, Vendor } from "./types";
@@ -55,6 +55,15 @@ function venueEssayRaw(vendor: Vendor, locale: Locale): string[] {
     );
   }
 
+  const source = packages[0] ? sourceFor(packages[0]) : null;
+  if (source) {
+    paragraphs.push(
+      zh
+        ? `${vendor.name} 这一页只复述已保存来源里的内容。来源是 ${source.name}，读取于 ${source.retrievedAt}。来源没有写明的项目，这一页写「来源未写明」，不补数字。`
+        : `${vendor.name} is described here only from the saved source ${source.name}, read on ${source.retrievedAt}. Where that source is silent, this page says Not stated in source and does not fill the gap.`,
+    );
+  }
+
   return paragraphs;
 }
 
@@ -105,7 +114,8 @@ function packageBits(pkg: PackagePrice, locale: Locale): string[] {
   if (pkg.minPax) bits.push(zh ? `最低 ${pkg.minPax} 人` : `minimum ${pkg.minPax} persons`);
   if (pkg.validUntil) bits.push(zh ? `有效期至 ${pkg.validUntil}` : `valid until ${pkg.validUntil}`);
   if (pkg.stale) bits.push(zh ? "已过印刷日期" : "past the printed date");
-  if (pkg.taxNote && !/^not stated$/i.test(pkg.taxNote)) bits.push(pkg.taxNote);
+  if (pkg.taxNote && !/^not stated$/i.test(pkg.taxNote) && !/what it adds is not stated/i.test(pkg.taxNote)) bits.push(pkg.taxNote);
+  else if (!pkg.taxNote || /^not stated$/i.test(pkg.taxNote)) bits.push(zh ? "销售与服务税未注明" : "SST not stated");
   const note = readerNote(pkg.notes);
   const minimum = (pkg.notes || "").match(/minimum quantity of (\d+) (box|boxes|set|sets|pieces?)/i);
   if (minimum && pkg.amount != null && /per (box|set|piece)/i.test(pkg.priceAsPublished || pkg.unitAsPublished || "")) {
@@ -117,7 +127,14 @@ function packageBits(pkg: PackagePrice, locale: Locale): string[] {
         : `the minimum order is ${count}; at the from-price of ${money(pkg.amount)} that is at least ${total}, as arithmetic only, before customisation`,
     );
   } else if (note) {
-    bits.push(note);
+    bits.push(
+      zh
+        ? note
+            .replace(/\(amount not stated\)/gi, "（金额来源未写明）")
+            .replace(/Location not stated on pricing page/gi, "价目页没有写地点")
+            .replace(/Store location not stated/gi, "店址来源未写明")
+        : note,
+    );
   }
   // Source notes end in their own stop; the caller adds one.
   return bits.map((bit) => bit.trim().replace(/[.。;；]+$/, ""));

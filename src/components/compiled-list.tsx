@@ -11,7 +11,7 @@ export function CompiledList({ packages, locale }: { packages: PackagePrice[]; l
         return (
           <section className="package" key={pkg.id}>
             <h2>{vendor?.name}</h2>
-            <p className="meta">{locale === "zh" && pkg.nameZh ? pkg.nameZh : pkg.name}</p>
+            <p className="meta">{locale === "zh" ? pkg.nameZh || "各款菜单的公开价格区间" : pkg.name}</p>
             <PriceBlock pkg={pkg} locale={locale} />
           </section>
         );
