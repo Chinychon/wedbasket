@@ -83,8 +83,8 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
 
   paragraphs.push(
     zh
-      ? `${name} 这一页只写已保存来源里的内容。${place ? `地点按来源写作 ${place}。` : "地点来源未写明。"}${readOn ? `来源读取于 ${readOn}。` : ""}没有印出的项目保持空白。`
-      : `${name} is described only from the saved source. ${place ? `The source files the place as ${place}.` : "The place is not stated in the source."}${readOn ? ` The source was read on ${readOn}.` : ""} Anything the source does not print stays blank.`,
+      ? `${name} 这一页只写已保存来源里的内容。${place ? `地点按来源写作 ${place}。` : ""}${readOn ? `来源读取于 ${readOn}。` : ""}没有印出的项目保持空白。`
+      : `${name} is described only from the saved source. ${place ? `The source files the place as ${place}.` : ""}${readOn ? ` The source was read on ${readOn}.` : ""} Anything the source does not print stays blank.`,
   );
 
   if (vendor.capacityNoteEn || vendor.capacityNoteZh) {
@@ -92,6 +92,21 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
       zh
         ? `容量按原文：${vendor.capacityNoteZh || vendor.capacityNoteEn}。`
         : `Capacity, as printed: ${vendor.capacityNoteEn}.`,
+    );
+  }
+
+  const listed = own.filter((pkg) => pkg.inclusions.length);
+  if (listed.length) {
+    const count = listed[0].inclusions.length;
+    const same = listed.every((pkg) => pkg.inclusions.length === count);
+    paragraphs.push(
+      zh
+        ? same
+          ? `包含项目在上方列出，共 ${count} 项。`
+          : "包含项目在上方各配套下列出。"
+        : same
+          ? `${count} inclusions are listed above.`
+          : "Inclusions are listed above under each package.",
     );
   }
 
@@ -109,16 +124,14 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
           ? "最低席数来源未写明"
           : "the minimum is not stated in the source";
     const inclusions = pkg.inclusions.length
-      ? zh
-        ? `包含项目在上方列出，共 ${pkg.inclusions.length} 项。`
-        : `${pkg.inclusions.length} inclusions are listed above.`
+      ? ""
       : zh
         ? "来源没有另列包含项目。"
         : "No separate inclusion list is printed.";
     paragraphs.push(
       zh
         ? `「${title}」印价 ${priceText(pkg, locale)}，${unitLabel(pkg.unit, locale)}，税项写法是${taxText(pkg, locale)}，${min}。${inclusions}出处是 ${sourceLabel(pkg, locale)}，读取于 ${pkg.observedAt || readOn || "来源未写明"}。`
-        : `${title} is printed at ${priceText(pkg, locale)}, ${unitLabel(pkg.unit, locale)}, with tax wording ${taxText(pkg, locale)} and ${min}. ${inclusions} The source is ${sourceLabel(pkg, locale)}, read on ${pkg.observedAt || readOn || "a date not stated in the source"}.`,
+        : `${title} is printed at ${priceText(pkg, locale)}, ${unitLabel(pkg.unit, locale)}, with tax wording ${taxText(pkg, locale)} and ${min}. ${inclusions ? `${inclusions} ` : ""}The source is ${sourceLabel(pkg, locale)}, read on ${pkg.observedAt || readOn || "a date not stated in the source"}.`,
     );
   }
 

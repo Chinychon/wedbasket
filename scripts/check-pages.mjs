@@ -23,11 +23,24 @@ function walk(dir, files = []) {
   return files;
 }
 
+function stripHidden(html) {
+  let text = html;
+  const hidden = /<([a-z0-9]+)([^>]*\s(?:hidden|aria-hidden=(?:"true"|'true'))[^>]*)>[\s\S]*?<\/\1>/gi;
+  for (let i = 0; i < 8; i += 1) {
+    const next = text.replace(hidden, " ");
+    if (next === text) break;
+    text = next;
+  }
+  return text.replace(/<input\b[^>]*\btype=(?:"hidden"|'hidden')[^>]*>/gi, " ");
+}
+
 function textOf(html) {
-  const main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html;
-  return main
+  const visible = stripHidden(html)
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
+  return visible
     .replace(/<[^>]+>/g, " ")
     .replace(/&[a-z]+;/gi, " ")
     .replace(/\s+/g, " ")
@@ -89,7 +102,8 @@ const thin = [];
 
 for (const page of pages) {
   const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page));
-  const skip = /\/(404|_not-found)(\.html|\/|$)/.test(page.file) || page.file.endsWith("/out/index.html") || page.file.endsWith("out/index.html");
+  const path = pagePath(page.file);
+  const skip = path === "/";
   const fail = !skip && (page.score < MIN_WORDS || ratio > MAX_TEMPLATE);
   if (fail) {
     thin.push({ file: page.file.replace(root, ""), path: pagePath(page.file), score: page.score, ratio: Number(ratio.toFixed(3)), min: MIN_WORDS });
