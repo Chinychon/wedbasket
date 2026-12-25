@@ -1,0 +1,37 @@
+name: i18n screenshots (temporary)
+on:
+  push:
+    branches: [ci/i18n-screenshots]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: |
+          npx --yes serve out -l 4173 &
+          sleep 4
+          node .github/screens/screens.mjs
+        env:
+          MENU_SELECTOR: details.lang-menu summary
+          PAGES: >-
+            ms-home=/ms/
+            ms-menu=/ms/!menu
+            ms-banquets=/ms/banquets/
+            ms-venue=/ms/vendors/intercontinental-kuala-lumpur/
+            ms-guide=/ms/guides/prices/
+            ms-faq=/ms/faq/
+            en-home-menu=/en/!menu
+            zh-home=/zh/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: screens/
