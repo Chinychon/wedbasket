@@ -2,8 +2,9 @@ name: i18n screenshots (temporary)
 on:
   push:
     branches: [ci/i18n-screenshots]
+    paths-ignore: ['docs/i18n-screenshots/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -31,7 +32,11 @@ jobs:
             ms-faq=/ms/faq/
             en-home-menu=/en/!menu
             zh-home=/zh/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: screens
-          path: screens/
+      - name: Commit screenshots to this branch
+        run: |
+          mkdir -p docs/i18n-screenshots && rm -f docs/i18n-screenshots/* && mv screens/* docs/i18n-screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/i18n-screenshots
+          git commit -m "Screenshots from the i18n screenshot workflow [skip ci]" || echo nothing
+          git push
