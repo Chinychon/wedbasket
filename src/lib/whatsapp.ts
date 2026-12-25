@@ -17,6 +17,13 @@ const COPY = {
     guide: "你好，婚篮。我在读{subject}，想比较已公布的价格。",
     enquire: "你好，婚篮。我想询问网站上的婚礼价格。",
   },
+  ms: {
+    general: "Hai WedBasket, saya ingin bantuan membandingkan harga majlis perkahwinan di Lembah Klang.",
+    venue: "Hai WedBasket, saya sedang melihat {subject} dan ingin bantuan tentang harga perkahwinan yang diterbitkan oleh tempat ini.",
+    package: "Hai WedBasket, saya sedang melihat pakej {subject} dan ingin bantuan memahami apa yang termasuk.",
+    guide: "Hai WedBasket, saya sedang membaca {subject} dan ingin bantuan membandingkan harga yang diterbitkan.",
+    enquire: "Hai WedBasket, saya ingin bertanya tentang harga perkahwinan di laman anda.",
+  },
 } as const satisfies Record<Locale, Record<WhatsAppContext, string>>;
 
 export function whatsappMessage(locale: Locale, context: WhatsAppContext, subject = ""): string {

@@ -33,6 +33,7 @@ export type LocaleInfo = {
 export const LOCALES = [
   { code: "en", hreflang: "en", htmlLang: "en", ogLocale: "en_MY", label: "English", short: "EN", dir: "ltr", fonts: "latin", minWords: 350 },
   { code: "zh", hreflang: "zh-Hans", htmlLang: "zh-Hans", ogLocale: "zh_CN", label: "中文", short: "中文", dir: "ltr", fonts: "cjk", minWords: 350 },
+  { code: "ms", hreflang: "ms-MY", htmlLang: "ms-MY", ogLocale: "ms_MY", label: "Bahasa Melayu", short: "BM", dir: "ltr", fonts: "latin", minWords: 350 },
 ] as const satisfies readonly LocaleInfo[];
 
 export type Locale = (typeof LOCALES)[number]["code"];
