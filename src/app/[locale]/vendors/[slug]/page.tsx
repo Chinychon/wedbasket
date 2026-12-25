@@ -12,32 +12,32 @@ import { pageMeta } from "@/lib/seo";
 import { venueReading } from "@/lib/venue-reading";
 import { VendorFacts } from "@/components/venue-context";
 import type { Locale, PackagePrice } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale, LOCALE_CODES } from "@/lib/locales";
+import { localize } from "@/lib/localize";
+import { lineName } from "@/lib/line-name";
 
 function packageTitle(pkg: PackagePrice, locale: Locale) {
-  if (locale === "zh" && pkg.nameZh) return pkg.nameZh;
-  if (locale === "zh" && pkg.secondary) return "各款菜单的公开价格区间";
-  return pkg.name;
+  return lineName(pkg, locale);
 }
 
 export function generateStaticParams() {
-  return catalog().vendors.flatMap((vendor) => [
-    { locale: "en", slug: vendor.slug },
-    { locale: "zh", slug: vendor.slug },
-  ]);
+  return catalog().vendors.flatMap((vendor) => LOCALE_CODES.map((locale) => ({ locale, slug: vendor.slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale: rawLocale, slug } = await params;
+  const locale = asLocale(rawLocale);
   const vendor = vendorBySlug(slug);
   if (!vendor) return {};
   const pkgs = packagesFor(slug).filter((pkg) => pkg.amount != null);
   const lead = pkgs[0];
-  const price = lead?.amount ? `MYR ${lead.amount}` : locale === "zh" ? "价格尚未找到出处" : "Price not yet sourced";
+  const price = lead?.amount ? `MYR ${lead.amount}` : tr(locale, "Price not yet sourced", "价格尚未找到出处");
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: `/vendors/${slug}/`,
     title: `${vendor.name} · ${price}`,
-    description: locale === "zh" ? vendor.summaryZh : vendor.summaryEn,
+    description: localize(locale, { en: vendor.summaryEn, zh: vendor.summaryZh }),
   });
 }
 
@@ -68,33 +68,27 @@ export default async function VendorPage({ params }: { params: Promise<{ locale:
       <h1>{vendor.name}</h1>
       {vendor.secondary ? (
         <p className="note">
-          {locale === "zh"
-            ? `${vendor.name} 的数字来自二手指南《婚礼笔记》，是 ${vendor.name} 的价格区间，不是这家餐厅自己的配套价。`
-            : `${vendor.name} is listed from The Wedding Notebook. The figure is a range for ${vendor.name}, not that restaurant’s own package price.`}
+          {tr(locale, "{name} is listed from The Wedding Notebook. The figure is a range for {name}, not that restaurant’s own package price.", "{name} 的数字来自二手指南《婚礼笔记》，是 {name} 的价格区间，不是这家餐厅自己的配套价。", { name: vendor.name })}
         </p>
       ) : (
         <>
           <p className="note">
             {packages.some((pkg) => pkg.amount != null || pkg.rangeLow != null || pkg.priceAsPublished)
               ? t.notAQuote
-              : locale === "zh"
-                ? "这一页列出场地自己公布的内容，不是婚篮发出的报价。"
-                : "This page lists what the venue itself publishes. It is not a quote from WedBasket."}
+              : tr(locale, "This page lists what the venue itself publishes. It is not a quote from WedBasket.", "这一页列出场地自己公布的内容，不是婚篮发出的报价。")}
           </p>
-          <p className="lede">{locale === "zh" ? vendor.summaryZh : vendor.summaryEn}</p>
+          <p className="lede">{localize(locale, { en: vendor.summaryEn, zh: vendor.summaryZh })}</p>
         </>
       )}
       {packages.some((pkg) => pkg.provisional) ? (
         <p className="note">
-          {locale === "zh"
-            ? "这一页的价格按公开手册原文列出，并附出处和读取日期。"
-            : "Prices on this page are shown as published, with the source and the date read."}
+          {tr(locale, "Prices on this page are shown as published, with the source and the date read.", "这一页的价格按公开手册原文列出，并附出处和读取日期。")}
         </p>
       ) : null}
       {packages.some((pkg) => pkg.brochureYear) ? (
         <p className="note">{(() => {
             const year = packages.find((pkg) => pkg.brochureYear)?.brochureYear;
-            return locale === "zh" ? `手册年份：${year}。这份手册可能已被取代。` : `Brochure year: ${year}. This brochure may have been superseded.`;
+            return tr(locale, "Brochure year: {year}. This brochure may have been superseded.", "手册年份：{year}。这份手册可能已被取代。", { year: year ?? "" });
           })()}</p>
       ) : null}
       {(() => {

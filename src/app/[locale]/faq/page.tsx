@@ -5,17 +5,18 @@ import { essay } from "@/content/essays";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/faq/",
-    title: locale === "zh" ? "婚篮问答" : "WedBasket FAQ",
+    title: tr(locale, "WedBasket FAQ", "婚篮问答"),
     description:
-      locale === "zh"
-        ? "关于出处、税项写法、未找到价格和预览站的问答。"
-        : "Answers on sources, tax wording, missing prices, and the preview site.",
+      tr(locale, "Answers on sources, tax wording, missing prices, and the preview site.", "关于出处、税项写法、未找到价格和预览站的问答。"),
   });
 }
 
@@ -37,7 +38,7 @@ export default async function FaqPage({ params }: LayoutProps<"/[locale]">) {
           })),
         }}
       />
-      <h1>{locale === "zh" ? "问答" : "FAQ"}</h1>
+      <h1>{tr(locale, "FAQ", "问答")}</h1>
       <Essay paragraphs={paragraphs} />
     </div>
   );

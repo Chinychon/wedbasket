@@ -1,32 +1,5 @@
+import { copy } from "./i18n";
 import type { Basis, Locale, PackagePrice, PriceUnit } from "./types";
-
-const basisEn: Record<Basis, string> = {
-  nett: "nett",
-  plus_plus: "++",
-  plus: "+",
-  before_tax: "before 8% service tax",
-  as_printed: "SST not stated",
-};
-
-const basisZh: Record<Basis, string> = {
-  nett: "净价",
-  plus_plus: "++",
-  plus: "+",
-  before_tax: "另加 8% 服务税",
-  as_printed: "销售与服务税未注明",
-};
-
-const unitEn: Record<PriceUnit, string> = {
-  per_table: "per table",
-  per_person: "per person",
-  package: "package",
-};
-
-const unitZh: Record<PriceUnit, string> = {
-  per_table: "每席",
-  per_person: "每人",
-  package: "套",
-};
 
 export function money(amount: number): string {
   return new Intl.NumberFormat("en-MY", {
@@ -37,20 +10,20 @@ export function money(amount: number): string {
 }
 
 export function basisLabel(basis: Basis, locale: Locale): string {
-  return locale === "zh" ? basisZh[basis] : basisEn[basis];
+  return copy(locale).basis[basis];
 }
 
 export function unitLabel(unit: PriceUnit, locale: Locale): string {
-  return locale === "zh" ? unitZh[unit] : unitEn[unit];
+  return copy(locale).unit[unit];
 }
 
 export function unsourcedLabel(locale: Locale): string {
-  return locale === "zh" ? "价格尚未找到出处" : "Price not yet sourced";
+  return copy(locale).unsourced;
 }
 
 export function priceLine(pkg: PackagePrice, locale: Locale): string {
   if (pkg.amount == null) return unsourcedLabel(locale);
-  const prefix = pkg.fromPrice ? (locale === "zh" ? "起 " : "from ") : "";
+  const prefix = pkg.fromPrice ? `${copy(locale).from} ` : "";
   return `${prefix}${money(pkg.amount)} ${basisLabel(pkg.basis, locale)}`;
 }
 

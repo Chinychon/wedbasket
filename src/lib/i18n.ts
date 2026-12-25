@@ -1,8 +1,8 @@
-import type { Locale } from "./types";
+import { isLocale as isLocaleCode, type Locale } from "./locales";
+import type { Basis, PriceUnit } from "./types";
 
 const en = {
   lang: "EN",
-  other: "中文",
   nav: [
     ["Banquets", "/banquets/"],
     ["Hotels", "/hotels/"],
@@ -93,11 +93,52 @@ const en = {
   sources: "Sources",
   faq: "FAQ",
   previewNote: "Preview site. An enquiry here is saved as a test and nobody follows it up.",
+  menu: "Menu",
+  language: "Language",
+  skip: "Skip",
+  primaryNav: "Primary",
+  wordmarkTag: "Published prices",
+  onThisPage: "On this page",
+  frameNote: "Prices stay in the published wording, with the source and the date read.",
+  frameEnquire: "Enquire",
+  seeSources: "See the sources",
+  venueIndex: "Venue index",
+  priceIndex: "Price index",
+  flagProvisional: "provisional",
+  flagSecondary: "secondary guide",
+  flagBrochureCard: "brochure",
+  flagBrochure: "brochure",
+  flagCurrency: "currency not printed",
+  printedPrefix: "Printed: ",
+  noLimit: "No limit",
+  askAbout: "I'd like to ask about {venue}. ",
+  basis: {
+    nett: "nett",
+    plus_plus: "++",
+    plus: "+",
+    before_tax: "before 8% service tax",
+    as_printed: "SST not stated",
+  } as Record<Basis, string>,
+  unit: {
+    per_table: "per table",
+    per_person: "per person",
+    package: "package",
+  } as Record<PriceUnit, string>,
+  areas: {
+    "kuala-lumpur": "Kuala Lumpur",
+    "petaling-jaya": "Petaling Jaya",
+    puchong: "Puchong",
+    putrajaya: "Putrajaya",
+    damansara: "Damansara Heights",
+    sunway: "Bandar Sunway",
+    singapore: "Singapore",
+    "klang-valley": "Klang Valley",
+    selangor: "Selangor",
+  } as Record<string, string>,
 };
 
 const zh = {
   lang: "中文",
-  other: "EN",
   nav: [
     ["婚宴", "/banquets/"],
     ["酒店", "/hotels/"],
@@ -187,14 +228,58 @@ const zh = {
   sources: "出处",
   faq: "问答",
   previewNote: "预览网站。这里的查询只作测试保存，不会有人跟进。",
+  menu: "目录",
+  language: "语言",
+  skip: "Skip",
+  primaryNav: "Primary",
+  wordmarkTag: "价格写在明处",
+  onThisPage: "这一页",
+  frameNote: "价格按公开文件原文列出，并附出处和读取日期。",
+  frameEnquire: "查询",
+  seeSources: "查看出处",
+  venueIndex: "场地索引",
+  priceIndex: "价格索引",
+  flagProvisional: "暂定",
+  flagSecondary: "二手指南",
+  flagBrochureCard: "手册",
+  flagBrochure: "手册年份",
+  flagCurrency: "页面未印货币符号",
+  printedPrefix: "原文：",
+  noLimit: "不限",
+  askAbout: "想询问：{venue}。",
+  basis: {
+    nett: "净价",
+    plus_plus: "++",
+    plus: "+",
+    before_tax: "另加 8% 服务税",
+    as_printed: "销售与服务税未注明",
+  },
+  unit: {
+    per_table: "每席",
+    per_person: "每人",
+    package: "套",
+  },
+  areas: {
+    "kuala-lumpur": "吉隆坡",
+    "petaling-jaya": "八打灵再也",
+    puchong: "蒲种",
+    putrajaya: "布城",
+    damansara: "白沙罗高原",
+    sunway: "双威",
+    singapore: "新加坡",
+    "klang-valley": "巴生谷",
+    selangor: "雪兰莪",
+  },
 } satisfies typeof en;
+
 
 export type Copy = typeof en;
 
+/** UI words for each locale. A new language adds its copy object here. */
+const COPIES: Record<Locale, Copy> = { en, zh };
+
 export function copy(locale: string): Copy {
-  return locale === "zh" ? zh : en;
+  return isLocaleCode(locale) ? COPIES[locale] : en;
 }
 
-export function isLocale(value: string): value is Locale {
-  return value === "en" || value === "zh";
-}
+export const isLocale = isLocaleCode;

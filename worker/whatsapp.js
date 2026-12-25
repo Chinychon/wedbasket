@@ -1,3 +1,5 @@
+import { localeFromPath } from "../src/lib/locales.ts";
+
 const COPY = {
   en: {
     general: "Hi WedBasket, I'd like help comparing wedding prices in the Klang Valley.",
@@ -15,10 +17,12 @@ const COPY = {
   },
 };
 
+export const WHATSAPP_LABEL = { en: "Ask on WhatsApp", zh: "WhatsApp 查询" };
+
 export function whatsappHref(number, pathname) {
   const digits = String(number || "").replace(/\D/g, "");
   if (!digits) return "";
-  const locale = pathname.startsWith("/zh") ? "zh" : "en";
+  const locale = COPY[localeFromPath(pathname)] ? localeFromPath(pathname) : "en";
   const parts = pathname.split("/").filter(Boolean);
   let context = "general";
   let subject = "";

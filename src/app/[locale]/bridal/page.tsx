@@ -7,14 +7,17 @@ import { venueKind } from "@/lib/catalog";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/bridal/",
-    title: locale === "zh" ? "吉隆坡婚纱摄影价格" : "Pre-wedding photography prices in KL",
-    description: locale === "zh" ? "摄影室官网公布的婚纱配套，附出处。" : "Pre-wedding packages printed on the studios’ own sites, with sources.",
+    title: tr(locale, "Pre-wedding photography prices in KL", "吉隆坡婚纱摄影价格"),
+    description: tr(locale, "Pre-wedding packages printed on the studios’ own sites, with sources.", "摄影室官网公布的婚纱配套，附出处。"),
   });
 }
 

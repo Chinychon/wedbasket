@@ -1,4 +1,4 @@
-export type Locale = "en" | "zh";
+export type { Locale } from "./locales";
 
 export type Basis = "nett" | "plus_plus" | "plus" | "before_tax" | "as_printed";
 

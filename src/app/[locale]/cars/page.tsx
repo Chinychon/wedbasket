@@ -6,17 +6,18 @@ import { compiledPackages } from "@/lib/catalog";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/cars/",
-    title: locale === "zh" ? "婚车" : "Wedding cars",
+    title: tr(locale, "Wedding cars", "婚车"),
     description:
-      locale === "zh"
-        ? "Grandpride 公布的婚车费率，附出处。其他业者的价格尚未找到出处。"
-        : "Grandpride wedding-car rates, with the source. Other operators’ prices are not yet sourced.",
+      tr(locale, "Grandpride wedding-car rates, with the source. Other operators’ prices are not yet sourced.", "Grandpride 公布的婚车费率，附出处。其他业者的价格尚未找到出处。"),
   });
 }
 
@@ -26,7 +27,7 @@ export default async function CarsPage({ params }: { params: Promise<{ locale: s
   const locale = raw as Locale;
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? "婚车" : "Wedding cars"}</h1>
+      <h1>{tr(locale, "Wedding cars", "婚车")}</h1>
       <Essay paragraphs={essay("cars", locale)} />
       <CompiledList packages={compiledPackages("car")} locale={locale} />
     </div>

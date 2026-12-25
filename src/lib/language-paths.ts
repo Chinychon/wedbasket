@@ -1,5 +1,8 @@
 import { AREAS } from "./areas";
 import { catalog, isBanquetVenue } from "./catalog";
+import { LOCALE_CODES, ONLY_IN } from "./locales";
+
+export { ONLY_IN };
 
 const BANDS = [
   { slug: "under-2500", min: 0, max: 2499 },
@@ -47,7 +50,7 @@ export function localizedPaths(): string[] {
     (area) => area !== "singapore" && area !== "klang-valley" && catalog().vendors.some((vendor) => vendor.areaSlug === area),
   );
   const bands = BANDS.filter((band) => bandCount(band.min, band.max) >= 3).map((band) => `/prices/${band.slug}/`);
-  const both = [
+  const everywhere = [
     ...STATIC_PATHS,
     ...areas.map((area) => `/banquets/${area}/`),
     ...bands,
@@ -57,7 +60,7 @@ export function localizedPaths(): string[] {
       .map((pkg) => `/packages/${pkg.id}/`),
   ];
   return [
-    ...both.flatMap((path) => [`/en${path === "/" ? "/" : path}`, `/zh${path === "/" ? "/" : path}`]),
-    "/zh/guides/jilongpo-hunyan-jiage/",
+    ...everywhere.flatMap((path) => LOCALE_CODES.map((locale) => `/${locale}${path === "/" ? "/" : path}`)),
+    ...Object.entries(ONLY_IN).flatMap(([path, locales]) => locales.map((locale) => `/${locale}${path}`)),
   ];
 }

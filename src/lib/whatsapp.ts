@@ -1,3 +1,5 @@
+import { localeFromPath, type Locale } from "./locales";
+
 export type WhatsAppContext = "general" | "venue" | "package" | "guide" | "enquire";
 
 const COPY = {
@@ -15,9 +17,9 @@ const COPY = {
     guide: "你好，婚篮。我在读{subject}，想比较已公布的价格。",
     enquire: "你好，婚篮。我想询问网站上的婚礼价格。",
   },
-} as const;
+} as const satisfies Record<Locale, Record<WhatsAppContext, string>>;
 
-export function whatsappMessage(locale: "en" | "zh", context: WhatsAppContext, subject = ""): string {
+export function whatsappMessage(locale: Locale, context: WhatsAppContext, subject = ""): string {
   const template = COPY[locale][context];
   return template.replace("{subject}", subject).trim();
 }
@@ -28,8 +30,8 @@ export function whatsappUrl(number: string, message: string): string {
   return message ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : `https://wa.me/${digits}`;
 }
 
-export function contextFromPath(pathname: string): { context: WhatsAppContext; subject: string; locale: "en" | "zh" } {
-  const locale = pathname.startsWith("/zh") ? "zh" : "en";
+export function contextFromPath(pathname: string): { context: WhatsAppContext; subject: string; locale: Locale } {
+  const locale = localeFromPath(pathname);
   const parts = pathname.split("/").filter(Boolean);
   if (parts[1] === "vendors" && parts[2]) return { context: "venue", subject: parts[2], locale };
   if (parts[1] === "packages" && parts[2]) return { context: "package", subject: parts[2], locale };

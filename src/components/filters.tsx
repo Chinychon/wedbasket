@@ -77,11 +77,11 @@ export function ListingBrowser({
         )}
         <label>
           {t.filterMax}
-          <input value={max} onChange={(event) => setMax(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={locale === "zh" ? "不限" : "No limit"} />
+          <input value={max} onChange={(event) => setMax(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={t.noLimit} />
         </label>
         <label>
           {t.filterMin}
-          <input value={minTables} onChange={(event) => setMinTables(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={locale === "zh" ? "不限" : "Any"} />
+          <input value={minTables} onChange={(event) => setMinTables(event.target.value)} type="number" min={0} inputMode="numeric" placeholder={t.any} />
         </label>
         <label>
           {t.filterBasis}

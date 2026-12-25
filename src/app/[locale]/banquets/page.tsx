@@ -7,17 +7,18 @@ import { copy, isLocale } from "@/lib/i18n";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/banquets/",
-    title: locale === "zh" ? "吉隆坡中式婚宴价格" : "Chinese wedding banquet prices",
+    title: tr(locale, "Chinese wedding banquet prices", "吉隆坡中式婚宴价格"),
     description:
-      locale === "zh"
-        ? "巴生谷婚宴场地名单，价格附出处与读取日期。"
-        : "Klang Valley banquet venues, with sourced prices, source URLs and retrieval dates.",
+      tr(locale, "Klang Valley banquet venues, with sourced prices, source URLs and retrieval dates.", "巴生谷婚宴场地名单，价格附出处与读取日期。"),
   });
 }
 

@@ -2,15 +2,14 @@
 
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
-
-function langFor(pathname: string) {
-  return pathname === "/zh" || pathname.startsWith("/zh/") ? "zh-Hans" : "en";
-}
+import { localeFromPath, localeInfo } from "@/lib/locales";
 
 export function HtmlLang() {
   const pathname = usePathname() || "/";
   useLayoutEffect(() => {
-    document.documentElement.lang = langFor(pathname);
+    const info = localeInfo(localeFromPath(pathname));
+    document.documentElement.lang = info.htmlLang;
+    document.documentElement.dir = info.dir;
   }, [pathname]);
   return null;
 }
