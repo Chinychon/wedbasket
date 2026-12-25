@@ -151,10 +151,18 @@ export function venueReading(vendor: Vendor, locale: Locale): string[] {
   }
 
   for (const standing of ctx.standings) {
+    const vars = { count: standing.count, lower: standing.lower, higher: standing.higher, same: standing.same, name };
+    const guide = standing.pool === "guide";
     paragraphs.push(
       zh
-        ? `${standing.pool === "guide" ? "指南区间" : "场地自己公布的价格"}共 ${standing.count} 条：${standing.lower} 条比 ${name} 低，${standing.higher} 条更高${standing.same ? `，${standing.same} 条相同` : ""}。`
-        : `Of ${standing.count} ${standing.pool === "guide" ? "guide ranges" : "venue-published prices"} on file, ${standing.lower} start below ${name}${standing.same ? `, ${standing.same} at the same figure` : ""} and ${standing.higher} above.`,
+        ? `${guide ? "指南区间" : "场地自己公布的价格"}共 ${standing.count} 条：${standing.lower} 条比 ${name} 低，${standing.higher} 条更高${standing.same ? `，${standing.same} 条相同` : ""}。`
+        : standing.same
+          ? guide
+            ? tr(locale, "Of {count} guide ranges on file, {lower} start below {name}, {same} at the same figure and {higher} above.", "", vars)
+            : tr(locale, "Of {count} venue-published prices on file, {lower} start below {name}, {same} at the same figure and {higher} above.", "", vars)
+          : guide
+            ? tr(locale, "Of {count} guide ranges on file, {lower} start below {name} and {higher} above.", "", vars)
+            : tr(locale, "Of {count} venue-published prices on file, {lower} start below {name} and {higher} above.", "", vars),
     );
   }
 
