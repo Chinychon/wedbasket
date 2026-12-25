@@ -287,7 +287,7 @@ const ms = {
   heroWords: ["Harga jamuan,", "hitam di atas", "putih."],
   scroll: "Tatal",
   statementKicker: "Mengapa sebut harga sukar dibandingkan",
-  statementTitle: "Harga jamuan datang dalam dua jenis angka.",
+  statementTitle: "Harga jamuan terbahagi kepada dua jenis angka.",
   statementBody:
     "Harga nett sudah termasuk caj perkhidmatan dan cukai. Harga ++ menambah kedua-duanya di atas harga itu. WedBasket menunjukkan setiap harga tepat seperti yang dicetak oleh tempat majlis, supaya anda boleh membandingkan perkara yang setara.",
   nettCard: "Nett: termasuk cukai",
@@ -309,7 +309,7 @@ const ms = {
   featured: "Harga yang direkodkan",
   featuredLede: "Harga semeja terendah semasa di setiap tempat majlis. Tawaran pameran yang sudah melepasi tarikh cetaknya kekal dipaparkan dan ditanda.",
   allBanquets: "Semua tempat jamuan",
-  insights: "Apa kata helaian harga",
+  insights: "Apa yang tertulis dalam helaian harga",
   insightsLede: "Median dikira hanya dalam satu asas harga. WedBasket tidak menukar ++ kepada nett.",
   seeGuide: "Buka panduan harga",
   footerNote: "Gambar suasana ialah foto stok berlesen terbuka, bukan gambar tempat-tempat majlis ini.",
