@@ -31,7 +31,7 @@ English and Chinese are the authored languages: copy and data carry an `en` and 
 - UI words that client components need (navigation, form labels, price units, area names) are copy objects in `src/lib/i18n.ts`, type-checked against the English one.
 - Everything else (essays, vendor summaries and facts, capacity notes, generated sentences) goes through `tr()` / `localize()` in `src/lib/localize.ts`, which looks the English string up in `src/content/translations/<code>.json`. Sentences with variable parts are keyed by a template such as `"minimum {n} tables"`.
 
-Venue-printed text stays as printed in every language: package names, inclusions, tax notes, source notes, church-fee items and the quotes behind vendor facts. The Chinese pages show these in English too.
+Venue-printed text stays as printed in every language: package names, inclusions, source notes, church-fee items and the quotes behind vendor facts. Package tax notes are translated: Chinese from the map in `src/lib/tax-notes.ts`, other languages from the catalog. The Chinese pages show the rest of this printed text in English too.
 
 The build records any English string that a non-authored language rendered without a translation and fails with the list (`node scripts/i18n.mjs check`). It also fails if a translation changes a number, URL, email, `{placeholder}`, `++`, `RM`/`MYR` or `%` (`scripts/i18n-parity.mjs`, also run by `npm test`).
 
