@@ -3,6 +3,7 @@ import { basisLabel, money, unitLabel, unsourcedLabel } from "./money";
 import { copy } from "./i18n";
 import { readerNote } from "./reader-note";
 import { localeDate, tr } from "./localize";
+import { translateTaxNote } from "./tax-notes";
 import { lineName } from "./line-name";
 import type { Locale, PackagePrice, Vendor } from "./types";
 
@@ -144,7 +145,7 @@ function packageBits(pkg: PackagePrice, locale: Locale): string[] {
   if (pkg.minPax) bits.push(tr(locale, "minimum {n} persons", "最低 {n} 人", { n: pkg.minPax }));
   if (pkg.validUntil) bits.push(tr(locale, "valid until {date}", "有效期至 {date}", { date: pkg.validUntil }));
   if (pkg.stale) bits.push(tr(locale, "past the printed date", "已过印刷日期"));
-  if (pkg.taxNote && !/^not stated$/i.test(pkg.taxNote) && !/what it adds is not stated/i.test(pkg.taxNote)) bits.push(pkg.taxNote);
+  if (pkg.taxNote && !/^not stated$/i.test(pkg.taxNote) && !/what it adds is not stated/i.test(pkg.taxNote)) bits.push(translateTaxNote(locale, pkg.taxNote));
   else if (!pkg.taxNote || /^not stated$/i.test(pkg.taxNote)) bits.push(basisLabel("as_printed", locale));
   const note = readerNote(pkg.notes);
   const minimum = (pkg.notes || "").match(/minimum quantity of (\d+) (box|boxes|set|sets|pieces?)/i);

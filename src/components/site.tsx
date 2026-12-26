@@ -4,6 +4,7 @@ import { copy } from "@/lib/i18n";
 import { headlineAmount, printedAs, termsLine, unsourcedLabel } from "@/lib/money";
 import { sourceFor } from "@/lib/catalog";
 import { tr } from "@/lib/localize";
+import { translateTaxNote } from "@/lib/tax-notes";
 import { SourceLink } from "./source-link";
 import { Wordmark } from "./brand";
 
@@ -104,7 +105,7 @@ function taxNoteText(note: string | null | undefined, locale: Locale) {
   if (/^not stated$/i.test(note.trim()) || /what it adds is not stated/i.test(note)) {
     return copy(locale).basis.as_printed;
   }
-  return note;
+  return translateTaxNote(locale, note);
 }
 
 export function Essay({ paragraphs }: { paragraphs: string[] }) {

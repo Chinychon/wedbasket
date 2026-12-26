@@ -1,5 +1,6 @@
 import { lineName } from "./line-name";
 import { tr } from "./localize";
+import { translateTaxNote } from "./tax-notes";
 import type { Locale, PackagePrice, Vendor } from "./types";
 
 /**
@@ -42,8 +43,9 @@ function unitFact(pkgs: PackagePrice[], locale: Locale): string {
 function taxFact(pkgs: PackagePrice[], locale: Locale): string {
   const bases = [...new Set(pkgs.map((pkg) => pkg.basis))];
   const parts = bases.map((basis) => {
-    const note = pkgs.find((pkg) => pkg.basis === basis && pkg.taxNote)?.taxNote ?? "";
-    const unstated = !note || /not stated|what it adds is not stated/i.test(note);
+    const raw = pkgs.find((pkg) => pkg.basis === basis && pkg.taxNote)?.taxNote ?? "";
+    const unstated = !raw || /not stated|what it adds is not stated/i.test(raw);
+    const note = unstated ? "" : translateTaxNote(locale, raw);
     if (basis === "nett") return tr(locale, "nett, in the source’s own word", "净价，来源这样写");
     if (basis === "plus_plus" || basis === "plus") {
       const sign = basis === "plus_plus" ? "++" : "+";
