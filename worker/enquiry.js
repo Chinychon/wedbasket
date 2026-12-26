@@ -1,3 +1,4 @@
+import { isLocale } from "../src/lib/locales.ts";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^\+?[\d\s\-().]{7,20}$/;
 
@@ -229,7 +230,7 @@ export async function handleEnquiry(request, env, ctx, fetchImpl = fetch) {
     created_at: new Date().toISOString(),
     ...checked.row,
     page: clip(body.page, 300),
-    locale: body.locale === "zh" ? "zh" : "en",
+    locale: isLocale(String(body.locale || "")) ? body.locale : "en",
     referrer: clip(body.referrer, 160),
     subject_slug: clip(body.subject_slug, 160),
     vendor_slug: clip(body.vendor_slug, 160),

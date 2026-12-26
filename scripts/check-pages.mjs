@@ -2,15 +2,21 @@
 /**
  * Build-time uniqueness check.
  * Tokens: each CJK character is one token, each Latin or digit run is one token,
- * and punctuation is ignored. A page fails under 350 words (a CJK character counts
- * as one word) or when more than 40% of its 8-token runs also appear on 5 or more
- * other pages. Failing pages are marked noindex and dropped from the sitemap by exact path.
+ * and punctuation is ignored. A page fails under its locale's minWords (350 for English,
+ * Chinese and Malay; a CJK character counts as one word; see src/lib/locales.ts) or when
+ * more than 40% of its 8-token runs also appear on 5 or more other pages. Failing pages
+ * are marked noindex and dropped from the sitemap by exact path.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { DEFAULT_LOCALE, localeFromPath, localeInfo } from "../src/lib/locales.ts";
 
 const root = join(process.cwd(), "out");
-const MIN_WORDS = 350;
+const MIN_WORDS = localeInfo(DEFAULT_LOCALE).minWords;
+
+function minWordsFor(path) {
+  return localeInfo(localeFromPath(path)).minWords ?? MIN_WORDS;
+}
 const MAX_TEMPLATE = 0.4;
 const OTHER_PAGES = 5;
 
@@ -67,13 +73,23 @@ function shingles(text) {
   return set;
 }
 
-function templateRatio(mine, corpus, selfIndex) {
+// English and Chinese pages are compared with each other, as before. A translated locale's
+// page is compared with its own locale's pages and the English ones (one other language, as
+// for English and Chinese), and never counts against an English or Chinese page.
+const AUTHORED = new Set(["en", "zh"]);
+
+function comparable(locale, other) {
+  return AUTHORED.has(locale) ? AUTHORED.has(other) : other === locale || other === DEFAULT_LOCALE;
+}
+
+function templateRatio(mine, corpus, selfIndex, locales) {
   if (!mine.size) return 1;
   let shared = 0;
+  const own = locales[selfIndex];
   for (const item of mine) {
     let others = 0;
     for (let i = 0; i < corpus.length; i += 1) {
-      if (i === selfIndex) continue;
+      if (i === selfIndex || !comparable(own, locales[i])) continue;
       if (corpus[i].has(item)) others += 1;
       if (others >= OTHER_PAGES) break;
     }
@@ -101,15 +117,17 @@ const pages = files.map((file) => {
   return { file, html, text, ...counts(text), shingle: shingles(text) };
 });
 const corpus = pages.map((page) => page.shingle);
+const locales = pages.map((page) => localeFromPath(pagePath(page.file)));
 const thin = [];
 
 for (const page of pages) {
-  const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page));
+  const ratio = templateRatio(page.shingle, corpus, pages.indexOf(page), locales);
   const path = pagePath(page.file);
   const skip = path === "/" || /^\/(404|_not-found)\//.test(path);
-  const fail = !skip && (page.score < MIN_WORDS || ratio > MAX_TEMPLATE);
+  const min = minWordsFor(path);
+  const fail = !skip && (page.score < min || ratio > MAX_TEMPLATE);
   if (fail) {
-    thin.push({ file: page.file.replace(root, ""), path: pagePath(page.file), score: page.score, ratio: Number(ratio.toFixed(3)), min: MIN_WORDS });
+    thin.push({ file: page.file.replace(root, ""), path: pagePath(page.file), score: page.score, ratio: Number(ratio.toFixed(3)), min });
     writeFileSync(page.file, forceNoindex(page.html));
   }
 }

@@ -1,3 +1,5 @@
+import { localeFromPath } from "../src/lib/locales.ts";
+
 const COPY = {
   en: {
     general: "Hi WedBasket, I'd like help comparing wedding prices in the Klang Valley.",
@@ -13,12 +15,21 @@ const COPY = {
     guide: "你好，婚篮。我在读{subject}，想比较已公布的价格。",
     enquire: "你好，婚篮。我想询问网站上的婚礼价格。",
   },
+  ms: {
+    general: "Hai WedBasket, saya ingin bantuan membandingkan harga majlis perkahwinan di Lembah Klang.",
+    venue: "Hai WedBasket, saya sedang melihat {subject} dan ingin bantuan tentang harga perkahwinan yang diterbitkan oleh tempat ini.",
+    package: "Hai WedBasket, saya sedang melihat pakej {subject} dan ingin bantuan memahami apa yang termasuk.",
+    guide: "Hai WedBasket, saya sedang membaca {subject} dan ingin bantuan membandingkan harga yang diterbitkan.",
+    enquire: "Hai WedBasket, saya ingin bertanya tentang harga perkahwinan di laman anda.",
+  },
 };
+
+export const WHATSAPP_LABEL = { en: "Ask on WhatsApp", zh: "WhatsApp 查询", ms: "Tanya di WhatsApp" };
 
 export function whatsappHref(number, pathname) {
   const digits = String(number || "").replace(/\D/g, "");
   if (!digits) return "";
-  const locale = pathname.startsWith("/zh") ? "zh" : "en";
+  const locale = COPY[localeFromPath(pathname)] ? localeFromPath(pathname) : "en";
   const parts = pathname.split("/").filter(Boolean);
   let context = "general";
   let subject = "";

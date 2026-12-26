@@ -1,6 +1,9 @@
 import { packagesFor, sourceFor } from "./catalog";
 import { basisLabel, money, unitLabel, unsourcedLabel } from "./money";
+import { copy } from "./i18n";
 import { readerNote } from "./reader-note";
+import { localeDate, tr } from "./localize";
+import { lineName } from "./line-name";
 import type { Locale, PackagePrice, Vendor } from "./types";
 
 function priced(packages: PackagePrice[]) {
@@ -24,22 +27,28 @@ function venueEssayRaw(vendor: Vendor, locale: Locale): string[] {
 
   if (vendor.capacityNoteEn || vendor.capacityNoteZh) {
     paragraphs.push(
-      zh
-        ? `容量按原文：${vendor.capacityNoteZh || vendor.capacityNoteEn}。这个数字用来判断房间是否装得下计划中的席数，不是婚篮对场地的估计。`
-        : `Capacity, as printed: ${vendor.capacityNoteEn}. That figure is here so a guest count can be checked against the room. It is not a WedBasket estimate.`,
+      tr(
+        locale,
+        "Capacity, as printed: {note}. That figure is here so a guest count can be checked against the room. It is not a WedBasket estimate.",
+        "容量按原文：{note}。这个数字用来判断房间是否装得下计划中的席数，不是婚篮对场地的估计。",
+        { note: capacityNote(vendor, locale) },
+      ),
     );
   }
 
   if (pricedPkgs.length === 0) {
     paragraphs.push(
-      zh
-        ? `已保存的页面没有配套价格，因此这一页写「${unsourcedLabel(locale)}」。没有价格，并不等于免费，也不等于场地拒绝报价。`
-        : `The saved page does not print a package price, so this page says ${unsourcedLabel(locale)}. A missing price does not mean the venue is free, or that it refused to quote.`,
+      tr(
+        locale,
+        "The saved page does not print a package price, so this page says {unsourced}. A missing price does not mean the venue is free, or that it refused to quote.",
+        "已保存的页面没有配套价格，因此这一页写「{unsourced}」。没有价格，并不等于免费，也不等于场地拒绝报价。",
+        { unsourced: unsourcedLabel(locale) },
+      ),
     );
   }
 
   for (const pkg of packages) {
-    const name = zh && pkg.nameZh ? pkg.nameZh : pkg.name;
+    const name = lineName(pkg, locale, "name");
     if (pkg.secondary) {
       paragraphs.push(guideNote(pkg, locale));
       continue;
@@ -47,24 +56,39 @@ function venueEssayRaw(vendor: Vendor, locale: Locale): string[] {
     const bits = packageBits(pkg, locale);
     const inclusions = pkg.inclusions.slice(0, 6);
     if (!bits.length && !inclusions.length) continue;
-    const origin = zh ? "这一条照抄场地的价目。" : "This line is copied from the venue’s sheet.";
+    const origin = tr(locale, "This line is copied from the venue’s sheet.", "这一条照抄场地的价目。");
+    const sep = zh ? "；" : "; ";
     paragraphs.push(
-      zh
-        ? `${name}：${origin}${bits.length ? bits.join("；") + "。" : ""}${inclusions.length ? `印出的包含项目包括：${inclusions.join("；")}。` : ""}`
-        : `${name}: ${origin} ${bits.length ? bits.join("; ") + "." : ""} ${inclusions.length ? `Printed inclusions include: ${inclusions.join("; ")}.` : ""}`,
+      tr(locale, "{name}: {origin} {bits} {inclusions}", "{name}：{origin}{bits}{inclusions}", {
+        name,
+        origin,
+        bits: bits.length ? bits.join(sep) + (zh ? "。" : ".") : "",
+        inclusions: inclusions.length
+          ? tr(locale, "Printed inclusions include: {list}.", "印出的包含项目包括：{list}。", { list: inclusions.join(sep) })
+          : "",
+      }),
     );
   }
 
   const source = packages[0] ? sourceFor(packages[0]) : null;
   if (source) {
     paragraphs.push(
-      zh
-        ? `${vendor.name} 这一页只复述已保存来源里的内容。来源是 ${source.name}，读取于 ${source.retrievedAt}。来源没有写明的项目，这一页写「来源未写明」，不补数字。`
-        : `${vendor.name} is described here only from the saved source ${source.name}, read on ${source.retrievedAt}. Where that source is silent, this page says Not stated in source and does not fill the gap.`,
+      tr(
+        locale,
+        "{vendor} is described here only from the saved source {source}, read on {date}. Where that source is silent, this page says Not stated in source and does not fill the gap.",
+        "{vendor} 这一页只复述已保存来源里的内容。来源是 {source}，读取于 {date}。来源没有写明的项目，这一页写「来源未写明」，不补数字。",
+        { vendor: vendor.name, source: source.name, date: source.retrievedAt },
+      ),
     );
   }
 
   return paragraphs;
+}
+
+/** The capacity line as printed, in this locale. Chinese falls back to the English note. */
+export function capacityNote(vendor: Vendor, locale: Locale): string {
+  const en = vendor.capacityNoteEn ?? "";
+  return tr(locale, en, vendor.capacityNoteZh || en);
 }
 
 const ZH_MONTHS = ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
@@ -98,42 +122,51 @@ export function guideNote(pkg: PackagePrice, locale: Locale): string {
     ].join("");
   }
   return [
-    `The Wedding Notebook gives one range across this restaurant’s menus, not a single package${tenPax ? ", for tables of 10" : ""}.`,
-    dates ? ` The article was published on ${dates[1]} and updated on ${dates[2]}.` : "",
-    " It says restaurants usually ask for a minimum number of tables, but it does not give the number or say whether service charge and tax are included.",
-    outside ? " This location appears to be outside the Klang Valley; it stays because the guide lists it under Selangor." : "",
-    tao ? " This entry overlaps the InterContinental’s Tao intimate packages, which are listed from the hotel’s own sheet." : "",
+    tenPax
+      ? tr(locale, "The Wedding Notebook gives one range across this restaurant’s menus, not a single package, for tables of 10.", "")
+      : tr(locale, "The Wedding Notebook gives one range across this restaurant’s menus, not a single package.", ""),
+    dates
+      ? ` ${tr(locale, "The article was published on {published} and updated on {updated}.", "", {
+          published: localeDate(locale, dates[1]),
+          updated: localeDate(locale, dates[2]),
+        })}`
+      : "",
+    ` ${tr(locale, "It says restaurants usually ask for a minimum number of tables, but it does not give the number or say whether service charge and tax are included.", "")}`,
+    outside ? ` ${tr(locale, "This location appears to be outside the Klang Valley; it stays because the guide lists it under Selangor.", "")}` : "",
+    tao ? ` ${tr(locale, "This entry overlaps the InterContinental’s Tao intimate packages, which are listed from the hotel’s own sheet.", "")}` : "",
   ].join("");
 }
 
 function packageBits(pkg: PackagePrice, locale: Locale): string[] {
-  const zh = locale === "zh";
   const bits: string[] = [];
-  if (pkg.minTables) bits.push(zh ? `最低 ${pkg.minTables} 席` : `minimum ${pkg.minTables} tables`);
-  if (pkg.maxTables) bits.push(zh ? `最多 ${pkg.maxTables} 席` : `up to ${pkg.maxTables} tables`);
-  if (pkg.minPax) bits.push(zh ? `最低 ${pkg.minPax} 人` : `minimum ${pkg.minPax} persons`);
-  if (pkg.validUntil) bits.push(zh ? `有效期至 ${pkg.validUntil}` : `valid until ${pkg.validUntil}`);
-  if (pkg.stale) bits.push(zh ? "已过印刷日期" : "past the printed date");
+  if (pkg.minTables) bits.push(tr(locale, "minimum {n} tables", "最低 {n} 席", { n: pkg.minTables }));
+  if (pkg.maxTables) bits.push(tr(locale, "up to {n} tables", "最多 {n} 席", { n: pkg.maxTables }));
+  if (pkg.minPax) bits.push(tr(locale, "minimum {n} persons", "最低 {n} 人", { n: pkg.minPax }));
+  if (pkg.validUntil) bits.push(tr(locale, "valid until {date}", "有效期至 {date}", { date: pkg.validUntil }));
+  if (pkg.stale) bits.push(tr(locale, "past the printed date", "已过印刷日期"));
   if (pkg.taxNote && !/^not stated$/i.test(pkg.taxNote) && !/what it adds is not stated/i.test(pkg.taxNote)) bits.push(pkg.taxNote);
-  else if (!pkg.taxNote || /^not stated$/i.test(pkg.taxNote)) bits.push(zh ? "销售与服务税未注明" : "SST not stated");
+  else if (!pkg.taxNote || /^not stated$/i.test(pkg.taxNote)) bits.push(basisLabel("as_printed", locale));
   const note = readerNote(pkg.notes);
   const minimum = (pkg.notes || "").match(/minimum quantity of (\d+) (box|boxes|set|sets|pieces?)/i);
   if (minimum && pkg.amount != null && /per (box|set|piece)/i.test(pkg.priceAsPublished || pkg.unitAsPublished || "")) {
     const count = Number(minimum[1]);
     const total = money(count * pkg.amount);
     bits.push(
-      zh
-        ? `最少订购 ${count} 份；按起价 ${money(pkg.amount)} 计算，最少一单起码 ${total}，这只是算术，定制细节会改变价格`
-        : `the minimum order is ${count}; at the from-price of ${money(pkg.amount)} that is at least ${total}, as arithmetic only, before customisation`,
+      tr(
+        locale,
+        "the minimum order is {count}; at the from-price of {price} that is at least {total}, as arithmetic only, before customisation",
+        "最少订购 {count} 份；按起价 {price} 计算，最少一单起码 {total}，这只是算术，定制细节会改变价格",
+        { count, price: money(pkg.amount), total },
+      ),
     );
   } else if (note) {
     bits.push(
-      zh
+      locale === "en"
         ? note
-            .replace(/\(amount not stated\)/gi, "（金额来源未写明）")
-            .replace(/Location not stated on pricing page/gi, "价目页没有写地点")
-            .replace(/Store location not stated/gi, "店址来源未写明")
-        : note,
+        : note
+            .replace(/\(amount not stated\)/gi, tr(locale, "(amount not stated)", "（金额来源未写明）"))
+            .replace(/Location not stated on pricing page/gi, tr(locale, "Location not stated on pricing page", "价目页没有写地点"))
+            .replace(/Store location not stated/gi, tr(locale, "Store location not stated", "店址来源未写明")),
     );
   }
   // Source notes end in their own stop; the caller adds one.
@@ -142,27 +175,32 @@ function packageBits(pkg: PackagePrice, locale: Locale): string[] {
 
 export function packageEssay(vendor: Vendor, pkg: PackagePrice, locale: Locale): string[] {
   const zh = locale === "zh";
-  const name = zh && pkg.nameZh ? pkg.nameZh : pkg.name;
+  const name = lineName(pkg, locale, "name");
   const paragraphs: string[] = [];
   const amount = pkg.priceAsPublished
     ? pkg.priceAsPublished
     : pkg.amount == null
       ? null
-      : `${pkg.fromPrice ? (zh ? "起 " : "from ") : ""}${[money(pkg.amount), basisLabel(pkg.basis, locale), unitLabel(pkg.unit, locale)].join(zh ? "，" : ", ")}`;
-  if (zh) {
-    paragraphs.push(
-      `${name} 是 ${vendor.name} 价目上的一条。${amount ? `印出的价格是 ${amount}。` : "这一条没有印出价格，因此写价格尚未找到出处。"}`,
-    );
-  } else {
-    paragraphs.push(`${name} is one line on the ${vendor.name} sheet. ${amount ? `The printed price is ${amount}.` : "It does not print a price, so the page says Price not yet sourced."}`);
-  }
+      : `${pkg.fromPrice ? `${copy(locale).from} ` : ""}${[money(pkg.amount), basisLabel(pkg.basis, locale), unitLabel(pkg.unit, locale)].join(zh ? "，" : ", ")}`;
+  paragraphs.push(
+    tr(locale, "{name} is one line on the {vendor} sheet. {price}", "{name} 是 {vendor} 价目上的一条。{price}", {
+      name,
+      vendor: vendor.name,
+      price: amount
+        ? tr(locale, "The printed price is {amount}.", "印出的价格是 {amount}。", { amount })
+        : tr(locale, "It does not print a price, so the page says Price not yet sourced.", "这一条没有印出价格，因此写价格尚未找到出处。"),
+    }),
+  );
   const bits = packageBits(pkg, locale);
   if (bits.length) paragraphs.push(zh ? `${bits.join("；")}。` : `${bits.join("; ")}.`);
   if (pkg.inclusions.length) {
     paragraphs.push(
-      zh
-        ? `印出的包含项目：${pkg.inclusions.join("；")}。没有写进这份名单的项目，不视为包含。`
-        : `Printed inclusions: ${pkg.inclusions.join("; ")}. An item that is not on this list is not treated as included.`,
+      tr(
+        locale,
+        "Printed inclusions: {list}. An item that is not on this list is not treated as included.",
+        "印出的包含项目：{list}。没有写进这份名单的项目，不视为包含。",
+        { list: pkg.inclusions.join(zh ? "；" : "; ") },
+      ),
     );
   }
   return tidy(paragraphs);

@@ -3,33 +3,34 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { copy } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 
 export function PageFrame({ locale, children }: { locale: Locale; children: ReactNode }) {
   const pathname = usePathname() || "";
   const home = pathname === `/${locale}` || pathname === `/${locale}/`;
   if (home) return children;
-  const zh = locale === "zh";
+  const t = copy(locale);
   return (
     <div className="wrap ruled inner-page">
       <div className="inner-grid">
         <div className="inner-main">{children}</div>
         <aside className="side-panel">
-          <p className="meta">{zh ? "这一页" : "On this page"}</p>
-          <p>{zh ? "价格按公开文件原文列出，并附出处和读取日期。" : "Prices stay in the published wording, with the source and the date read."}</p>
+          <p className="meta">{t.onThisPage}</p>
+          <p>{t.frameNote}</p>
           <p>
             <Link className="btn seal" href={`/${locale}/enquire/`}>
-              {zh ? "查询" : "Enquire"}
+              {t.frameEnquire}
             </Link>
           </p>
           <p>
-            <Link href={`/${locale}/sources/`}>{zh ? "查看出处" : "See the sources"}</Link>
+            <Link href={`/${locale}/sources/`}>{t.seeSources}</Link>
           </p>
           <p>
-            <Link href={`/${locale}/vendors/`}>{zh ? "场地索引" : "Venue index"}</Link>
+            <Link href={`/${locale}/vendors/`}>{t.venueIndex}</Link>
           </p>
           <p>
-            <Link href={`/${locale}/prices/`}>{zh ? "价格索引" : "Price index"}</Link>
+            <Link href={`/${locale}/prices/`}>{t.priceIndex}</Link>
           </p>
         </aside>
       </div>

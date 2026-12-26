@@ -8,6 +8,8 @@ import { copy, isLocale } from "@/lib/i18n";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale, LOCALE_CODES } from "@/lib/locales";
 
 const INDEXABLE_AREAS = Object.keys(AREAS).filter((area) => {
   if (area === "singapore" || area === "klang-valley") return false;
@@ -15,20 +17,18 @@ const INDEXABLE_AREAS = Object.keys(AREAS).filter((area) => {
 });
 
 export function generateStaticParams() {
-  return INDEXABLE_AREAS.flatMap((area) => [
-    { locale: "en", area },
-    { locale: "zh", area },
-  ]);
+  return INDEXABLE_AREAS.flatMap((area) => LOCALE_CODES.map((locale) => ({ locale, area })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; area: string }> }) {
-  const { locale, area } = await params;
-  const name = areaName(area, locale === "zh" ? "zh" : "en");
+  const { locale: rawLocale, area } = await params;
+  const locale = asLocale(rawLocale);
+  const name = areaName(area, locale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: `/banquets/${area}/`,
-    title: locale === "zh" ? `${name}婚宴价格` : `${name} banquet prices`,
-    description: locale === "zh" ? `${name}已入档的婚宴场地与出处。` : `Filed banquet venues in ${name}, with sources.`,
+    title: tr(locale, "{name} banquet prices", "{name}婚宴价格", { name }),
+    description: tr(locale, "Filed banquet venues in {name}, with sources.", "{name}已入档的婚宴场地与出处。", { name }),
   });
 }
 
@@ -40,7 +40,7 @@ export default async function AreaBanquets({ params }: { params: Promise<{ local
   const name = areaName(area, locale);
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? `${name}婚宴价格` : `${name} banquet prices`}</h1>
+      <h1>{tr(locale, "{name} banquet prices", "{name}婚宴价格", { name })}</h1>
       <Essay
         paragraphs={areaRollCall(area, locale)}
       />

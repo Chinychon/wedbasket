@@ -4,20 +4,21 @@ import { EnquiryAnalytics } from "@/components/enquiry-analytics";
 import { PageFrame } from "@/components/page-frame";
 import { Reveal } from "@/components/reveal";
 import { Footer } from "@/components/site";
-import { isLocale } from "@/lib/i18n";
+import { copy, isLocale } from "@/lib/i18n";
 import { localizedPaths } from "@/lib/language-paths";
+import { LOCALE_CODES, localeInfo } from "@/lib/locales";
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "zh" }];
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <div lang={locale === "zh" ? "zh-Hans" : "en"}>
+    <div lang={localeInfo(locale).htmlLang} dir={localeInfo(locale).dir === "rtl" ? "rtl" : undefined}>
       <a className="skip" href="#main">
-        Skip
+        {copy(locale).skip}
       </a>
       <Header paths={localizedPaths()} />
       <main id="main">

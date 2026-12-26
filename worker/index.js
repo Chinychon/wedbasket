@@ -1,5 +1,6 @@
 import { handleEnquiry, isProductionHost, turnstileConfigured } from "./enquiry.js";
-import { whatsappHref } from "./whatsapp.js";
+import { WHATSAPP_LABEL, whatsappHref } from "./whatsapp.js";
+import { localeFromPath } from "../src/lib/locales.ts";
 import redirects from "../data/slug-redirects.json";
 
 const NOINDEX = "noindex, nofollow";
@@ -65,7 +66,7 @@ function injectRuntime(html, env, request) {
   }
   const href = env && env.WHATSAPP_NUMBER ? whatsappHref(env.WHATSAPP_NUMBER, new URL(request.url).pathname) : "";
   if (href) {
-    const label = new URL(request.url).pathname.startsWith("/zh") ? "WhatsApp 查询" : "Ask on WhatsApp";
+    const label = WHATSAPP_LABEL[localeFromPath(new URL(request.url).pathname)] || WHATSAPP_LABEL.en;
     bits.push(
       `<a class="whatsapp-live" href="${href}" target="_blank" rel="noopener noreferrer" data-channel="whatsapp" data-placement="floating">${label}</a>`,
     );

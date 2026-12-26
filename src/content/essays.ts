@@ -1,3 +1,4 @@
+import { localizeList } from "@/lib/localize";
 import type { Locale } from "@/lib/types";
 
 type Essay = { en: string[]; zh: string[] };
@@ -181,5 +182,5 @@ export const ESSAYS: Record<string, Essay> = {
 export function essay(key: string, locale: Locale): string[] {
   const item = ESSAYS[key];
   if (!item) return [];
-  return locale === "zh" ? item.zh : item.en;
+  return localizeList(locale, item);
 }

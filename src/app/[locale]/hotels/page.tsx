@@ -7,17 +7,18 @@ import { isLocale } from "@/lib/i18n";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/hotels/",
-    title: locale === "zh" ? "吉隆坡酒店婚宴配套" : "Hotel ballroom wedding packages in KL",
+    title: tr(locale, "Hotel ballroom wedding packages in KL", "吉隆坡酒店婚宴配套"),
     description:
-      locale === "zh"
-        ? "酒店宴会厅已公布的中式婚宴配套，附出处。"
-        : "Hotel ballroom Chinese wedding packages, with the source of each printed price.",
+      tr(locale, "Hotel ballroom Chinese wedding packages, with the source of each printed price.", "酒店宴会厅已公布的中式婚宴配套，附出处。"),
   });
 }
 
@@ -27,11 +28,9 @@ export default async function Hotels({ params }: LayoutProps<"/[locale]">) {
   const locale = raw as Locale;
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? "酒店宴会厅" : "Hotel ballrooms"}</h1>
+      <h1>{tr(locale, "Hotel ballrooms", "酒店宴会厅")}</h1>
       <p className="note">
-        {locale === "zh"
-          ? "Shangri-La、Four Seasons 和 Pavilion Hotel 的价格按公开手册原文列出，并附出处。One World Hotel 的手册年份是 2025。Grand Hyatt 只有容量，价格尚未找到出处。"
-          : "Shangri-La, Four Seasons and Pavilion Hotel prices are shown as published, with their source. The One World Hotel brochure year is 2025. Grand Hyatt has a capacity figure and no package price."}
+        {tr(locale, "Shangri-La, Four Seasons and Pavilion Hotel prices are shown as published, with their source. The One World Hotel brochure year is 2025. Grand Hyatt has a capacity figure and no package price.", "Shangri-La、Four Seasons 和 Pavilion Hotel 的价格按公开手册原文列出，并附出处。One World Hotel 的手册年份是 2025。Grand Hyatt 只有容量，价格尚未找到出处。")}
       </p>
       <ListingBrowser locale={locale} rows={listingRows((vendor) => venueKind(vendor) === "hotel")} />
       <section className="essay-after">

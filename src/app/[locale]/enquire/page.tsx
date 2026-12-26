@@ -5,17 +5,18 @@ import { essay } from "@/content/essays";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/enquire/",
-    title: locale === "zh" ? "婚宴场地查询" : "Enquire about a wedding venue",
+    title: tr(locale, "Enquire about a wedding venue", "婚宴场地查询"),
     description:
-      locale === "zh"
-        ? "向婚篮询问一家场地印出的婚宴配套价格。"
-        : "Ask the WedBasket desk about a venue’s printed wedding package price.",
+      tr(locale, "Ask the WedBasket desk about a venue’s printed wedding package price.", "向婚篮询问一家场地印出的婚宴配套价格。"),
   });
 }
 
@@ -25,11 +26,9 @@ export default async function Enquire({ params }: { params: Promise<{ locale: st
   const locale = raw as Locale;
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? "查询" : "Enquire"}</h1>
+      <h1>{tr(locale, "Enquire", "查询")}</h1>
       <p className="lede">
-        {locale === "zh"
-          ? "留下名字和电话，说说日期和桌数。婚篮会就你问的场地跟进。"
-          : "Leave your name and phone, with the date and the number of tables. The WedBasket desk follows up about the venue you asked about."}
+        {tr(locale, "Leave your name and phone, with the date and the number of tables. The WedBasket desk follows up about the venue you asked about.", "留下名字和电话，说说日期和桌数。婚篮会就你问的场地跟进。")}
       </p>
       <EnquireForm locale={locale} />
       <section className="essay-after">

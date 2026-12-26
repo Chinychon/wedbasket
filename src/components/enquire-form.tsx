@@ -59,7 +59,7 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
     // A venue page links here with #referrer=vendor:slug&venue=Name. Start the note with the venue.
     const asked = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("venue");
     if (asked && notes.current && !notes.current.value) {
-      notes.current.value = locale === "zh" ? `想询问：${asked}。` : `I'd like to ask about ${asked}. `;
+      notes.current.value = t.askAbout.replace("{venue}", asked);
     }
     const key = window.__WEDBASKET_TURNSTILE__ || "";
     siteKey.current = key;
@@ -81,7 +81,7 @@ export function EnquireForm({ locale, venue }: { locale: Locale; venue?: string 
       script.onload = render;
       document.body.appendChild(script);
     }
-  }, [locale]);
+  }, [locale, t.askAbout]);
 
   if (status === "sent") {
     return (

@@ -1,3 +1,6 @@
+import { copy } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
+
 export function Mark() {
   return (
     <svg className="mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -8,13 +11,13 @@ export function Mark() {
   );
 }
 
-export function Wordmark({ locale }: { locale: "en" | "zh" }) {
+export function Wordmark({ locale }: { locale: Locale }) {
   return (
     <span className="wordmark">
       <strong>
         WedBasket <span className="zh-inline">婚篮</span>
       </strong>
-      <small>{locale === "zh" ? "价格写在明处" : "Published prices"}</small>
+      <small>{copy(locale).wordmarkTag}</small>
     </span>
   );
 }

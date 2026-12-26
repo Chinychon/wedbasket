@@ -8,17 +8,18 @@ import { isLocale } from "@/lib/i18n";
 import { listingRows } from "@/lib/listing";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/restaurants/",
-    title: locale === "zh" ? "吉隆坡中餐厅婚宴" : "Chinese restaurant wedding banquets in KL",
+    title: tr(locale, "Chinese restaurant wedding banquets in KL", "吉隆坡中餐厅婚宴"),
     description:
-      locale === "zh"
-        ? "中餐厅自己公布的婚宴价目，以及另行标明的二手指南区间。"
-        : "Chinese restaurant banquet prices from the restaurants’ own sheets, with secondary-guide ranges kept separate.",
+      tr(locale, "Chinese restaurant banquet prices from the restaurants’ own sheets, with secondary-guide ranges kept separate.", "中餐厅自己公布的婚宴价目，以及另行标明的二手指南区间。"),
   });
 }
 
@@ -28,7 +29,7 @@ export default async function Restaurants({ params }: LayoutProps<"/[locale]">) 
   const locale = raw as Locale;
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? "中餐厅婚宴" : "Restaurant banquet rooms"}</h1>
+      <h1>{tr(locale, "Restaurant banquet rooms", "中餐厅婚宴")}</h1>
       <ListingBrowser
         locale={locale}
         rows={listingRows((vendor) => venueKind(vendor) === "restaurant" && !vendor.secondary)}
@@ -36,11 +37,9 @@ export default async function Restaurants({ params }: LayoutProps<"/[locale]">) 
       <section className="essay-after">
         <Essay paragraphs={essay("restaurants", locale)} />
       </section>
-      <h2>{locale === "zh" ? "二手指南区间" : "Secondary guide ranges"}</h2>
+      <h2>{tr(locale, "Secondary guide ranges", "二手指南区间")}</h2>
       <p className="note">
-        {locale === "zh"
-          ? "以下 51 行来自《婚礼笔记》的价格区间，不是餐厅自己的配套价。它们与上面的自有价目分开。"
-          : "The rows below are price ranges from The Wedding Notebook, a secondary guide. They are not the restaurants’ own package prices, and they stay separate from the sheets above."}
+        {tr(locale, "The rows below are price ranges from The Wedding Notebook, a secondary guide. They are not the restaurants’ own package prices, and they stay separate from the sheets above.", "以下 51 行来自《婚礼笔记》的价格区间，不是餐厅自己的配套价。它们与上面的自有价目分开。")}
       </p>
       <CompiledList packages={catalog().packages.filter((pkg) => pkg.secondary)} locale={locale} />
     </div>

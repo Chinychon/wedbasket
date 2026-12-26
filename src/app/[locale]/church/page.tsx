@@ -7,17 +7,18 @@ import { isLocale } from "@/lib/i18n";
 import { unsourcedLabel } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: locale === "zh" ? "zh" : "en",
+    locale,
     path: "/church/",
-    title: locale === "zh" ? "教堂婚礼与注册" : "Church weddings and solemnisation",
+    title: tr(locale, "Church weddings and solemnisation", "教堂婚礼与注册"),
     description:
-      locale === "zh"
-        ? "巴生谷教堂没有公布婚礼费用。本页列出注册局民事费用，并写明教堂费用尚未找到出处。"
-        : "No Klang Valley church publishes its wedding fee. This page lists JPN civil fees and says the church fee is not yet sourced.",
+      tr(locale, "No Klang Valley church publishes its wedding fee. This page lists JPN civil fees and says the church fee is not yet sourced.", "巴生谷教堂没有公布婚礼费用。本页列出注册局民事费用，并写明教堂费用尚未找到出处。"),
     image: "/editorial/church.jpg",
   });
 }
@@ -30,12 +31,12 @@ export default async function ChurchPage({ params }: { params: Promise<{ locale:
   const vendor = vendorBySlug("le-meridien-kuala-lumpur");
   return (
     <div className="page-hero">
-      <h1>{locale === "zh" ? "教堂婚礼" : "Church weddings"}</h1>
+      <h1>{tr(locale, "Church weddings", "教堂婚礼")}</h1>
       <p className="price">
-        <strong>{locale === "zh" ? "教堂费用：价格尚未找到出处" : "Church fee: Price not yet sourced"}</strong>
+        <strong>{tr(locale, "Church fee: Price not yet sourced", "教堂费用：价格尚未找到出处")}</strong>
       </p>
       <Essay paragraphs={essay("church", locale)} />
-      <h2>{locale === "zh" ? "注册局民事费用" : "JPN civil fees"}</h2>
+      <h2>{tr(locale, "JPN civil fees", "注册局民事费用")}</h2>
       {churchFees().map((fee) => (
         <section className="package" key={fee.id}>
           <h3>{fee.item}</h3>
@@ -44,11 +45,11 @@ export default async function ChurchPage({ params }: { params: Promise<{ locale:
           </p>
           <p className="note">{fee.appliesTo}</p>
           <p className="cite">
-            {locale === "zh" ? "出处" : "Source"}: {fee.sourceName}.{" "}
+            {tr(locale, "Source", "出处")}: {fee.sourceName}.{" "}
             <a className="source-link" href={fee.sourceUrl} title={fee.sourceUrl} rel="noreferrer">
               {fee.sourceUrl.replace(/^https?:\/\//, "").split("/")[0]}
             </a>
-            . {locale === "zh" ? "读取于" : "Retrieved"} {fee.retrievedAt}.
+            . {tr(locale, "Retrieved", "读取于")} {fee.retrievedAt}.
           </p>
         </section>
       ))}

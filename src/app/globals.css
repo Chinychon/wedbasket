@@ -566,3 +566,25 @@ body > main.chooser { width: auto; margin: 0; padding-inline: max(var(--inset), 
 .context-block h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
 .context-block ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .context-block li { margin: 0.25rem 0; }
+
+/* Language menu: the pill opens a short list of every language the site is built in. */
+.lang-menu { position: relative; }
+.lang-menu summary { list-style: none; cursor: pointer; font-size: 0.74rem; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu ul {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 20;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.lang-menu a[aria-current="page"] { color: var(--seal); }

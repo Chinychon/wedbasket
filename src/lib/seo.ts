@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { localizedPaths } from "./language-paths";
 import { pageExists } from "./language-switch";
 import { allowIndex, canonical, siteUrl } from "./site";
-import type { Locale } from "./types";
+import { DEFAULT_LOCALE, LOCALES, localeInfo, type Locale } from "./locales";
 
 export function pageMeta({
   locale,
@@ -20,9 +20,12 @@ export function pageMeta({
   const url = canonical(`/${locale}${path}`);
   const languages: Record<string, string> = {};
   const paths = localizedPaths();
-  if (pageExists("en", path, paths)) languages.en = canonical(`/en${path}`);
-  if (pageExists("zh", path, paths)) languages["zh-Hans"] = canonical(`/zh${path}`);
-  languages["x-default"] = languages.en ?? languages["zh-Hans"] ?? url;
+  for (const item of LOCALES) {
+    if (pageExists(item.code, path, paths)) languages[item.hreflang] = canonical(`/${item.code}${path}`);
+  }
+  // x-default points at the English page, or at the first language the page exists in.
+  const fallback = [localeInfo(DEFAULT_LOCALE), ...LOCALES].find((item) => languages[item.hreflang]);
+  languages["x-default"] = fallback ? languages[fallback.hreflang] : url;
   const robots = allowIndex() ? { index: true, follow: true } : { index: false, follow: false };
   return {
     title,
@@ -37,7 +40,7 @@ export function pageMeta({
       description,
       url,
       siteName: "WedBasket 婚篮",
-      locale: locale === "zh" ? "zh_CN" : "en_MY",
+      locale: localeInfo(locale).ogLocale,
       images: [{ url: `${siteUrl()}${image}`, alt: title }],
     },
   };

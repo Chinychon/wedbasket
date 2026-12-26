@@ -12,17 +12,17 @@ import { areaName } from "@/lib/areas";
 import { basisLabel, money } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import type { Basis, Locale } from "@/lib/types";
+import { tr } from "@/lib/localize";
+import { asLocale } from "@/lib/locales";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
-  const zh = locale === "zh";
+  const { locale: rawLocale } = await params;
+  const locale = asLocale(rawLocale);
   return pageMeta({
-    locale: zh ? "zh" : "en",
+    locale,
     path: "/",
-    title: zh ? "婚篮 WedBasket — 吉隆坡婚宴价格" : "WedBasket 婚篮 — wedding banquet prices in KL",
-    description: zh
-      ? "吉隆坡与巴生谷中式婚宴公开价格，附出处、网址与读取日期。"
-      : "Sourced Chinese wedding banquet prices in Kuala Lumpur and the Klang Valley, with source URL and retrieval date.",
+    title: tr(locale, "WedBasket 婚篮 — wedding banquet prices in KL", "婚篮 WedBasket — 吉隆坡婚宴价格"),
+    description: tr(locale, "Sourced Chinese wedding banquet prices in Kuala Lumpur and the Klang Valley, with source URL and retrieval date.", "吉隆坡与巴生谷中式婚宴公开价格，附出处、网址与读取日期。"),
   });
 }
 
@@ -132,14 +132,14 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
               <Image src="/editorial/gown.jpg" alt="" fill sizes="40vw" />
               <span>
                 <strong>{t.bridalTitle}</strong>
-                <small>{locale === "zh" ? "摄影室自己的价目" : "Studio prices, in their words"}</small>
+                <small>{tr(locale, "Studio prices, in their words", "摄影室自己的价目")}</small>
               </span>
             </Link>
             <Link className="tile" href={`/${locale}/church/`}>
               <Image src="/editorial/church.jpg" alt="" fill sizes="40vw" />
               <span>
-                <strong>{locale === "zh" ? "教堂婚礼" : "Church weddings"}</strong>
-                <small>{locale === "zh" ? "教堂费用尚未找到出处" : "Church fees not yet sourced"}</small>
+                <strong>{tr(locale, "Church weddings", "教堂婚礼")}</strong>
+                <small>{tr(locale, "Church fees not yet sourced", "教堂费用尚未找到出处")}</small>
               </span>
             </Link>
           </div>
@@ -208,7 +208,7 @@ export default async function Home({ params }: LayoutProps<"/[locale]">) {
                   <i style={{ width: `${Math.max(8, (group.median / top) * 100)}%` }} />
                 </div>
                 <span className="meta">
-                  {group.count} {locale === "zh" ? "家" : group.count === 1 ? "venue" : "venues"} · {money(group.low)}–{money(group.high)}
+                  {group.count === 1 ? tr(locale, "1 venue", "1 家") : tr(locale, "{count} venues", "{count} 家", { count: group.count })} · {money(group.low)}–{money(group.high)}
                 </span>
               </div>
             ))}

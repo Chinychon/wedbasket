@@ -85,9 +85,9 @@ function CardPriceLine({ price, locale }: { price: CardPrice; locale: Locale }) 
   }
   const headline = headlineAmount(price);
   const flags = [
-    price.provisional ? (locale === "zh" ? "暂定" : "provisional") : "",
-    price.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : "",
-    price.brochureYear ? `${locale === "zh" ? "手册" : "brochure"} ${price.brochureYear}` : "",
+    price.provisional ? t.flagProvisional : "",
+    price.secondary ? t.flagSecondary : "",
+    price.brochureYear ? `${t.flagBrochureCard} ${price.brochureYear}` : "",
   ].filter(Boolean);
   if (!headline) {
     return (

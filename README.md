@@ -1,6 +1,6 @@
 # WedBasket 婚篮
 
-WedBasket is a wedding price index for the Klang Valley. English pages live under `/en/`. Chinese pages live under `/zh/`. A price appears only when a saved public file contains it and `npm run pipeline:sign` has signed that extraction.
+WedBasket is a wedding price index for the Klang Valley. English pages live under `/en/`, Chinese pages under `/zh/`, and Malay (Bahasa Malaysia) pages under `/ms/`. A price appears only when a saved public file contains it and `npm run pipeline:sign` has signed that extraction.
 
 ## Run locally
 
@@ -22,9 +22,34 @@ Banquet venues, hotel ballrooms, the restaurant ballroom on file, bridal studios
 
 The enquiry form is a preview. It does not send. WhatsApp buttons are hidden.
 
+## Languages
+
+`src/lib/locales.ts` is the one list of languages: URL prefix, hreflang, `<html lang>`, Open Graph locale, menu label, text direction, font stack and thin-page threshold. Static params, the sitemap, hreflang alternates, the language menu, the export fix-up, the thin-page check and the Worker all read it.
+
+English and Chinese are the authored languages: copy and data carry an `en` and a `zh` string. Every other language is translated from the English string:
+
+- UI words that client components need (navigation, form labels, price units, area names) are copy objects in `src/lib/i18n.ts`, type-checked against the English one.
+- Everything else (essays, vendor summaries and facts, capacity notes, generated sentences) goes through `tr()` / `localize()` in `src/lib/localize.ts`, which looks the English string up in `src/content/translations/<code>.json`. Sentences with variable parts are keyed by a template such as `"minimum {n} tables"`.
+
+Venue-printed text stays as printed in every language: package names, inclusions, tax notes, source notes, church-fee items and the quotes behind vendor facts. The Chinese pages show these in English too.
+
+The build records any English string that a non-authored language rendered without a translation and fails with the list (`node scripts/i18n.mjs check`). It also fails if a translation changes a number, URL, email, `{placeholder}`, `++`, `RM`/`MYR` or `%` (`scripts/i18n-parity.mjs`, also run by `npm test`).
+
+```bash
+npm run i18n:missing   # builds, then writes .i18n/missing.<code>.json with every untranslated string
+npm run i18n:check     # fact parity of the catalogs only
+```
+
+To add a language:
+
+1. Add an entry to `LOCALES` in `src/lib/locales.ts` (use `dir: "rtl"` for a right-to-left language; add its font in `src/app/layout.tsx` if the Latin fonts do not cover it).
+2. Add its copy object to `src/lib/i18n.ts` (`const xx = { ... } satisfies typeof en;` and add it to `COPIES`), and its WhatsApp lines to `worker/whatsapp.js` (`COPY` and `WHATSAPP_LABEL`) and `src/lib/whatsapp.ts`.
+3. Create `src/content/translations/<code>.json` as `{}`, run `npm run i18n:missing`, translate `.i18n/missing.<code>.json` and merge it into the catalog. Add the month names as `"month:January"` and so on.
+4. `npm test && npm run build`.
+
 ## Preview indexing
 
-Leave `ALLOW_INDEX` unset. The preview then sends `X-Robots-Tag: noindex, nofollow`, a robots meta tag, and `robots.txt` with `Disallow: /`. Set `ALLOW_INDEX=1` only when the site should be indexable. A build-time check also noindexes any page under 350 English words, or 560 Chinese characters, or with more than 40% repeated template text, and drops that page from the sitemap.
+Leave `ALLOW_INDEX` unset. The preview then sends `X-Robots-Tag: noindex, nofollow`, a robots meta tag, and `robots.txt` with `Disallow: /`. Set `ALLOW_INDEX=1` only when the site should be indexable. A build-time check also noindexes any page under its language's word threshold (`minWords` in `src/lib/locales.ts`: 350 tokens for English, Chinese and Malay, where a Chinese character counts as one token), or with more than 40% repeated template text, and drops that page from the sitemap. A Malay page is compared with Malay and English pages; English and Chinese pages are compared with each other, as before.
 
 ## Cloudflare deploy
 

@@ -3,6 +3,7 @@ import type { Locale, PackagePrice } from "@/lib/types";
 import { copy } from "@/lib/i18n";
 import { headlineAmount, printedAs, termsLine, unsourcedLabel } from "@/lib/money";
 import { sourceFor } from "@/lib/catalog";
+import { tr } from "@/lib/localize";
 import { SourceLink } from "./source-link";
 import { Wordmark } from "./brand";
 
@@ -51,10 +52,10 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
   const t = copy(locale);
   const headline = headlineAmount(pkg);
   const flags = [
-    pkg.provisional ? (locale === "zh" ? "暂定" : "provisional") : "",
-    pkg.secondary ? (locale === "zh" ? "二手指南" : "secondary guide") : "",
-    pkg.brochureYear ? `${locale === "zh" ? "手册年份" : "brochure"} ${pkg.brochureYear}` : "",
-    pkg.currencyPrinted === false ? (locale === "zh" ? "页面未印货币符号" : "currency not printed") : "",
+    pkg.provisional ? t.flagProvisional : "",
+    pkg.secondary ? t.flagSecondary : "",
+    pkg.brochureYear ? `${t.flagBrochure} ${pkg.brochureYear}` : "",
+    pkg.currencyPrinted === false ? t.flagCurrency : "",
   ].filter(Boolean);
   const printed = printedAs(pkg);
   if (!headline) {
@@ -83,7 +84,7 @@ export function PriceBlock({ pkg, locale }: { pkg: PackagePrice; locale: Locale 
       </p>
       {printed ? (
         <p className="printed">
-          {locale === "zh" ? "原文：" : "Printed: "}
+          {t.printedPrefix}
           <q>{printed}</q>
         </p>
       ) : null}
@@ -101,7 +102,7 @@ function showTaxNote(note?: string | null) {
 function taxNoteText(note: string | null | undefined, locale: Locale) {
   if (!note) return "";
   if (/^not stated$/i.test(note.trim()) || /what it adds is not stated/i.test(note)) {
-    return locale === "zh" ? "销售与服务税未注明" : "SST not stated";
+    return copy(locale).basis.as_printed;
   }
   return note;
 }
@@ -117,12 +118,15 @@ export function Essay({ paragraphs }: { paragraphs: string[] }) {
 }
 
 export function CreditLine({ locale, subject }: { locale: Locale; subject?: string }) {
-  const who = subject || (locale === "zh" ? "本页" : "this page");
+  const who = subject || tr(locale, "this page", "本页");
   return (
     <p className="credit-line">
-      {locale === "zh"
-        ? `${who} 的气氛照片来自公开授权图库，不是 ${who} 的实拍。作者与许可证见照片致谢。`
-        : `The atmosphere photograph on the ${who} page is openly licensed stock, not a picture of ${who}. Authors and licences are on the credits page.`}
+      {tr(
+        locale,
+        "The atmosphere photograph on the {who} page is openly licensed stock, not a picture of {who}. Authors and licences are on the credits page.",
+        "{who} 的气氛照片来自公开授权图库，不是 {who} 的实拍。作者与许可证见照片致谢。",
+        { who },
+      )}
     </p>
   );
 }
