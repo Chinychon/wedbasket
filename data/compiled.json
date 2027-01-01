@@ -1,5 +1,5 @@
 {
-  "importedAt": "2027-01-01T10:03:32.797Z",
+  "importedAt": "2027-01-01T10:08:30.243Z",
   "rowCounts": {
     "hotels": 52,
     "restaurants": 79,
@@ -7381,9 +7381,7 @@
       "unitAsPublished": "package",
       "basis": "as_printed",
       "fromPrice": false,
-      "inclusions": [
-        "Rental list price, per piece."
-      ],
+      "inclusions": [],
       "observedAt": "2027-01-01",
       "sourceId": "compiled-d8dfe92395e67f85",
       "sourceUrl": "https://www.moncherisignature.com/packages/",
@@ -7418,9 +7416,7 @@
       "unitAsPublished": "package",
       "basis": "as_printed",
       "fromPrice": false,
-      "inclusions": [
-        "Rental list price, per piece."
-      ],
+      "inclusions": [],
       "observedAt": "2027-01-01",
       "sourceId": "compiled-d8dfe92395e67f85",
       "sourceUrl": "https://www.moncherisignature.com/packages/",
@@ -7455,9 +7451,7 @@
       "unitAsPublished": "package",
       "basis": "as_printed",
       "fromPrice": false,
-      "inclusions": [
-        "Rental list price, per piece."
-      ],
+      "inclusions": [],
       "observedAt": "2027-01-01",
       "sourceId": "compiled-d8dfe92395e67f85",
       "sourceUrl": "https://www.moncherisignature.com/packages/",
@@ -7535,9 +7529,7 @@
       "unitAsPublished": "package",
       "basis": "as_printed",
       "fromPrice": false,
-      "inclusions": [
-        "not stated"
-      ],
+      "inclusions": [],
       "observedAt": "2027-01-01",
       "sourceId": "compiled-d8dfe92395e67f85",
       "sourceUrl": "https://www.moncherisignature.com/packages/",
@@ -7734,9 +7726,7 @@
       "unitAsPublished": "package",
       "basis": "as_printed",
       "fromPrice": false,
-      "inclusions": [
-        "One videographer, half day."
-      ],
+      "inclusions": [],
       "observedAt": "2027-01-01",
       "sourceId": "compiled-d8dfe92395e67f85",
       "sourceUrl": "https://www.moncherisignature.com/packages/",
