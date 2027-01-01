@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T06:27:57.837Z",
-  "asOf": "2026-12-24",
+  "generatedAt": "2027-01-01T10:03:32.590Z",
+  "asOf": "2027-01-01",
   "staleAfterMonths": 6,
   "vendors": [
     {
@@ -1093,7 +1093,8 @@
       "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
       "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
       "tags": [
@@ -1119,7 +1120,8 @@
       "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
       "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
       "tags": [
@@ -1145,7 +1147,8 @@
       "snapshotSha": "8dbc90f8765ac01d214dc07b08e1d10023c9209aec273439ef866e7d299c57ce",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "Rate is quoted in Malaysian Ringgit (MYR) and subject to 8% prevailing government tax.",
       "notes": "The factsheet does not print what the “+” adds beyond the 8% government tax line, and it does not print a menu. Deposit printed: MYR 5,000 nett.",
       "tags": [
@@ -1324,7 +1327,8 @@
       "snapshotSha": "6f95a5eb7264f91e715fa1675af2eff91a2e1b2930bb9405b6c646ad198dccfd",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "The wedding package price quoted is inclusive of 8% service tax. Other new government taxes are borne by the guest.",
       "notes": "Weekend lunch. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
       "tags": [
@@ -1376,7 +1380,8 @@
       "snapshotSha": "810f4570da5d43cbfbd56534979c43c07e0c552b034df79473c894a9c93b9d4e",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "All prices quoted are subject to an additional of 8% service tax.",
       "notes": "The PDF does not call this figure nett or ++. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
       "tags": [
@@ -1429,7 +1434,8 @@
       "snapshotSha": "abea7646506194986c29065836ac961a6ea12c9f0be3e251c76416560fb23859",
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
-      "stale": false,
+      "stale": true,
+      "staleReason": "Printed validity ended 2026-12-31.",
       "taxNote": "All prices quoted are subject to an additional of 8% service tax.",
       "notes": "The PDF does not call this figure nett or ++. Pullman Ballroom minimum 15 tables. Grand Ballroom minimum 25 tables.",
       "tags": [
@@ -1808,7 +1814,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-24.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2027-01-01.",
       "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1840,7 +1846,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-24.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2027-01-01.",
       "taxNote": "Printed as MYR 1,388++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1876,7 +1882,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-24.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2027-01-01.",
       "taxNote": "Printed as MYR 2,888+. The page does not define the plus.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed.",
       "tags": [
@@ -1908,7 +1914,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-24.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2027-01-01.",
       "taxNote": "Printed as MYR 2,688++. The page does not define the two pluses.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Choose three of the printed benefits.",
       "tags": [
@@ -1940,7 +1946,7 @@
       "reviewStatus": "approved",
       "reviewerNote": "Matches the literal amount in the saved source file.",
       "stale": true,
-      "staleReason": "The only date on the source is 2026-04-26, which is before 2026-12-24.",
+      "staleReason": "The only date on the source is 2026-04-26, which is before 2027-01-01.",
       "taxNote": "Printed as MYR 2,788.00++.",
       "notes": "Printed on Marriott’s Malaysia weddings showcase for the event of 25–26 April 2026 at Renaissance KLCC. The page does not give these packages a separate validity date. WedBasket marks them stale because that showcase date has passed. Alternative to 70 tables: minimum spend of MYR 180,000++, as printed. That spend is not converted into a per-table price.",
       "tags": [
