@@ -1,6 +1,6 @@
 # WedBasket source data (Klang Valley wedding prices)
 
-Compiled 22 Dec 2026 (MYT). All rows carry `source_url` and `retrieved_date` (2026-12-22).
+Compiled 22 Dec 2026 (MYT). All rows carry `source_url` and `retrieved_date`: 2026-12-22, except five Mon Chéri rows in file 04 added on 2027-01-01.
 Prices are copied as published. Nothing is estimated. Blank means the source did not state it.
 No photos were collected.
 
@@ -11,7 +11,7 @@ No photos were collected.
 | 01_hotel_ballroom_wedding_packages.csv | 52 | Hotel wedding packages: Chinese, Western and intimate |
 | 02_chinese_restaurant_banquet_packages.csv | 79 | Chinese restaurant banquet packages (28 from venues' own brochures, 51 range rows from a secondary guide) |
 | 03_church_wedding_fees.csv | 7 | JPN civil registration and licence fees that apply to church weddings. No Klang Valley church publishes its own fees (see gaps) |
-| 04_bridal_studio_photographer_packages.csv | 35 | Bridal studio, photography, video, gown and bridal makeup packages |
+| 04_bridal_studio_photographer_packages.csv | 40 | Bridal studio, photography, video, gown and bridal makeup packages |
 | 05_wedding_car_rental.csv | 18 | Wedding and family car rental prices (Grandpride) |
 | 06_tea_ceremony_guo_da_li.csv | 18 | Guo da li and hui li gift sets, tea ceremony set and tea ceremony refreshment packages |
 | 07_venue_capacities.csv | 47 | Venue capacities in tables, pax or rooms |
